@@ -6,3 +6,8 @@
     --green: #7b876b;
     --white: #ffffff;
 }
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+}

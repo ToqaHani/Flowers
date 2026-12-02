@@ -1,0 +1,57 @@
+
+.message-details {
+    margin-left: 250px;
+    padding: 30px;
+    min-height: 100vh;
+    background-color: var(--cream);
+}
+
+.message-details h1 {
+    color: var(--dark);
+    margin-bottom: 25px;
+}
+
+.message-card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 800px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.message-info {
+    margin-bottom: 20px;
+    color: var(--dark);
+    font-size: 16px;
+}
+
+.message-info strong {
+    color: var(--rose);
+    display: block;
+    margin-bottom: 7px;
+}
+
+.message-content {
+    background-color: var(--cream);
+    padding: 18px;
+    border-radius: 8px;
+    color: var(--dark);
+    line-height: 1.7;
+    min-height: 100px;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 22px;
+    background-color: var(--dark);
+    color: var(--cream);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background-color: var(--rose);
+    color: var(--white);
+}

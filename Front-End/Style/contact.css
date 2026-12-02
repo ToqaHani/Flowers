@@ -1,0 +1,293 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #faf7f3;
+    color: #39302f;
+}
+
+/* Navbar */
+
+.navbar {
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    border-bottom: 1px solid #eee5df;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #91495b;
+    text-decoration: none;
+}
+
+.logo span {
+    font-size: 27px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #514846;
+    font-size: 13px;
+}
+
+.nav-links a:hover {
+    color: #91495b;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-icons a {
+    text-decoration: none;
+    color: #514846;
+}
+
+.login-btn {
+    background-color: #91495b;
+    color: white !important;
+    padding: 10px 16px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+
+/* Contact Section */
+
+.contact-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 65px auto;
+    display: grid;
+    grid-template-columns: 35% 65%;
+    gap: 30px;
+    align-items: center;
+}
+
+
+/* Left Side */
+
+.contact-info {
+    padding: 20px;
+}
+
+.contact-info h2,
+.form-container h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: #39302f;
+}
+
+.info-text {
+    color: #827673;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.icon {
+    width: 38px;
+    height: 38px;
+    background-color: #f3e5e5;
+    color: #91495b;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+.info-item h4,
+.social-links h4 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.info-item p {
+    font-size: 12px;
+    color: #827673;
+}
+
+.social-links {
+    margin-top: 35px;
+}
+
+.social-links a {
+    display: inline-block;
+    color: #91495b;
+    font-size: 12px;
+    margin: 12px 12px 0 0;
+    text-decoration: none;
+}
+
+
+/* Right Side */
+
+.contact-form-section {
+    background-color: white;
+    border: 1px solid #eee5df;
+    padding: 35px 25px;
+    display: grid;
+    grid-template-columns: 1fr 150px;
+    gap: 15px;
+    align-items: center;
+}
+
+.form-container h2 {
+    font-size: 22px;
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-container label {
+    font-size: 12px;
+    margin: 12px 0 7px;
+    font-weight: 600;
+}
+
+.form-container input,
+.form-container textarea {
+    padding: 11px;
+    border: 1px solid #e8dfda;
+    outline: none;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    border-radius: 3px;
+    width: 100%;
+}
+
+.form-container input:focus,
+.form-container textarea:focus {
+    border-color: #91495b;
+}
+
+.form-container textarea {
+    resize: vertical;
+}
+
+.form-container button {
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    background-color: #91495b;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.form-container button:hover {
+    background-color: #713747;
+}
+
+
+/* Flower */
+
+.flower-decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flower-decoration svg {
+    width: 100%;
+    max-width: 150px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 850px) {
+
+    .contact-section {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-section {
+        grid-template-columns: 1fr 120px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .nav-icons a:not(.login-btn) {
+        display: none;
+    }
+
+    .contact-section {
+        width: 95%;
+        margin: 30px auto;
+    }
+
+    .contact-form-section {
+        grid-template-columns: 1fr;
+        padding: 25px 20px;
+    }
+
+    .flower-decoration {
+        display: none;
+    }
+
+}
+
+
+
+
+.success-message {
+    background: #e5f4e6;
+    color: #286b35;
+    padding: 12px;
+    text-align: center;
+    margin: 15px auto;
+    width: 80%;
+    border-radius: 8px;
+}
+
+.error-message {
+    background: #ffe8e8;
+    color: #a32d2d;
+    padding: 12px;
+    text-align: center;
+    margin: 15px auto;
+    width: 80%;
+    border-radius: 8px;
+}
