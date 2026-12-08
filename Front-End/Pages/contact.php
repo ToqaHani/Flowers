@@ -104,6 +104,7 @@ unset($_SESSION["error"]);
             <div class="form-container">
 
                 <h2>Send us a Message</h2>
+                <div id="form-message"></div>
                 <?php if ($success != ""): ?>
                 <div class="success-message">
                     <?= htmlspecialchars($success) ?>
@@ -117,8 +118,7 @@ unset($_SESSION["error"]);
                 <?php endif; ?>
 
 
-                <form action="../../Back-End/Controllers/send-message.php" method="POST">
-
+                <form class="contact-form">
                     <label for="name">Name</label>
                     <input type="text" id="name" name="name" placeholder="Your Name" required>
 

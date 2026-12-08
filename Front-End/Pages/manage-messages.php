@@ -1,14 +1,22 @@
 <?php
 
-require_once "../../Back-End/Config/db.php";
+require_once "../../Back-End/Config/database.php";
+require_once "../../Back-End/Controllers/ContactController.php";
 
-$sql = "SELECT * FROM contact_messages ORDER BY created_at DESC";
-$stmt = $conn->prepare($sql);
-$stmt->execute();
+$contactController = new ContactController($conn);
 
-$messages = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$result = $contactController->getAllMessages();
+
+$messages = [];
+
+if ($result) {
+    while ($row = $result->fetch_assoc()) {
+        $messages[] = $row;
+    }
+}
 
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -48,6 +56,7 @@ $messages = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 <tbody>
 
+
                     <?php foreach ($messages as $message): ?>
 
                     <tr>
@@ -60,16 +69,18 @@ $messages = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <td><?= date('Y-m-d', strtotime($message['created_at'])) ?></td>
 
                         <td>
-                            <?= htmlspecialchars($message['status']) ?>
-                        </td>
-                        <td>
                             <a href="view-message.php?id=<?= $message['id'] ?>">
                                 View
                             </a>
                         </td>
+
+                        <td>
+                            <?= htmlspecialchars($message['status']) ?>
+                        </td>
                     </tr>
 
                     <?php endforeach; ?>
+
 
                 </tbody>
 

@@ -1,27 +1,25 @@
 <?php
 
-require_once "../../Back-End/Config/db.php";
+require_once "../../Back-End/Config/database.php";
+require_once "../../Back-End/Controllers/ContactController.php";
 
-$id = $_GET['id'] ?? 0;
+$contactController = new ContactController($conn);
 
-$stmt = $conn->prepare("SELECT * FROM contact_messages WHERE id = :id");
-$stmt->execute([":id" => $id]);
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
-$message = $stmt->fetch(PDO::FETCH_ASSOC);
+if (!$id || $id <= 0) {
+    die("Invalid message ID");
+}
+
+$message = $contactController->getMessageById($id);
 
 if (!$message) {
     die("Message not found");
 }
+
 if ($message['status'] == 'Unread') {
-
-    $update = $conn->prepare(
-        "UPDATE contact_messages SET status = 'Read' WHERE id = :id"
-    );
-
-    $update->execute([
-        ":id" => $id
-    ]);
-
+    $contactController->markAsRead($id);
+    $message['status'] = 'Read';
 }
 
 ?>
