@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="../Style/checkout.css">
+</head>
+
+<body>
+
+    <section class="title">
+        <h1>Checkout</h1>
+        <p>Complete your order</p>
+    </section>
+    <section class="details">
+        <section class="shippingInformation">
+            <form action="">
+                <h2>Shipping Information</h2>
+                <div class="data">
+                    <label for="name">Full Name</label>
+                    <input type="text" name="name" id="name" placeholder="Enter your Full Name" required>
+                </div>
+
+                <div class="data">
+                    <label for="phone">Phone Number</label>
+                    <input type="text" name="phone" id="phone" placeholder="Enter your Phone Number" required>
+                </div>
+
+                <div class="data">
+                    <label for="address">Address</label>
+                    <input type="text" name="address" id="address" placeholder="Enter your Address" required>
+                </div>
+
+                <div class="data">
+                    <label for="city">City</label>
+                    <input type="text" name="city" id="city" placeholder="Enter your City" required>
+                </div>
+
+                <div class="data">
+                    <label for="notes">Notes (optional)</label>
+                    <textarea name="notes" id="notes"></textarea>
+                </div>
+
+                <div class="payment">
+                    <h2>Payment Method</h2>
+
+                    <div class="paymentMethod">
+                        <input type="radio" name="payment" id="credit" onclick="paymentMethod('credit')" required>
+                        <label for="credit">Credit</label>
+                        <div id="creditDetails"></div>
+                    </div>
+
+                    <div class="paymentMethod">
+                        <input type="radio" name="payment" id="cash" onclick="paymentMethod('cash')">
+                        <label for="cash">Cash on Delivery</label>
+                        <div id="cashDetails"></div>
+                    </div>
+
+                    <div class="paymentMethod">
+                        <input type="radio" name="payment" id="insta" onclick="paymentMethod('insta')">
+                        <label for="insta">Insta</label>
+                        <div id="instaDetails"></div>
+                    </div>
+                </div>
+
+                <button type="submit">Place Order</button>
+            </form>
+
+        </section>
+        <section class="orderSummary">
+            <h2>Order Summary</h2>
+            <div class="order">
+                <img src="../assets/red roses.png" alt="" height="100px" width="100px">
+                <div>
+                    <p>Red Roses</p>
+                    <span>20.00$</span>
+                </div>
+            </div>
+            <div class="calculate">
+                <div class="price">
+                    <span>Subtotal</span>
+                    <span>20.00$</span>
+                </div>
+                <div class="price">
+                    <span>shipping</span>
+                    <span>5.00$</span>
+                </div>
+            </div>
+            <div class="totalPrice">
+                <span>Total</span>
+                <span>25.00$</span>
+            </div>
+        </section>
+    </section>
+
+</body>
+<script src="../JS/checkout/paymentMethod.js" type="module"></script>
+<script src="../JS/checkout/copyText.js" type="module"></script>
+
+</html>

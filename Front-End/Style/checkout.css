@@ -1,0 +1,294 @@
+:root {
+  --pink: #f2dee0;
+  --rose: #ad6876;
+  --dark: #45343a;
+  --cream: #fcf8f2;
+  --green: #7b876b;
+  --white: #ffffff;
+  --shadow: 0 5px 15px rgba(69, 52, 58, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 50px 25px;
+  background-color: var(--cream);
+  color: var(--dark);
+  font-family: Arial, sans-serif;
+}
+
+/* Main Container */
+.title,
+.details {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Page Title */
+.title {
+  margin-bottom: 30px;
+}
+
+.title h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.title p {
+  font-size: 18px;
+  margin-top: 0;
+  color: var(--rose);
+}
+
+/* Main Layout */
+.details {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: start;
+  gap: 30px;
+}
+
+/* Cards */
+.shippingInformation,
+.orderSummary {
+  min-width: 0;
+  padding: 30px;
+  background-color: var(--pink);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.shippingInformation h2,
+.orderSummary h2 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 23px;
+}
+
+/* Form Fields */
+.data,
+.payment {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+  gap: 7px;
+}
+
+.data label,
+.paymentMethod label {
+  font-weight: 600;
+}
+
+.data input,
+.data textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 3px;
+  border: 1px solid #ddc5c9;
+  border-radius: 6px;
+  background-color: var(--white);
+  color: var(--dark);
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.data textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.data input:focus,
+.data textarea:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(173, 104, 118, 0.12);
+}
+
+/* Payment Method */
+.payment {
+  gap: 12px;
+}
+
+.payment h2 {
+  margin-bottom: 8px;
+}
+
+.paymentMethod {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.paymentMethod input {
+  accent-color: var(--rose);
+  cursor: pointer;
+}
+
+.paymentMethod label {
+  cursor: pointer;
+}
+
+/* Place Order Button */
+button {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  margin-top: 25px;
+  background-color: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    transform 0.3s;
+}
+
+button:hover {
+  background-color: #965562;
+  transform: translateY(-2px);
+}
+
+/* Order Item */
+.order {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.order img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.order p {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.order span {
+  color: var(--rose);
+  font-weight: bold;
+}
+
+/* Price Details */
+.calculate {
+  margin-top: 20px;
+  padding: 10px 15px;
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.price,
+.totalPrice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.price {
+  padding: 10px 0;
+}
+
+.totalPrice {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.totalPrice span:last-child {
+  color: var(--rose);
+}
+.paymentMethod {
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.paymentMethod input[type="radio"] {
+  accent-color: #ad6876;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+.paymentMethod label {
+  color: #45343a;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.paymentMethod div:empty {
+  display: none;
+}
+
+.paymentMethod div:not(:empty) {
+  flex-basis: 100%;
+  margin: 8px 0 0 25px;
+  padding: 12px 15px;
+  background-color: #fff;
+  border-left: 3px solid #ad6876;
+  border-radius: 6px;
+  color: #45343a;
+  font-size: 14px;
+}
+
+button.copy{
+  width: fit-content;
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    padding: 30px 16px;
+  }
+
+  .title h1 {
+    font-size: 30px;
+  }
+
+  .details {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .shippingInformation,
+  .orderSummary {
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .shippingInformation,
+  .orderSummary {
+    padding: 20px 15px;
+  }
+
+  .order img {
+    width: 75px;
+    height: 75px;
+  }
+}

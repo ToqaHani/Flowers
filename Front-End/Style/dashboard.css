@@ -1,0 +1,160 @@
+:root {
+  --pink: #f2dee0;
+  --rose: #ad6876;
+  --dark: #45343a;
+  --cream: #fcf8f2;
+  --green: #7b876b;
+  --white: #ffffff;
+  --shadow: 0 5px 15px rgba(69, 52, 58, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 40px 40px 270px;
+  background-color: var(--cream);
+  color: var(--dark);
+  font-family: Arial, sans-serif;
+}
+
+/* Title */
+.title {
+  max-width: 1100px;
+  margin: 0 auto 35px;
+}
+
+.title h1 {
+  font-size: 34px;
+  margin: 0;
+  color: var(--dark);
+}
+
+/* Cards */
+.cards {
+  max-width: 1100px;
+  margin: 0 auto 35px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--white);
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border-bottom: 4px solid var(--rose);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(69, 52, 58, 0.15);
+}
+
+.card span {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--dark);
+}
+
+/* Details */
+.details {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 25px;
+}
+
+.chart-container,
+.recent-orders {
+  background-color: var(--white);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  min-height: 350px;
+}
+
+.details h3 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 20px;
+  color: var(--dark);
+}
+
+.chart-container canvas {
+  max-width: 100%;
+}
+
+/* Tablets */
+@media (max-width: 1000px) {
+  body {
+    padding: 35px 25px 35px 245px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .details {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small Tablets */
+@media (max-width: 768px) {
+  body {
+    padding: 30px 20px 30px 100px;
+  }
+
+  .title h1 {
+    font-size: 28px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    padding: 25px 15px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  body {
+    padding: 25px 15px 25px 85px;
+  }
+
+  .title h1 {
+    font-size: 25px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .details {
+    gap: 15px;
+  }
+
+  .chart-container,
+  .recent-orders {
+    padding: 18px;
+    min-height: 280px;
+  }
+
+  .details h3 {
+    font-size: 18px;
+  }
+}
