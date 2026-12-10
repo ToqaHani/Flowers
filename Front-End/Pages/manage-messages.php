@@ -28,7 +28,7 @@ if ($result) {
 
     <link rel="stylesheet" href="../Style/style.css">
     <link rel="stylesheet" href="../components/sidebar/sidebar.css">
-    <link rel="stylesheet" href="../Style/manage-messages.css">
+    <link rel="stylesheet" href="../Style/manage_messages.css ">
 </head>
 
 <body>

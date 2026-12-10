@@ -17,7 +17,7 @@ unset($_SESSION["error"]);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - Bloomy</title>
-    <link rel="stylesheet" href="../Style/contact.css">
+    <link rel="stylesheet" href="../Style/contactus.css">
 </head>
 
 <body>
@@ -185,7 +185,7 @@ unset($_SESSION["error"]);
 
     </section>
 
-    <script src="../JS/contact.js"></script>
+    <script src="../JS/contactus/contact.js"></script>
 
 </body>
 

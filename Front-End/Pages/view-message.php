@@ -34,7 +34,7 @@ if ($message['status'] == 'Unread') {
 
     <link rel="stylesheet" href="../Style/style.css">
     <link rel="stylesheet" href="../components/sidebar/sidebar.css">
-    <link rel="stylesheet" href="../Style/view-message.css">
+    <link rel="stylesheet" href="../Style/view_message.css">
 </head>
 
 <body>
