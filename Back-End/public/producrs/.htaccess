@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+
+# Let uploaded images and other real files be served directly.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Send API requests to the front controller.
+RewriteRule ^ index.php [QSA,L]
