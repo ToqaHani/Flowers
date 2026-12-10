@@ -1,5 +1,4 @@
 <?php
-
 class Flower {
     private $conn;
     private const LOW_STOCK_THRESHOLD = 4;

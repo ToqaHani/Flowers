@@ -9,10 +9,9 @@ class Order {
         $sql = "INSERT INTO orders (user_id, subtotal, shipping_fee, total, payment_method, shipping_address, phone) VALUES (?, ?, ?, ?, ?, ?, ?)";
         $stmt = $this->conn->prepare($sql);
         if (!$stmt) {
-    return false;
-}
+            return false;
+            }
         $stmt->bind_param("idddsss", $userId, $subtotal, $shippingFee, $total, $paymentMethod, $address, $phone);
-        
         if ($stmt->execute()) {
             return $this->conn->insert_id;
         } else {
