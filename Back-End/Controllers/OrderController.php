@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../Models/Order.php';
 require_once __DIR__ . '/../Models/OrderItems.php';
-class OrdersControllers {
+class OrderController {
     private $conn;
     private $order;
     private $orderItems;

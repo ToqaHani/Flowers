@@ -1,26 +1,50 @@
 <?php
+
 require_once __DIR__ . '/../Controllers/UserController.php';
 
 $userController = new UserController($conn);
 
+
+// GET: Get all users
 if ($method === 'GET' && $action === 'getUsers') {
-    $users = $userController->getUsers();
-    if ($users) {
-        $usersArray = [];
-        while ($row = $users->fetch_assoc()) {
-            $usersArray[] = $row;
-        }
-        echo json_encode($usersArray);
+
+    // Admin access only
+    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        echo json_encode(['error' => 'Forbidden']);
         exit;
-    } else {
+    }
+
+    $users = $userController->getUsers();
+
+    if ($users === false) {
         http_response_code(500);
         echo json_encode(['message' => 'Failed to fetch users']);
+        exit;
     }
+
+    $usersArray = [];
+
+    while ($row = $users->fetch_assoc()) {
+        $usersArray[] = $row;
+    }
+
+    echo json_encode($usersArray);
+    exit;
 }
 
+
+// POST: Create a new user
 if ($method === 'POST' && $action === 'createUser') {
-    $rawInput = file_get_contents("php://input");
-    $data = json_decode($rawInput, true);
+
+    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        echo json_encode(['error' => 'Forbidden']);
+        exit;
+    }
+
+    $data = json_decode(file_get_contents("php://input"), true);
+
     if (!is_array($data) || empty($data)) {
         $data = $_POST;
     }
@@ -32,6 +56,7 @@ if ($method === 'POST' && $action === 'createUser') {
     }
 
     $userId = $userController->createUser($data);
+
     if ($userId === false) {
         http_response_code(400);
         echo json_encode(['error' => 'Failed to create user']);
@@ -39,18 +64,43 @@ if ($method === 'POST' && $action === 'createUser') {
     }
 
     http_response_code(201);
+
     echo json_encode([
         'message' => 'User created successfully',
         'user_id' => $userId
     ]);
+
+    exit;
 }
 
+
+// POST: Delete a user
 if ($method === 'POST' && $action === 'deleteUser') {
-    $rawInput = file_get_contents("php://input");
-    $data = json_decode($rawInput, true);
+
+    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        echo json_encode(['error' => 'Forbidden']);
+        exit;
+    }
+
+    $data = json_decode(file_get_contents("php://input"), true);
+
+    if (!is_array($data)) {
+        $data = [];
+    }
+
     $userId = $data['user_id'] ?? ($_POST['user_id'] ?? ($_GET['user_id'] ?? null));
 
+    $userId = filter_var($userId, FILTER_VALIDATE_INT);
+
+    if ($userId === false || $userId === null || $userId <= 0) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Invalid user ID']);
+        exit;
+    }
+
     $deleted = $userController->deleteUser($userId);
+
     if (!$deleted) {
         http_response_code(400);
         echo json_encode(['error' => 'Failed to delete user']);
@@ -61,57 +111,71 @@ if ($method === 'POST' && $action === 'deleteUser') {
     exit;
 }
 
+
+// POST: Register a new customer
 if ($method === 'POST' && $action === 'register') {
-    $rawInput = file_get_contents("php://input");
-    $data = json_decode($rawInput, true);
+
+    $data = json_decode(file_get_contents("php://input"), true);
+
     if (!is_array($data) || empty($data)) {
         $data = $_POST;
     }
 
     $result = $userController->registerUser($data);
+
     if (isset($result['error'])) {
         http_response_code(400);
         echo json_encode(['error' => $result['error']]);
         exit;
     }
 
-    $_SESSION['user_id']   = $result['user_id'];
+    $_SESSION['user_id'] = $result['user_id'];
     $_SESSION['user_role'] = $result['role'];
 
     http_response_code(201);
+
     echo json_encode([
         'message' => 'Registered successfully',
         'user_id' => $result['user_id'],
-        'role'    => $result['role']
+        'role' => $result['role']
     ]);
+
     exit;
 }
 
+
+// POST: Login
 if ($method === 'POST' && $action === 'login') {
-    $rawInput = file_get_contents("php://input");
-    $data = json_decode($rawInput, true);
+
+    $data = json_decode(file_get_contents("php://input"), true);
+
     if (!is_array($data) || empty($data)) {
         $data = $_POST;
     }
 
-    $email    = $data['email'] ?? '';
+    $email = $data['email'] ?? '';
     $password = $data['password'] ?? '';
 
     $loggedInUser = $userController->loginUser($email, $password);
+
     if (!$loggedInUser) {
         http_response_code(401);
         echo json_encode(['error' => 'Invalid email or password']);
         exit;
     }
 
-    $_SESSION['user_id']   = $loggedInUser['user_id'];
+    session_regenerate_id(true);
+
+    $_SESSION['user_id'] = $loggedInUser['user_id'];
     $_SESSION['full_name'] = $loggedInUser['full_name'];
     $_SESSION['user_role'] = $loggedInUser['role'];
 
     echo json_encode([
         'message' => 'Login successful',
-        'user'    => $loggedInUser
+        'user' => $loggedInUser
     ]);
+
     exit;
 }
+
 ?>

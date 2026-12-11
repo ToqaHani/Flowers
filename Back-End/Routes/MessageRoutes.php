@@ -1,104 +1,127 @@
 <?php
 
-require_once __DIR__ . '/../Controllers/ContactController.php';
+require_once __DIR__ . '/../Controllers/MessageController.php';
 
-$contactController = new ContactController($conn);
+$messageController = new MessageController($conn);
 
+
+// POST: Send a new message
 if ($method === 'POST' && $action === 'sendMessage') {
 
-    $name = trim($_POST['name'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $subject = trim($_POST['subject'] ?? '');
-    $message = trim($_POST['message'] ?? '');
+    $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
 
-    if (empty($name) || empty($email) || empty($subject) || empty($message)) {
-        http_response_code(400);
-        echo json_encode([
-            'success' => false,
-            'message' => 'Please fill in all fields.'
-        ]);
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        http_response_code(400);
-        echo json_encode([
-            'success' => false,
-            'message' => 'Please enter a valid email.'
-        ]);
-    } else {
-        $result = $contactController->sendMessage(
-            $name,
-            $email,
-            $subject,
-            $message
-        );
+    if (str_contains($contentType, 'application/json')) {
 
-        if ($result) {
-            echo json_encode([
-                'success' => true,
-                'message' => 'Your message has been sent successfully!'
-            ]);
-        } else {
-            http_response_code(500);
+        $data = json_decode(file_get_contents('php://input'), true);
+
+        if (!is_array($data)) {
+            http_response_code(400);
             echo json_encode([
                 'success' => false,
-                'message' => 'Something went wrong.'
+                'message' => 'Invalid request data.'
             ]);
+            exit;
         }
+
+    } else {
+        $data = $_POST;
     }
 
-} elseif ($method === 'GET' && $action === 'allMessages') {
+    $name = $data['name'] ?? '';
+    $email = $data['email'] ?? '';
+    $subject = $data['subject'] ?? '';
+    $message = $data['message'] ?? '';
 
-    $result = $contactController->getAllMessages();
+    $result = $messageController->sendMessage(
+        $name,
+        $email,
+        $subject,
+        $message
+    );
 
-    if ($result) {
-        $messages = [];
+    if (!$result['success']) {
+        http_response_code(400);
+    }
 
-        while ($row = $result->fetch_assoc()) {
-            $messages[] = $row;
-        }
+    echo json_encode($result);
 
-        echo json_encode([
-            'success' => true,
-            'messages' => $messages
-        ]);
-    } else {
+    exit;
+}
+
+
+// GET: Get all messages
+if ($method === 'GET' && $action === 'allMessages') {
+
+    $messages = $messageController->getAllMessages();
+
+    if ($messages === false) {
+
         http_response_code(500);
+
         echo json_encode([
             'success' => false,
             'message' => 'Failed to get messages.'
         ]);
+
+        exit;
     }
 
-} elseif ($method === 'GET' && $action === 'messageDetails') {
+    echo json_encode([
+        'success' => true,
+        'messages' => $messages
+    ]);
+
+    exit;
+}
+
+
+// GET: Get message details
+if ($method === 'GET' && $action === 'messageDetails') {
 
     $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
     if (!$id || $id <= 0) {
+
         http_response_code(400);
+
         echo json_encode([
             'success' => false,
             'message' => 'Invalid message ID.'
         ]);
-    } else {
-        $message = $contactController->getMessageById($id);
 
-        if ($message) {
-            if ($message['status'] === 'Unread') {
-                $contactController->markAsRead($id);
-                $message['status'] = 'Read';
-            }
+        exit;
+    }
 
-            echo json_encode([
-                'success' => true,
-                'message' => $message
-            ]);
-        } else {
-            http_response_code(404);
-            echo json_encode([
-                'success' => false,
-                'message' => 'Message not found.'
-            ]);
+    $message = $messageController->getMessageById($id);
+
+    if (!$message) {
+
+        http_response_code(404);
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Message not found.'
+        ]);
+
+        exit;
+    }
+
+    // Mark message as read
+    if ($message['status'] === 'unread') {
+
+        $result = $messageController->markAsRead($id);
+
+        if ($result) {
+            $message['status'] = 'read';
         }
     }
+
+    echo json_encode([
+        'success' => true,
+        'message' => $message
+    ]);
+
+    exit;
 }
 
 ?>
