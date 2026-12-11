@@ -19,7 +19,7 @@ if ($method === 'GET' && $action === 'getUsers') {
 
     if ($users === false) {
         http_response_code(500);
-        echo json_encode(['message' => 'Failed to fetch users']);
+        echo json_encode(['error' => 'Failed to fetch users']);
         exit;
     }
 
@@ -37,6 +37,7 @@ if ($method === 'GET' && $action === 'getUsers') {
 // POST: Create a new user
 if ($method === 'POST' && $action === 'createUser') {
 
+    // Admin access only
     if (($_SESSION['user_role'] ?? '') !== 'admin') {
         http_response_code(403);
         echo json_encode(['error' => 'Forbidden']);
@@ -57,7 +58,7 @@ if ($method === 'POST' && $action === 'createUser') {
 
     $userId = $userController->createUser($data);
 
-    if ($userId === false) {
+    if (!$userId) {
         http_response_code(400);
         echo json_encode(['error' => 'Failed to create user']);
         exit;
@@ -77,6 +78,7 @@ if ($method === 'POST' && $action === 'createUser') {
 // POST: Delete a user
 if ($method === 'POST' && $action === 'deleteUser') {
 
+    // Admin access only
     if (($_SESSION['user_role'] ?? '') !== 'admin') {
         http_response_code(403);
         echo json_encode(['error' => 'Forbidden']);
@@ -89,13 +91,21 @@ if ($method === 'POST' && $action === 'deleteUser') {
         $data = [];
     }
 
-    $userId = $data['user_id'] ?? ($_POST['user_id'] ?? ($_GET['user_id'] ?? null));
+    $userId = $data['user_id']
+        ?? ($_POST['user_id'] ?? ($_GET['user_id'] ?? null));
 
     $userId = filter_var($userId, FILTER_VALIDATE_INT);
 
     if ($userId === false || $userId === null || $userId <= 0) {
         http_response_code(400);
         echo json_encode(['error' => 'Invalid user ID']);
+        exit;
+    }
+
+    // Prevent admin from deleting their own account
+    if ($userId == ($_SESSION['user_id'] ?? 0)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'You cannot delete your own account']);
         exit;
     }
 
@@ -129,7 +139,10 @@ if ($method === 'POST' && $action === 'register') {
         exit;
     }
 
+    session_regenerate_id(true);
+
     $_SESSION['user_id'] = $result['user_id'];
+    $_SESSION['full_name'] = $data['full_name'] ?? '';
     $_SESSION['user_role'] = $result['role'];
 
     http_response_code(201);

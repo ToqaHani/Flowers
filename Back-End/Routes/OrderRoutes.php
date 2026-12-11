@@ -20,7 +20,7 @@ if ($method === 'GET' && $action === 'myOrders') {
 
     if ($orders === false) {
         http_response_code(500);
-        echo json_encode(['message' => 'Failed to fetch orders']);
+        echo json_encode(['error' => 'Failed to fetch orders']);
         exit;
     }
 
@@ -59,7 +59,7 @@ if ($method === 'GET' && $action === 'orderDetails') {
         $userId
     );
 
-    if (!$orderDetails) {
+    if ($orderDetails === false) {
         http_response_code(404);
         echo json_encode(['error' => 'Order not found']);
         exit;
@@ -102,17 +102,20 @@ if ($method === 'POST' && $action === 'createOrder') {
     }
 
     $paymentMethod = $data['paymentMethod'] ?? '';
-    $address = trim((string) ($data['address'] ?? ''));
-    $phone = trim((string) ($data['phone'] ?? ''));
+    $address = $data['address'] ?? '';
+    $phone = $data['phone'] ?? '';
     $items = $data['items'] ?? [];
 
     $allowedPayments = ['credit', 'cash', 'insta'];
 
+    // Validate order data
     if (
         !is_string($paymentMethod) ||
         !in_array($paymentMethod, $allowedPayments, true) ||
-        $address === '' ||
-        $phone === '' ||
+        !is_string($address) ||
+        trim($address) === '' ||
+        !is_string($phone) ||
+        trim($phone) === '' ||
         !is_array($items) ||
         empty($items)
     ) {
@@ -121,6 +124,7 @@ if ($method === 'POST' && $action === 'createOrder') {
         exit;
     }
 
+    // Validate order items
     foreach ($items as $item) {
 
         if (
@@ -137,14 +141,16 @@ if ($method === 'POST' && $action === 'createOrder') {
         }
     }
 
+    // Shipping fee
     $shippingFee = 0;
 
+    // Create order
     $orderId = $orderController->createOrder(
         $userId,
         $shippingFee,
         $paymentMethod,
-        $address,
-        $phone,
+        trim($address),
+        trim($phone),
         $items
     );
 

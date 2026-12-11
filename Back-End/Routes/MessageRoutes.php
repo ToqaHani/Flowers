@@ -16,10 +16,12 @@ if ($method === 'POST' && $action === 'sendMessage') {
 
         if (!is_array($data)) {
             http_response_code(400);
+
             echo json_encode([
                 'success' => false,
                 'message' => 'Invalid request data.'
             ]);
+
             exit;
         }
 
@@ -44,18 +46,27 @@ if ($method === 'POST' && $action === 'sendMessage') {
     }
 
     echo json_encode($result);
-
     exit;
 }
 
 
-// GET: Get all messages
+// GET: Get all messages (Admin only)
 if ($method === 'GET' && $action === 'allMessages') {
+
+    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+        http_response_code(403);
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Forbidden.'
+        ]);
+
+        exit;
+    }
 
     $messages = $messageController->getAllMessages();
 
     if ($messages === false) {
-
         http_response_code(500);
 
         echo json_encode([
@@ -75,13 +86,23 @@ if ($method === 'GET' && $action === 'allMessages') {
 }
 
 
-// GET: Get message details
+// GET: Get message details (Admin only)
 if ($method === 'GET' && $action === 'messageDetails') {
+
+    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+        http_response_code(403);
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Forbidden.'
+        ]);
+
+        exit;
+    }
 
     $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
     if (!$id || $id <= 0) {
-
         http_response_code(400);
 
         echo json_encode([
@@ -95,7 +116,6 @@ if ($method === 'GET' && $action === 'messageDetails') {
     $message = $messageController->getMessageById($id);
 
     if (!$message) {
-
         http_response_code(404);
 
         echo json_encode([

@@ -1,28 +1,42 @@
 <?php
+
 require_once __DIR__ . '/../Models/Users.php';
 
-class UserController {
+class UserController
+{
     private $user;
 
-    public function __construct($db) {
+    public function __construct($db)
+    {
         $this->user = new User($db);
     }
 
-    public function getUsers() {
+    // Get all users
+    public function getUsers()
+    {
         return $this->user->getAllUsers();
     }
 
-    public function createUser($data) {
+    // Create a user (Admin operation)
+    public function createUser($data)
+    {
+        if (!is_array($data)) {
+            return false;
+        }
+
         $fullName = trim($data['full_name'] ?? '');
         $email = strtolower(trim($data['email'] ?? ''));
         $password = $data['password'] ?? '';
-        $phone = !empty(trim($data['phone'] ?? '')) ? trim($data['phone']) : null;
-        $address = !empty(trim($data['address'] ?? '')) ? trim($data['address']) : null;
+        $phone = trim($data['phone'] ?? '');
+        $address = trim($data['address'] ?? '');
 
         $roleInput = strtolower(trim($data['role'] ?? 'customer'));
-        $role = in_array($roleInput, ['admin', 'customer'], true) ? $roleInput : 'customer';
 
-        if ($fullName === '' || $email === '' || $password === '') {
+        if (
+            $fullName === '' ||
+            $email === '' ||
+            $password === ''
+        ) {
             return false;
         }
 
@@ -30,28 +44,50 @@ class UserController {
             return false;
         }
 
-        if ($this->user->emailExists($email)) {
+        if (strlen($password) < 8) {
             return false;
         }
 
-        return $this->user->createUser(
+        if (!in_array($roleInput, ['admin', 'customer'], true)) {
+            return false;
+        }
+
+        $exists = $this->user->emailExists($email);
+
+        if ($exists === true) {
+            return false;
+        }
+
+        $userId = $this->user->createUser(
             $fullName,
             $email,
             $password,
-            $phone,
-            $address,
-            $role
+            $phone !== '' ? $phone : null,
+            $address !== '' ? $address : null,
+            $roleInput
         );
+
+        return $userId;
     }
 
-    public function registerUser($data) {
+    // Register a new customer
+    public function registerUser($data)
+    {
+        if (!is_array($data)) {
+            return ['error' => 'Invalid request data'];
+        }
+
         $fullName = trim($data['full_name'] ?? '');
         $email = strtolower(trim($data['email'] ?? ''));
         $password = $data['password'] ?? '';
-        $phone = !empty(trim($data['phone'] ?? '')) ? trim($data['phone']) : null;
-        $address = !empty(trim($data['address'] ?? '')) ? trim($data['address']) : null;
+        $phone = trim($data['phone'] ?? '');
+        $address = trim($data['address'] ?? '');
 
-        if ($fullName === '' || $email === '' || $password === '') {
+        if (
+            $fullName === '' ||
+            $email === '' ||
+            $password === ''
+        ) {
             return ['error' => 'Full name, email, and password are required'];
         }
 
@@ -59,7 +95,13 @@ class UserController {
             return ['error' => 'Invalid email format'];
         }
 
-        if ($this->user->emailExists($email)) {
+        if (strlen($password) < 8) {
+            return ['error' => 'Password must be at least 8 characters'];
+        }
+
+        $exists = $this->user->emailExists($email);
+
+        if ($exists === true) {
             return ['error' => 'Email is already registered'];
         }
 
@@ -67,8 +109,8 @@ class UserController {
             $fullName,
             $email,
             $password,
-            $phone,
-            $address,
+            $phone !== '' ? $phone : null,
+            $address !== '' ? $address : null,
             'customer'
         );
 
@@ -82,11 +124,17 @@ class UserController {
         ];
     }
 
-    public function loginUser($email, $password) {
+    // Login
+    public function loginUser($email, $password)
+    {
         $email = strtolower(trim($email ?? ''));
         $password = $password ?? '';
 
         if ($email === '' || $password === '') {
+            return false;
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             return false;
         }
 
@@ -105,12 +153,18 @@ class UserController {
         return $userRow;
     }
 
-    public function deleteUser($userId) {
-        if (!filter_var($userId, FILTER_VALIDATE_INT) || $userId <= 0) {
+    // Delete a user
+    public function deleteUser($userId)
+    {
+        if (
+            !filter_var($userId, FILTER_VALIDATE_INT) ||
+            $userId <= 0
+        ) {
             return false;
         }
 
         return $this->user->deleteUser((int) $userId);
     }
 }
+
 ?>

@@ -14,16 +14,28 @@ final class MessageController
     // Send a new contact message
     public function sendMessage($name, $email, $subject, $message)
     {
+        if (
+            !is_string($name) ||
+            !is_string($email) ||
+            !is_string($subject) ||
+            !is_string($message)
+        ) {
+            return [
+                'success' => false,
+                'message' => 'Invalid input data.'
+            ];
+        }
+
         $name = trim($name);
-        $email = trim($email);
+        $email = strtolower(trim($email));
         $subject = trim($subject);
         $message = trim($message);
 
         if (
-            empty($name) ||
-            empty($email) ||
-            empty($subject) ||
-            empty($message)
+            $name === '' ||
+            $email === '' ||
+            $subject === '' ||
+            $message === ''
         ) {
             return [
                 'success' => false,
@@ -73,20 +85,28 @@ final class MessageController
     // Get message details
     public function getMessageById($id)
     {
-        if (!filter_var($id, FILTER_VALIDATE_INT) || $id < 1) {
+        if (
+            !filter_var($id, FILTER_VALIDATE_INT) ||
+            $id < 1
+        ) {
             return false;
         }
 
-        return $this->message->getMessageById($id);
+        return $this->message->getMessageById((int) $id);
     }
 
     // Mark message as read
     public function markAsRead($id)
     {
-        if (!filter_var($id, FILTER_VALIDATE_INT) || $id < 1) {
+        if (
+            !filter_var($id, FILTER_VALIDATE_INT) ||
+            $id < 1
+        ) {
             return false;
         }
 
-        return $this->message->markAsRead($id);
+        return $this->message->markAsRead((int) $id);
     }
 }
+
+?>
