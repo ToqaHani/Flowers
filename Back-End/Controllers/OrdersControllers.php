@@ -1,11 +1,14 @@
 <?php
 require_once __DIR__ . '/../Models/Order.php';
-class OrderController {
+require_once __DIR__ . '/../Models/OrderItems.php';
+class OrdersControllers {
     private $conn;
     private $order;
+    private $orderItems;
     public function __construct($db) {
         $this->conn = $db;
         $this->order = new Order($db);
+        $this->orderItems = new OrderItems($db);
     }
 
     public function getMyOrders($userId) {
@@ -17,7 +20,7 @@ class OrderController {
         if (!$orderDetails || $orderDetails->num_rows == 0) {
             return false;
         }
-        $orderItems = $this->order->getOrderItems($orderId, $userId);
+        $orderItems = $this->orderItems->getOrderItems($orderId, $userId);
         if (!$orderItems) {
             return false;
         }
@@ -43,7 +46,7 @@ class OrderController {
             throw new Exception("Failed to create order");
         }
 
-        $itemsAdded = $this->order->addOrderItems($orderId, $items);
+        $itemsAdded = $this->orderItems->addOrderItems($orderId, $items);
 
         if ($itemsAdded === false) {
             throw new Exception("Failed to add order items");
