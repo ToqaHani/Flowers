@@ -9,7 +9,7 @@ async function loadDashboard() {
     try {
 
         const response = await fetch(
-            'http://localhost:8000/server.php?action=dashboard',
+            'http://127.0.0.1:8000/Back-End/server.php?action=dashboard',
             {
                 method: 'GET',
                 credentials: 'include'

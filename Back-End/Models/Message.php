@@ -30,6 +30,7 @@ class Message
         return $result;
     }
 
+
     // Get all contact messages
     public function getAllMessages()
     {
@@ -52,8 +53,13 @@ class Message
 
         $stmt->close();
 
+        if (!$result) {
+            return false;
+        }
+
         return $result;
     }
+
 
     // Get one message by its ID
     public function getMessageById($messageId)
@@ -83,6 +89,7 @@ class Message
 
         return $message ?: false;
     }
+
 
     // Mark message as read
     public function markAsRead($messageId)

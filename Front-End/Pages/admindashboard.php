@@ -1,6 +1,23 @@
+<?php
+
+session_start();
+
+// Check if user is logged in
+if (!isset($_SESSION['user_id'])) {
+    header("Location: auth.html");
+    exit;
+}
+
+// Check if user is an admin
+if (($_SESSION['user_role'] ?? '') !== 'admin') {
+    header("Location: home.html");
+    exit;
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
-<!-- php -S localhost:8000 -->
 
 <head>
     <meta charset="UTF-8">
@@ -13,12 +30,15 @@
 </head>
 
 <body>
-    <?php include '../components/sidebar/sidebar.php';?>
+
+    <?php include __DIR__ . '/../components/sidebar/sidebar.php'; ?>
+
     <section class="title">
         <h1>Dashboard</h1>
     </section>
 
     <div class="cards">
+
         <div class="card">
             <span>Total Products</span>
             <h2 id="totalProducts">0</h2>
@@ -38,9 +58,11 @@
             <span>Total Revenue</span>
             <h2 id="totalRevenue">0</h2>
         </div>
+
     </div>
 
     <div class="details">
+
         <div class="chart-container">
             <h3>Sales Overview</h3>
             <canvas id="salesChart"></canvas>
@@ -64,8 +86,16 @@
                 </tbody>
             </table>
         </div>
+
     </div>
-    <script src="../JS/dashboard.js"></script>
+
+    <script src="../JS/Dashboard/dashboard.js"></script>
+    <script src="../JS/myprofile-auth/auth.js"></script>
+
+</body>
+
+</html>
+
 </body>
 
 </html>

@@ -26,7 +26,7 @@ final class DashboardController
             $flowerStats = $this->flower->getStats();
 
             // Get users
-            $usersResult = $this->user->getAllUsers();
+            $usersResult = $this->user->getAllCustomers();
 
             if ($usersResult === false) {
                 throw new Exception('Failed to retrieve users.');

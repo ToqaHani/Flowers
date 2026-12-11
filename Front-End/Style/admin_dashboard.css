@@ -90,6 +90,58 @@ body {
   max-width: 100%;
 }
 
+/* Recent Orders Table */
+.recent-orders {
+  overflow-x: auto;
+}
+
+.recent-orders table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  min-width: 450px;
+}
+
+.recent-orders thead {
+  background-color: var(--pink);
+}
+
+.recent-orders th {
+  padding: 14px 12px;
+  color: var(--dark);
+  font-weight: bold;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--rose);
+}
+
+.recent-orders td {
+  padding: 14px 12px;
+  color: var(--dark);
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+.recent-orders tbody tr {
+  transition: background-color 0.3s;
+}
+
+.recent-orders tbody tr:hover {
+  background-color: var(--cream);
+}
+
+.recent-orders tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Empty Table Message */
+.recent-orders td[colspan="5"] {
+  text-align: center;
+  padding: 25px 10px;
+  color: #888;
+  font-style: italic;
+}
+
 /* Tablets */
 @media (max-width: 1000px) {
   body {

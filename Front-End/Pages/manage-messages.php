@@ -1,11 +1,11 @@
 <?php
 
 require_once "../../Back-End/Config/database.php";
-require_once "../../Back-End/Controllers/ContactController.php";
+require_once "../../Back-End/Controllers/MessageController.php";
 
-$contactController = new ContactController($conn);
+$message = new Message($conn);
 
-$result = $contactController->getAllMessages();
+$result = $message->getAllMessages();
 
 $messages = [];
 
@@ -27,8 +27,10 @@ if ($result) {
     <title>Manage Messages</title>
 
     <link rel="stylesheet" href="../Style/style.css">
-    <link rel="stylesheet" href="../components/sidebar/sidebar.css">
     <link rel="stylesheet" href="../Style/manage_messages.css ">
+    <link rel="stylesheet" href="../components/sidebar/sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
 </head>
 
 <body>

@@ -15,49 +15,6 @@ body {
   min-height: 100vh;
 }
 
-/* السايدبار */
-.sidebar {
-  width: 220px;
-  background-color: #FFFFFF;
-  padding: 25px 15px;
-  border-right: 1px solid #EAE4DD;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: #C84B61;
-  margin-bottom: 30px;
-}
-
-.logo h2 {
-  font-size: 25px;
-}
-
-.sidebar ul {
-  list-style: none;
-}
-
-.sidebar ul li {
-  margin-bottom: 10px;
-}
-
-.sidebar ul li a {
-  display: block;
-  padding: 10px 15px;
-  text-decoration: none;
-  color: #555;
-  border-radius: 8px;
-}
-
-.sidebar ul li.active a,
-.sidebar ul li a:hover {
-  background-color: #C84B61;
-  color: #FFFFFF;
-}
-
 /* المحتوى */
 .content {
   flex: 1;

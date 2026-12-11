@@ -28,6 +28,26 @@ class User
         return $result ? $result : false;
     }
 
+    // Get all customers without their passwords
+    public function getAllCustomers()
+    {
+        $sql = "SELECT
+                    user_id,
+                    full_name,
+                    email,
+                    phone,
+                    address,
+                    role,
+                    created_at
+                FROM users
+                WHERE role = 'customer'
+                ORDER BY created_at DESC";
+
+        $result = $this->conn->query($sql);
+
+        return $result ? $result : false;
+    }
+
     // Create a new user
     public function createUser(
         $fullName,

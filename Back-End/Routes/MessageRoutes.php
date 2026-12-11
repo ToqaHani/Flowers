@@ -53,7 +53,10 @@ if ($method === 'POST' && $action === 'sendMessage') {
 // GET: Get all messages (Admin only)
 if ($method === 'GET' && $action === 'allMessages') {
 
-    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+    if (
+        !isset($_SESSION['user_id']) ||
+        ($_SESSION['user_role'] ?? '') !== 'admin'
+    ) {
         http_response_code(403);
 
         echo json_encode([
@@ -89,7 +92,10 @@ if ($method === 'GET' && $action === 'allMessages') {
 // GET: Get message details (Admin only)
 if ($method === 'GET' && $action === 'messageDetails') {
 
-    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+    if (
+        !isset($_SESSION['user_id']) ||
+        ($_SESSION['user_role'] ?? '') !== 'admin'
+    ) {
         http_response_code(403);
 
         echo json_encode([

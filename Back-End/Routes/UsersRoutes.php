@@ -9,7 +9,10 @@ $userController = new UserController($conn);
 if ($method === 'GET' && $action === 'getUsers') {
 
     // Admin access only
-    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+    if (
+        !isset($_SESSION['user_id']) ||
+        ($_SESSION['user_role'] ?? '') !== 'admin'
+    ) {
         http_response_code(403);
         echo json_encode(['error' => 'Forbidden']);
         exit;
@@ -38,7 +41,10 @@ if ($method === 'GET' && $action === 'getUsers') {
 if ($method === 'POST' && $action === 'createUser') {
 
     // Admin access only
-    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+    if (
+        !isset($_SESSION['user_id']) ||
+        ($_SESSION['user_role'] ?? '') !== 'admin'
+    ) {
         http_response_code(403);
         echo json_encode(['error' => 'Forbidden']);
         exit;
@@ -79,7 +85,10 @@ if ($method === 'POST' && $action === 'createUser') {
 if ($method === 'POST' && $action === 'deleteUser') {
 
     // Admin access only
-    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+    if (
+        !isset($_SESSION['user_id']) ||
+        ($_SESSION['user_role'] ?? '') !== 'admin'
+    ) {
         http_response_code(403);
         echo json_encode(['error' => 'Forbidden']);
         exit;
@@ -186,6 +195,36 @@ if ($method === 'POST' && $action === 'login') {
     echo json_encode([
         'message' => 'Login successful',
         'user' => $loggedInUser
+    ]);
+
+    exit;
+}
+
+
+// POST: Logout
+if ($method === 'POST' && $action === 'logout') {
+
+    $_SESSION = [];
+
+    if (ini_get("session.use_cookies")) {
+        $params = session_get_cookie_params();
+
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $params['path'],
+            $params['domain'],
+            $params['secure'],
+            $params['httponly']
+        );
+    }
+
+    session_destroy();
+
+    echo json_encode([
+        'success' => true,
+        'message' => 'Logged out successfully.'
     ]);
 
     exit;

@@ -55,7 +55,7 @@ if (signupForm) {
 
         try {
             const response = await fetch(
-                "http://localhost:8000/server.php?action=register",
+                "http://127.0.0.1:8000/Back-End/server.php?action=register",
                 {
                     method: "POST",
                     credentials: "include",
@@ -98,7 +98,7 @@ if (loginForm) {
 
         try {
             const response = await fetch(
-                "http://localhost:8000/server.php?action=login",
+                "http://127.0.0.1:8000/Back-End/server.php?action=login",
                 {
                     method: "POST",
                     credentials: "include",
@@ -118,9 +118,21 @@ if (loginForm) {
                 throw new Error(result.error || result.message || "Login failed.");
             }
 
-            showMessage(loginForm, result.message || "Login successful!", true);
+            if (!result.user || !result.user.role) {
+                throw new Error("User role was not returned by the server.");
+            }
+
+            showMessage(loginForm, "Login successful! Redirecting...", true);
 
             console.log("Logged in user:", result.user);
+
+            // Redirect according to user role
+            if (result.user.role === "admin") {
+                window.location.href = "http://127.0.0.1:8000/Front-End/Pages/admindashboard.php";
+            }
+            else {
+                window.location.href = "home.html";
+            }
 
         }
         catch (error) {

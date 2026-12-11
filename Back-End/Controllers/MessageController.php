@@ -86,8 +86,8 @@ final class MessageController
     public function getMessageById($id)
     {
         if (
-            !filter_var($id, FILTER_VALIDATE_INT) ||
-            $id < 1
+            filter_var($id, FILTER_VALIDATE_INT) === false ||
+            (int) $id <= 0
         ) {
             return false;
         }
@@ -99,8 +99,8 @@ final class MessageController
     public function markAsRead($id)
     {
         if (
-            !filter_var($id, FILTER_VALIDATE_INT) ||
-            $id < 1
+            filter_var($id, FILTER_VALIDATE_INT) === false ||
+            (int) $id <= 0
         ) {
             return false;
         }
