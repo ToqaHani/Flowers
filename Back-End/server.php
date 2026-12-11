@@ -14,5 +14,6 @@ require_once __DIR__ . "/Routes/FlowerRoutes.php";
 require_once __DIR__ . "/Routes/UsersRoutes.php";
 require_once __DIR__ . "/Routes/OrderRoutes.php";
 require_once __DIR__ . "/Routes/MessageRoutes.php";
+require_once __DIR__ . "/Routes/DashboardRoutes.php";
 
 ?>
