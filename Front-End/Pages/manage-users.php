@@ -1,3 +1,20 @@
+<?php
+
+session_start();
+
+// Check if user is logged in
+if (!isset($_SESSION['user_id'])) {
+    header("Location: auth.html");
+    exit;
+}
+
+// Check if user is an admin
+if (($_SESSION['user_role'] ?? '') !== 'admin') {
+    header("Location: home.html");
+    exit;
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 

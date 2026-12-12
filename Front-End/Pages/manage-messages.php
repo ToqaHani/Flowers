@@ -1,18 +1,17 @@
 <?php
 
-require_once "../../Back-End/Config/database.php";
-require_once "../../Back-End/Controllers/MessageController.php";
+session_start();
 
-$message = new Message($conn);
+// Check if user is logged in
+if (!isset($_SESSION['user_id'])) {
+    header("Location: auth.html");
+    exit;
+}
 
-$result = $message->getAllMessages();
-
-$messages = [];
-
-if ($result) {
-    while ($row = $result->fetch_assoc()) {
-        $messages[] = $row;
-    }
+// Check if user is an admin
+if (($_SESSION['user_role'] ?? '') !== 'admin') {
+    header("Location: home.html");
+    exit;
 }
 
 ?>
@@ -57,31 +56,6 @@ if ($result) {
 
 
                 <tbody>
-
-
-                    <?php foreach ($messages as $message): ?>
-
-                    <tr>
-                        <td><?= htmlspecialchars($message['name']) ?></td>
-
-                        <td><?= htmlspecialchars($message['email']) ?></td>
-
-                        <td><?= htmlspecialchars($message['subject']) ?></td>
-
-                        <td><?= date('Y-m-d', strtotime($message['created_at'])) ?></td>
-
-                        <td>
-                            <a href="view-message.php?id=<?= $message['id'] ?>">
-                                View
-                            </a>
-                        </td>
-
-                        <td>
-                            <?= htmlspecialchars($message['status']) ?>
-                        </td>
-                    </tr>
-
-                    <?php endforeach; ?>
 
 
                 </tbody>

@@ -91,11 +91,6 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
     <script src="../JS/Dashboard/dashboard.js"></script>
     <script src="../JS/myprofile-auth/auth.js"></script>
-
-</body>
-
-</html>
-
 </body>
 
 </html>
