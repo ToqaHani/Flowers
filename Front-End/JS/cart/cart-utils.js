@@ -9,6 +9,51 @@ const WARD_API_PUBLIC_URL =
     "http://127.0.0.1:8000/Back-End/public";
 
 
+// Check if user is logged in
+async function checkWardLogin() {
+
+    try {
+
+        const response = await fetch(
+            `${WARD_API_BASE_URL}?action=myProfile`,
+            {
+                method: "GET",
+                credentials: "include",
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        if (response.status === 401) {
+            return false;
+        }
+
+        const result = await response.json();
+
+        return response.ok && result.success === true;
+
+    } catch (error) {
+
+        console.error("Login check failed:", error);
+
+        throw new Error(
+            "Could not verify your login. Please try again."
+        );
+
+    }
+
+}
+
+
+// Redirect user to login page
+function redirectToWardLogin() {
+
+    window.location.href = "auth.html";
+
+}
+
+
 // Get cart from localStorage
 function getWardCart() {
 
@@ -109,7 +154,21 @@ function formatWardPrice(value) {
 
 
 // Add product to cart
-function addWardCartItem(product, quantity = 1) {
+async function addWardCartItem(product, quantity = 1) {
+
+    // Check login first
+    const isLoggedIn = await checkWardLogin();
+
+    if (!isLoggedIn) {
+
+        alert("Please login first to add products to your cart.");
+
+        redirectToWardLogin();
+
+        return false;
+
+    }
+
 
     const productId = Number(
         product.flower_id ?? product.id ?? product.product_id

@@ -81,7 +81,6 @@ if ($method === 'GET' && $action === 'adminOrderDetails') {
 
 if ($method === 'POST' && $action === 'updateOrderStatus') {
 
-    // Admin access only
     if (($_SESSION['user_role'] ?? '') !== 'admin') {
         http_response_code(403);
         echo json_encode(['error' => 'Forbidden']);
@@ -134,9 +133,12 @@ if ($method === 'POST' && $action === 'updateOrderStatus') {
 
 if ($method === 'GET' && $action === 'myOrders') {
 
-    $userId = $_SESSION['user_id'] ?? null;
+    $userId = filter_var(
+        $_SESSION['user_id'] ?? null,
+        FILTER_VALIDATE_INT
+    );
 
-    if (!$userId) {
+    if (!$userId || $userId <= 0) {
         http_response_code(401);
         echo json_encode(['error' => 'Unauthorized']);
         exit;
@@ -167,9 +169,12 @@ if ($method === 'GET' && $action === 'myOrders') {
 
 if ($method === 'GET' && $action === 'orderDetails') {
 
-    $userId = $_SESSION['user_id'] ?? null;
+    $userId = filter_var(
+        $_SESSION['user_id'] ?? null,
+        FILTER_VALIDATE_INT
+    );
 
-    if (!$userId) {
+    if (!$userId || $userId <= 0) {
         http_response_code(401);
         echo json_encode(['error' => 'Unauthorized']);
         exit;
@@ -217,9 +222,12 @@ if ($method === 'GET' && $action === 'orderDetails') {
 
 if ($method === 'POST' && $action === 'createOrder') {
 
-    $userId = $_SESSION['user_id'] ?? null;
+    $userId = filter_var(
+        $_SESSION['user_id'] ?? null,
+        FILTER_VALIDATE_INT
+    );
 
-    if (!$userId) {
+    if (!$userId || $userId <= 0) {
         http_response_code(401);
         echo json_encode(['error' => 'Unauthorized']);
         exit;

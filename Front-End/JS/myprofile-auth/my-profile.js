@@ -11,13 +11,17 @@ const sidebarName = document.getElementById("sidebarName");
 const sidebarEmail = document.getElementById("sidebarEmail");
 
 const message = document.getElementById("message");
+const saveButton = profileForm?.querySelector('button[type="submit"]');
+
 
 // Display messages
 function showProfileMessage(text, isSuccess) {
-    message.textContent = text;
+    if (!message) return;
 
+    message.textContent = text;
     message.style.color = isSuccess ? "green" : "red";
 }
+
 
 // Update sidebar information
 function updateSidebar(user) {
@@ -29,6 +33,7 @@ function updateSidebar(user) {
         sidebarEmail.textContent = user.email || "";
     }
 }
+
 
 // Load current user's profile
 async function loadProfile() {
@@ -51,20 +56,18 @@ async function loadProfile() {
 
         const user = result.user;
 
-        // Fill form fields
         fullNameInput.value = user.full_name || "";
         emailInput.value = user.email || "";
         phoneInput.value = user.phone || "";
         addressInput.value = user.address || "";
 
-        // Update sidebar
         updateSidebar(user);
 
     } catch (error) {
         console.error("Profile Error:", error);
 
         showProfileMessage(
-            error.message || "Something went wrong while loading your profile.",
+            error.message || "Failed to load profile.",
             false
         );
     }
@@ -93,6 +96,11 @@ profileForm.addEventListener("submit", async function (event) {
     }
 
     try {
+        if (saveButton) {
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+        }
+
         const response = await fetch(`${API_URL}?action=updateProfile`, {
             method: "POST",
             credentials: "include",
@@ -113,7 +121,6 @@ profileForm.addEventListener("submit", async function (event) {
             throw new Error(result.error || "Failed to update profile");
         }
 
-        // Update sidebar with saved information
         updateSidebar(result.user);
 
         showProfileMessage("Profile updated successfully!", true);
@@ -122,9 +129,15 @@ profileForm.addEventListener("submit", async function (event) {
         console.error("Update Profile Error:", error);
 
         showProfileMessage(
-            error.message || "Something went wrong while updating your profile.",
+            error.message || "Failed to update profile.",
             false
         );
+
+    } finally {
+        if (saveButton) {
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Changes";
+        }
     }
 });
 

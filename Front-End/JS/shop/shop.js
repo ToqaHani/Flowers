@@ -68,22 +68,18 @@ function getImagePath(image) {
 
     image = String(image).trim();
 
-    // External image URL
     if (/^https?:\/\//i.test(image)) {
         return image;
     }
 
-    // Uploaded images from admin dashboard
     if (image.startsWith("/uploads/flowers/")) {
         return `http://127.0.0.1:8000/Back-End/public${image}`;
     }
 
-    // Other absolute paths
     if (image.startsWith("/")) {
         return `http://127.0.0.1:8000${image}`;
     }
 
-    // Relative paths
     return image;
 
 }
@@ -200,7 +196,6 @@ function createBouquetCard(product) {
 // Display products in their correct sections
 function displayProducts(products) {
 
-    // Empty all product containers first
     Object.values(SHOP_SECTIONS).forEach(sectionInfo => {
 
         const section = document.getElementById(sectionInfo.id);
@@ -214,19 +209,18 @@ function displayProducts(products) {
     });
 
 
-    // Add each product to its category
     products.forEach(product => {
 
         const category = String(product.category || "").trim();
 
         const sectionInfo = SHOP_SECTIONS[category];
 
-        // Ignore products with unknown categories
         if (!sectionInfo) {
 
             console.warn("Unknown product category:", category);
 
             return;
+
         }
 
         const section = document.getElementById(sectionInfo.id);
@@ -300,7 +294,6 @@ async function loadProducts() {
 
         }
 
-        // Get flowers from the API response
         const products = result.data?.flowers || [];
 
         if (!Array.isArray(products)) {
@@ -322,7 +315,7 @@ async function loadProducts() {
 }
 
 
-// Search products
+// Search elements
 const searchInput = document.getElementById("search-input");
 const searchForm = document.getElementById("search-form");
 const suggestions = document.getElementById("search-suggestions");
@@ -354,7 +347,6 @@ function searchProducts(value) {
     });
 
 
-    // Hide categories with no matching products
     document.querySelectorAll(".collection").forEach(section => {
 
         const visibleProducts = [
@@ -384,6 +376,7 @@ if (searchInput && searchForm && suggestions) {
             searchProducts("");
 
             return;
+
         }
 
 
@@ -406,6 +399,7 @@ if (searchInput && searchForm && suggestions) {
                 '<div class="no-results">No products found ♡</div>';
 
             return;
+
         }
 
 
@@ -443,7 +437,7 @@ if (searchInput && searchForm && suggestions) {
     });
 
 
-    // Close suggestions when clicking outside
+    // Close suggestions
     document.addEventListener("click", function (event) {
 
         if (!searchForm.contains(event.target)) {

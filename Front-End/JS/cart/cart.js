@@ -6,8 +6,19 @@ const checkoutPanel = document.getElementById("checkout-panel");
 const checkoutForm = document.getElementById("checkout-form");
 const checkoutMessage = document.getElementById("checkout-message");
 const placeOrderButton = document.getElementById("place-order-btn");
+const checkoutButton = document.getElementById("checkout");
 
+const customerName = document.getElementById("customer-name");
+const customerEmail = document.getElementById("customer-email");
+const customerPhone = document.getElementById("customer-phone");
+const customerAddress = document.getElementById("customer-address");
+
+let isSubmittingOrder = false;
+
+
+// Escape HTML
 function escapeCartHTML(value) {
+
     return String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -15,6 +26,7 @@ function escapeCartHTML(value) {
         '"': "&quot;",
         "'": "&#39;"
     })[character]);
+
 }
 
 
@@ -24,6 +36,7 @@ function renderCart() {
     const cart = getWardCart();
 
     cartItemsContainer.innerHTML = "";
+
     emptyCartMessage.hidden = cart.length > 0;
 
     let subtotal = 0;
@@ -79,7 +92,6 @@ function renderCart() {
             <button type="button" class="remove-btn">×</button>
         `;
 
-
         const minusButton = row.querySelector(".minus");
         const plusButton = row.querySelector(".plus");
         const removeButton = row.querySelector(".remove-btn");
@@ -114,6 +126,7 @@ function renderCart() {
                 alert(`Only ${currentStock} item(s) are available.`);
 
                 return;
+
             }
 
             updated[index].quantity++;
@@ -160,8 +173,52 @@ function renderCart() {
 }
 
 
+// Load customer profile
+async function loadCustomerProfile() {
+
+    const response = await fetch(
+        `${WARD_API_BASE_URL}?action=myProfile`,
+        {
+            method: "GET",
+            credentials: "include",
+            headers: {
+                "Accept": "application/json"
+            }
+        }
+    );
+
+    if (response.status === 401) {
+
+        redirectToWardLogin();
+
+        return false;
+
+    }
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !result.user) {
+
+        throw new Error(
+            result.error || "Could not load your profile."
+        );
+
+    }
+
+    const user = result.user;
+
+    customerName.value = user.full_name || "";
+    customerEmail.value = user.email || "";
+    customerPhone.value = user.phone || "";
+    customerAddress.value = user.address || "";
+
+    return true;
+
+}
+
+
 // Open checkout
-document.getElementById("checkout").addEventListener("click", () => {
+checkoutButton.addEventListener("click", async () => {
 
     const cart = getWardCart();
 
@@ -170,6 +227,7 @@ document.getElementById("checkout").addEventListener("click", () => {
         alert("Your cart is empty!");
 
         return;
+
     }
 
     const missingProductId = cart.some(item =>
@@ -181,18 +239,41 @@ document.getElementById("checkout").addEventListener("click", () => {
         alert("Please remove outdated products and add them again from the shop.");
 
         return;
+
     }
 
-    checkoutPanel.hidden = false;
+    checkoutButton.disabled = true;
 
-    checkoutMessage.textContent = "";
+    try {
 
-    checkoutMessage.className = "checkout-message";
+        const profileLoaded = await loadCustomerProfile();
 
-    checkoutPanel.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
+        if (!profileLoaded) return;
+
+        checkoutPanel.hidden = false;
+
+        checkoutMessage.textContent = "";
+
+        checkoutMessage.className = "checkout-message";
+
+        checkoutPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }
+
+    catch (error) {
+
+        alert(error.message);
+
+    }
+
+    finally {
+
+        checkoutButton.disabled = false;
+
+    }
 
 });
 
@@ -210,52 +291,75 @@ checkoutForm.addEventListener("submit", async event => {
 
     event.preventDefault();
 
+    if (isSubmittingOrder) return;
+
     const cart = getWardCart();
 
     if (!cart.length) return;
 
-    const form = new FormData(checkoutForm);
 
-    const payload = {
-
-        paymentMethod: String(form.get("paymentMethod") || ""),
-
-        address: String(form.get("address") || "").trim(),
-
-        phone: String(form.get("phone") || "").trim(),
-
-        items: cart.map(item => ({
-
-            flower_id: Number(item.flower_id ?? item.id ?? item.product_id),
-
-            quantity: Number(item.quantity)
-
-        }))
-
-    };
-
-
-    // Validate payment method
-    if (!["credit", "cash", "insta"].includes(payload.paymentMethod)) {
-
-        checkoutMessage.textContent = "Please choose a valid payment method.";
-
-        checkoutMessage.className = "checkout-message error";
-
-        return;
-    }
-
+    isSubmittingOrder = true;
 
     placeOrderButton.disabled = true;
 
-    placeOrderButton.textContent = "Placing order...";
-
-    checkoutMessage.textContent = "";
-
-    checkoutMessage.className = "checkout-message";
+    placeOrderButton.textContent = "Checking account...";
 
 
     try {
+
+        // Verify login again before creating order
+        const profileLoaded = await loadCustomerProfile();
+
+        if (!profileLoaded) return;
+
+
+        const form = new FormData(checkoutForm);
+
+        const payload = {
+
+            paymentMethod: String(form.get("paymentMethod") || ""),
+
+            address: String(form.get("address") || "").trim(),
+
+            phone: String(form.get("phone") || "").trim(),
+
+            items: cart.map(item => ({
+
+                flower_id: Number(
+                    item.flower_id ?? item.id ?? item.product_id
+                ),
+
+                quantity: Number(item.quantity)
+
+            }))
+
+        };
+
+
+        // Validate payment method
+        if (!["credit", "cash", "insta"].includes(payload.paymentMethod)) {
+
+            throw new Error("Please choose a valid payment method.");
+
+        }
+
+
+        // Validate address and phone
+        if (!payload.address || !payload.phone) {
+
+            throw new Error(
+                "Please enter your phone number and delivery address."
+            );
+
+        }
+
+
+        placeOrderButton.textContent = "Placing order...";
+
+        checkoutMessage.textContent = "";
+
+        checkoutMessage.className = "checkout-message";
+
 
         const response = await fetch(
             `${WARD_API_BASE_URL}?action=createOrder`,
@@ -277,16 +381,19 @@ checkoutForm.addEventListener("submit", async event => {
         const result = await response.json();
 
 
-        if (!response.ok) {
+        if (response.status === 401) {
 
-            if (response.status === 401) {
+            redirectToWardLogin();
 
-                throw new Error("Please login before placing an order.");
+            return;
 
-            }
+        }
+
+
+        if (!response.ok || !result.success) {
 
             throw new Error(
-                result.error || "Could not place your order."
+                result.error || result.message || "Could not place your order."
             );
 
         }
@@ -294,13 +401,13 @@ checkoutForm.addEventListener("submit", async event => {
 
         const orderId = result.order_id;
 
-        const subtotal = cart.reduce((sum, item) => {
+        if (!orderId) {
 
-            return sum + Number(item.price) * Number(item.quantity);
+            throw new Error(
+                "The order was created, but its number was not returned."
+            );
 
-        }, 0);
-
-        const total = subtotal + SHIPPING;
+        }
 
 
         // Clear cart after successful order
@@ -310,12 +417,14 @@ checkoutForm.addEventListener("submit", async event => {
 
         checkoutForm.reset();
 
+        checkoutPanel.hidden = false;
 
+
+        // Show success message
         checkoutMessage.className = "checkout-message success";
 
         checkoutMessage.textContent =
-            `Thank you! Your order #${orderId} has been placed. Total: ${formatWardPrice(total)}.`;
-
+            `Thank you! Your order #${orderId} has been placed successfully.`;
 
         placeOrderButton.textContent = "Order Placed";
 
@@ -330,6 +439,8 @@ checkoutForm.addEventListener("submit", async event => {
     }
 
     finally {
+
+        isSubmittingOrder = false;
 
         placeOrderButton.disabled = false;
 

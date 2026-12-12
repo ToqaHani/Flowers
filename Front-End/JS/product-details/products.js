@@ -228,19 +228,26 @@
 
 
     // Add product to cart
-    addButton.addEventListener("click", () => {
+    addButton.addEventListener("click", async () => {
 
         if (!currentProduct) {
             return;
         }
 
-
         try {
 
-            addWardCartItem(
+            addButton.disabled = true;
+
+            const result = await addWardCartItem(
                 currentProduct,
                 quantity
             );
+
+
+            // User was redirected to login
+            if (result === false) {
+                return;
+            }
 
 
             addButton.textContent =
@@ -249,10 +256,12 @@
 
             window.setTimeout(() => {
 
-                if (currentProduct.stock > 0) {
+                if (currentProduct && currentProduct.stock > 0) {
 
                     addButton.textContent =
                         "♡ Add to Cart";
+
+                    addButton.disabled = false;
 
                 }
 
@@ -262,6 +271,8 @@
         } catch (error) {
 
             alert(error.message);
+
+            addButton.disabled = false;
 
         }
 
