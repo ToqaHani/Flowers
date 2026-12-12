@@ -291,3 +291,49 @@ body {
     width: 80%;
     border-radius: 8px;
 }
+
+/* Contact Form Messages */
+
+#form-message {
+    display: none;
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    word-break: break-word;
+}
+
+#form-message.success-message {
+    display: block;
+    background-color: #e5f4e6;
+    color: #286b35;
+}
+
+#form-message.error-message {
+    display: block;
+    background-color: #ffe8e8;
+    color: #a32d2d;
+}
+
+/* Disabled Send Button */
+
+.form-container button:disabled {
+    background-color: #b98b96;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.form-container button:disabled:hover {
+    background-color: #b98b96;
+}
+
+/* Responsive Messages */
+
+@media (max-width: 600px) {
+    #form-message {
+        font-size: 12px;
+    }
+}

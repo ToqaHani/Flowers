@@ -111,6 +111,12 @@ body {
   box-shadow: 0 0 0 3px rgba(173, 104, 118, 0.12);
 }
 
+/* Readonly Fields */
+.data input[readonly] {
+  background-color: #f8eeee;
+  cursor: not-allowed;
+}
+
 /* Payment Method */
 .payment {
   gap: 12px;
@@ -121,21 +127,32 @@ body {
 }
 
 .paymentMethod {
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.paymentMethod input {
+.paymentMethod input[type="radio"] {
   accent-color: var(--rose);
   cursor: pointer;
+  width: 16px;
+  height: 16px;
 }
 
 .paymentMethod label {
+  color: var(--dark);
+  font-size: 15px;
   cursor: pointer;
 }
 
-/* Place Order Button */
+.payment > p {
+  color: #72545d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Buttons */
 button {
   display: block;
   width: 100%;
@@ -158,7 +175,55 @@ button:hover {
   transform: translateY(-2px);
 }
 
-/* Order Item */
+button:disabled {
+  background-color: #b99ba1;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Back to Cart */
+#checkout-form > a {
+  display: block;
+  margin-top: 18px;
+  text-align: center;
+  color: var(--rose);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#checkout-form > a:hover {
+  text-decoration: underline;
+}
+
+/* Checkout Message */
+.checkout-message {
+  display: none;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.checkout-message.success {
+  display: block;
+  background-color: #e4efdf;
+  color: #3f6740;
+}
+
+.checkout-message.error {
+  display: block;
+  background-color: #f8e5e5;
+  color: #a13e3e;
+}
+
+/* Order Summary Items */
+#checkout-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .order {
   display: flex;
   align-items: center;
@@ -174,17 +239,25 @@ button:hover {
   height: 90px;
   object-fit: cover;
   border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .order p {
   margin-top: 0;
   margin-bottom: 10px;
   font-weight: bold;
+  overflow-wrap: anywhere;
 }
 
 .order span {
   color: var(--rose);
   font-weight: bold;
+}
+
+.order div p:last-child {
+  margin-top: 8px;
+  margin-bottom: 0;
+  color: var(--dark);
 }
 
 /* Price Details */
@@ -221,47 +294,10 @@ button:hover {
 .totalPrice span:last-child {
   color: var(--rose);
 }
-.paymentMethod {
-  margin-bottom: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
 
-.paymentMethod input[type="radio"] {
-  accent-color: #ad6876;
-  cursor: pointer;
-  width: 16px;
-  height: 16px;
-}
-
-.paymentMethod label {
-  color: #45343a;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.paymentMethod div:empty {
-  display: none;
-}
-
-.paymentMethod div:not(:empty) {
-  flex-basis: 100%;
-  margin: 8px 0 0 25px;
-  padding: 12px 15px;
-  background-color: #fff;
-  border-left: 3px solid #ad6876;
-  border-radius: 6px;
-  color: #45343a;
-  font-size: 14px;
-}
-
-button.copy{
-  width: fit-content;
-}
 /* Responsive Design */
 @media (max-width: 768px) {
+
   body {
     padding: 30px 16px;
   }
@@ -279,9 +315,11 @@ button.copy{
   .orderSummary {
     padding: 25px 20px;
   }
+
 }
 
 @media (max-width: 400px) {
+
   .shippingInformation,
   .orderSummary {
     padding: 20px 15px;
@@ -291,4 +329,9 @@ button.copy{
     width: 75px;
     height: 75px;
   }
+
+  .order {
+    gap: 10px;
+  }
+
 }

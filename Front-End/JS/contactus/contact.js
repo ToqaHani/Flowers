@@ -1,51 +1,75 @@
+const API_URL = "http://127.0.0.1:8000/Back-End/server.php";
 
-let contactForm = document.querySelector(".contact-form");
+const contactForm = document.querySelector(".contact-form");
+const messageBox = document.querySelector("#form-message");
+const sendButton = contactForm?.querySelector('button[type="submit"]');
 
-contactForm.addEventListener("submit", async function(event) {
+if (contactForm && messageBox) {
 
-    event.preventDefault();
+    contactForm.addEventListener("submit", async function (event) {
 
-    let name = document.querySelector("#name").value.trim();
-    let email = document.querySelector("#email").value.trim();
-    let subject = document.querySelector("#subject").value.trim();
-    let message = document.querySelector("#message").value.trim();
+        event.preventDefault();
 
-    let messageBox = document.querySelector("#form-message");
+        const name = document.querySelector("#name").value.trim();
+        const email = document.querySelector("#email").value.trim();
+        const subject = document.querySelector("#subject").value.trim();
+        const message = document.querySelector("#message").value.trim();
 
-    if (name === "" || email === "" || subject === "" || message === "") {
-        messageBox.textContent = "Please fill in all fields.";
-        messageBox.className = "error-message";
-    }
-    else {
-        let formData = new FormData(contactForm);
+        messageBox.textContent = "";
+
+        if (!name || !email || !subject || !message) {
+            messageBox.textContent = "Please fill in all fields.";
+            messageBox.className = "error-message";
+            return;
+        }
+
+        const formData = new FormData(contactForm);
 
         try {
-            let response = await fetch("../../Back-End/server.php?action=sendMessage", {
+
+            sendButton.disabled = true;
+            sendButton.textContent = "Sending...";
+
+            const response = await fetch(`${API_URL}?action=sendMessage`, {
                 method: "POST",
-                body: formData
+                body: formData,
+                headers: {
+                    Accept: "application/json"
+                }
             });
 
-            let responseText = await response.text();
+            const result = await response.json();
 
-console.log("Status:", response.status);
-console.log("Response:", responseText);
+            messageBox.textContent =
+                result.message || "Something went wrong. Please try again.";
 
-let result = JSON.parse(responseText);
-            messageBox.textContent = result.message;
+            if (response.ok && result.success) {
 
-            if (result.success) {
                 messageBox.className = "success-message";
                 contactForm.reset();
-            }
-            else {
+
+            } else {
+
                 messageBox.className = "error-message";
+
             }
 
-        }
-        catch (error) {
-            messageBox.textContent = "Something went wrong. Please try again.";
-            messageBox.className = "error-message";
-        }
-    }
+        } catch (error) {
 
-});
+            console.error("Contact form error:", error);
+
+            messageBox.textContent =
+                "Unable to send your message. Please try again.";
+
+            messageBox.className = "error-message";
+
+        } finally {
+
+            sendButton.disabled = false;
+            sendButton.textContent = "Send Message";
+
+        }
+
+    });
+
+}

@@ -1,5 +1,10 @@
-function hideDetails(order) {
-    document.getElementById(`details-${order.id}`).remove();
+function hideDetails(orderId) {
+
+    const detailsRow = document.getElementById(`details-${orderId}`);
+
+    if (detailsRow) {
+        detailsRow.remove();
+    }
 }
 
 export default hideDetails;

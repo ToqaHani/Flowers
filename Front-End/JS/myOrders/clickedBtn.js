@@ -1,12 +1,18 @@
-let btns = document.querySelectorAll(".status");
+const buttons = document.querySelectorAll(".status");
+
 function clickedBtn(status) {
-    btns.forEach(btn => {
-        if (btn.textContent.trim().toLowerCase() == status) {
-            btn.classList.add("active");
+
+    buttons.forEach(button => {
+
+        const buttonStatus = button.textContent.trim().toLowerCase();
+
+        if (buttonStatus === status.toLowerCase()) {
+            button.classList.add("active");
+        } else {
+            button.classList.remove("active");
         }
-        else {
-            btn.classList.remove("active");
-        }
+
     });
 }
+
 export default clickedBtn;

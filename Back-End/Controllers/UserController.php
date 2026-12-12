@@ -11,6 +11,12 @@ class UserController
         $this->user = new User($db);
     }
 
+    // Validate Egyptian phone number
+    private function isValidEgyptianPhone($phone)
+    {
+        return preg_match('/^01[0125][0-9]{8}$/', $phone) === 1;
+    }
+
     // Get all users
     public function getUsers()
     {
@@ -21,8 +27,8 @@ class UserController
     public function getProfile($userId)
     {
         if (
-            !filter_var($userId, FILTER_VALIDATE_INT) ||
-            $userId <= 0
+            filter_var($userId, FILTER_VALIDATE_INT) === false ||
+            (int) $userId <= 0
         ) {
             return false;
         }
@@ -34,8 +40,8 @@ class UserController
     public function updateProfile($userId, $data)
     {
         if (
-            !filter_var($userId, FILTER_VALIDATE_INT) ||
-            $userId <= 0 ||
+            filter_var($userId, FILTER_VALIDATE_INT) === false ||
+            (int) $userId <= 0 ||
             !is_array($data)
         ) {
             return ['error' => 'Invalid request data'];
@@ -56,10 +62,25 @@ class UserController
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            return ['error' => 'Invalid email format'];
+            return ['error' => 'Please enter a valid email'];
         }
 
-        if ($this->user->emailExistsForOtherUser($email, (int) $userId)) {
+        if (!$this->isValidEgyptianPhone($phone)) {
+            return [
+                'error' => 'Please enter a valid Egyptian phone number (11 digits)'
+            ];
+        }
+
+        $emailExists = $this->user->emailExistsForOtherUser(
+            $email,
+            (int) $userId
+        );
+
+        if ($emailExists === null) {
+            return ['error' => 'Unable to verify email. Please try again'];
+        }
+
+        if ($emailExists === true) {
             return ['error' => 'Email is already used by another account'];
         }
 
@@ -75,7 +96,13 @@ class UserController
             return ['error' => 'Failed to update profile'];
         }
 
-        return $this->user->getUserById((int) $userId);
+        $updatedUser = $this->user->getUserById((int) $userId);
+
+        if (!$updatedUser) {
+            return ['error' => 'Failed to retrieve updated profile'];
+        }
+
+        return $updatedUser;
     }
 
     // Create a user (Admin operation)
@@ -113,9 +140,13 @@ class UserController
             return false;
         }
 
+        if ($phone !== '' && !$this->isValidEgyptianPhone($phone)) {
+            return false;
+        }
+
         $exists = $this->user->emailExists($email);
 
-        if ($exists === true) {
+        if ($exists === null || $exists === true) {
             return false;
         }
 
@@ -147,18 +178,32 @@ class UserController
             $email === '' ||
             $password === ''
         ) {
-            return ['error' => 'Full name, email, and password are required'];
+            return [
+                'error' => 'Full name, email, and password are required'
+            ];
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            return ['error' => 'Invalid email format'];
+            return ['error' => 'Please enter a valid email'];
         }
 
         if (strlen($password) < 8) {
             return ['error' => 'Password must be at least 8 characters'];
         }
 
+        if ($phone !== '' && !$this->isValidEgyptianPhone($phone)) {
+            return [
+                'error' => 'Please enter a valid Egyptian phone number (11 digits)'
+            ];
+        }
+
         $exists = $this->user->emailExists($email);
+
+        if ($exists === null) {
+            return [
+                'error' => 'Unable to verify email. Please try again'
+            ];
+        }
 
         if ($exists === true) {
             return ['error' => 'Email is already registered'];
@@ -216,8 +261,8 @@ class UserController
     public function deleteUser($userId)
     {
         if (
-            !filter_var($userId, FILTER_VALIDATE_INT) ||
-            $userId <= 0
+            filter_var($userId, FILTER_VALIDATE_INT) === false ||
+            (int) $userId <= 0
         ) {
             return false;
         }

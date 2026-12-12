@@ -9,7 +9,7 @@ class User
         $this->conn = $db;
     }
 
-    // Get all users without their passwords
+    // Get all users without passwords
     public function getAllUsers()
     {
         $sql = "SELECT
@@ -30,7 +30,7 @@ class User
 
         $result = $this->conn->query($sql);
 
-        return $result ? $result : false;
+        return $result ?: false;
     }
 
     // Get all customers
@@ -50,7 +50,7 @@ class User
 
         $result = $this->conn->query($sql);
 
-        return $result ? $result : false;
+        return $result ?: false;
     }
 
     // Create a new user
@@ -63,6 +63,10 @@ class User
         $role
     ) {
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+        if ($hashedPassword === false) {
+            return false;
+        }
 
         $sql = "INSERT INTO users
                     (full_name, email, password, phone, address, role)
@@ -93,7 +97,7 @@ class User
         return $userId;
     }
 
-    // Get a user by ID
+    // Get a user by ID (without password)
     public function getUserById($userId)
     {
         $sql = "SELECT
@@ -130,7 +134,7 @@ class User
         return $user ?: false;
     }
 
-    // Get a user by email
+    // Get a user by email (includes password for login verification)
     public function getUserByEmail($email)
     {
         $sql = "SELECT
@@ -179,14 +183,14 @@ class User
         $stmt = $this->conn->prepare($sql);
 
         if (!$stmt) {
-            return false;
+            return null;
         }
 
         $stmt->bind_param("s", $email);
 
         if (!$stmt->execute()) {
             $stmt->close();
-            return false;
+            return null;
         }
 
         $result = $stmt->get_result();
@@ -209,14 +213,14 @@ class User
         $stmt = $this->conn->prepare($sql);
 
         if (!$stmt) {
-            return false;
+            return null;
         }
 
         $stmt->bind_param("si", $email, $userId);
 
         if (!$stmt->execute()) {
             $stmt->close();
-            return false;
+            return null;
         }
 
         $result = $stmt->get_result();

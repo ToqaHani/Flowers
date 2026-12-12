@@ -1,15 +1,40 @@
 import handleDetails from "./handleDetails.js";
+
 function createRow(order) {
-    return (`
-                <tr id="order-${order.id}">
-                <td>${order.id}</td>
-                <td>${order.date}</td>
-                <td>$${order.total}</td>
-                <td>${order.status}</td>
-                <td>
-                    <a href="#" class="view" onclick="handleDetails(${order.id},this)">View Details</a>
-                </td>
-            </tr>
-                `);
+
+    const orderId = Number(order.order_id);
+
+    const orderDate = order.order_date
+        ? new Date(order.order_date).toLocaleDateString("en-GB")
+        : "N/A";
+
+    const total = Number(order.total);
+
+    const formattedTotal = new Intl.NumberFormat("en-EG", {
+        style: "currency",
+        currency: "EGP"
+    }).format(Number.isFinite(total) ? total : 0);
+
+    const status = String(order.order_status || "Unknown");
+
+    return `
+        <tr id="order-${orderId}">
+            <td>${orderId}</td>
+            <td>${orderDate}</td>
+            <td>${formattedTotal}</td>
+            <td>${status}</td>
+            <td>
+                <a href="#"
+                   class="view"
+                   onclick="handleDetails(${orderId}, this); return false;">
+                    View Details
+                </a>
+            </td>
+        </tr>
+    `;
 }
+
+// Make handleDetails available for HTML onclick
+window.handleDetails = handleDetails;
+
 export default createRow;

@@ -45,44 +45,95 @@ class OrderItems
         return $result;
     }
 
+
     // Add items to an order and update flowers stock
     public function addOrderItems($orderId, $items)
     {
-        $subtotal = 0;
-
-        if (empty($items) || !is_array($items)) {
+        if (
+            !filter_var($orderId, FILTER_VALIDATE_INT) ||
+            $orderId <= 0 ||
+            !is_array($items) ||
+            empty($items)
+        ) {
             return false;
         }
 
-        $sql = "INSERT INTO order_items
-                    (order_id, flower_id, quantity, unit_price)
-                VALUES (?, ?, ?, ?)";
 
-        $stmt = $this->conn->prepare($sql);
-
-        if (!$stmt) {
-            return false;
-        }
+        // Combine duplicate products
+        $groupedItems = [];
 
         foreach ($items as $item) {
 
-            // Validate item data
             if (
                 !is_array($item) ||
-                !isset($item['flower_id'], $item['quantity']) ||
-                !filter_var($item['flower_id'], FILTER_VALIDATE_INT) ||
-                !filter_var($item['quantity'], FILTER_VALIDATE_INT) ||
-                $item['flower_id'] <= 0 ||
-                $item['quantity'] <= 0
+                !isset($item['flower_id'], $item['quantity'])
             ) {
-                $stmt->close();
                 return false;
             }
 
-            $flowerId = $item['flower_id'];
-            $quantity = $item['quantity'];
+            $flowerId = filter_var(
+                $item['flower_id'],
+                FILTER_VALIDATE_INT
+            );
 
-            // Get flower price and stock
+            $quantity = filter_var(
+                $item['quantity'],
+                FILTER_VALIDATE_INT
+            );
+
+            if (
+                $flowerId === false ||
+                $quantity === false ||
+                $flowerId <= 0 ||
+                $quantity <= 0
+            ) {
+                return false;
+            }
+
+            if (!isset($groupedItems[$flowerId])) {
+                $groupedItems[$flowerId] = 0;
+            }
+
+            $groupedItems[$flowerId] += $quantity;
+
+            if ($groupedItems[$flowerId] > PHP_INT_MAX) {
+                return false;
+            }
+        }
+
+
+        $subtotal = 0;
+
+
+        // Prepare insert statement
+        $insertSql = "INSERT INTO order_items
+                        (order_id, flower_id, quantity, unit_price)
+                      VALUES (?, ?, ?, ?)";
+
+        $insertStmt = $this->conn->prepare($insertSql);
+
+        if (!$insertStmt) {
+            return false;
+        }
+
+
+        // Prepare stock update statement
+        $updateSql = "UPDATE flowers
+                      SET stock = stock - ?
+                      WHERE flower_id = ?
+                      AND stock >= ?";
+
+        $updateStmt = $this->conn->prepare($updateSql);
+
+        if (!$updateStmt) {
+            $insertStmt->close();
+            return false;
+        }
+
+
+        foreach ($groupedItems as $flowerId => $quantity) {
+
+            // Get current price and stock
             $priceSql = "SELECT price, stock
                          FROM flowers
                          WHERE flower_id = ?
@@ -91,55 +142,59 @@ class OrderItems
             $priceStmt = $this->conn->prepare($priceSql);
 
             if (!$priceStmt) {
-                $stmt->close();
+                $insertStmt->close();
+                $updateStmt->close();
                 return false;
             }
+
 
             $priceStmt->bind_param("i", $flowerId);
 
             if (!$priceStmt->execute()) {
                 $priceStmt->close();
-                $stmt->close();
+                $insertStmt->close();
+                $updateStmt->close();
                 return false;
             }
+
 
             $priceResult = $priceStmt->get_result();
 
-            if ($priceResult->num_rows === 0) {
+            if (!$priceResult || $priceResult->num_rows === 0) {
                 $priceStmt->close();
-                $stmt->close();
+                $insertStmt->close();
+                $updateStmt->close();
                 return false;
             }
+
 
             $flower = $priceResult->fetch_assoc();
 
-            $unitPrice = $flower['price'];
-            $stock = $flower['stock'];
-
             $priceStmt->close();
 
-            // Check available stock
-            if ($quantity > $stock) {
-                $stmt->close();
+
+            $unitPrice = (float) $flower['price'];
+            $stock = (int) $flower['stock'];
+
+
+            // Validate price and stock
+            if (
+                !is_finite($unitPrice) ||
+                $unitPrice < 0 ||
+                $stock < 0 ||
+                $quantity > $stock
+            ) {
+                $insertStmt->close();
+                $updateStmt->close();
                 return false;
             }
+
 
             // Calculate subtotal
             $subtotal += $unitPrice * $quantity;
 
-            // Decrease flower stock
-            $updateSql = "UPDATE flowers
-                          SET stock = stock - ?
-                          WHERE flower_id = ?
-                          AND stock >= ?";
 
-            $updateStmt = $this->conn->prepare($updateSql);
-
-            if (!$updateStmt) {
-                $stmt->close();
-                return false;
-            }
-
+            // Decrease stock
             $updateStmt->bind_param(
                 "iii",
                 $quantity,
@@ -151,15 +206,14 @@ class OrderItems
                 !$updateStmt->execute() ||
                 $updateStmt->affected_rows !== 1
             ) {
+                $insertStmt->close();
                 $updateStmt->close();
-                $stmt->close();
                 return false;
             }
 
-            $updateStmt->close();
 
             // Insert order item
-            $stmt->bind_param(
+            $insertStmt->bind_param(
                 "iiid",
                 $orderId,
                 $flowerId,
@@ -167,13 +221,18 @@ class OrderItems
                 $unitPrice
             );
 
-            if (!$stmt->execute()) {
-                $stmt->close();
+            if (!$insertStmt->execute()) {
+                $insertStmt->close();
+                $updateStmt->close();
                 return false;
             }
+
         }
 
-        $stmt->close();
+
+        $insertStmt->close();
+        $updateStmt->close();
+
 
         return [
             'success' => true,
