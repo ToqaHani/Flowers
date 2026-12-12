@@ -8,7 +8,6 @@ $userController = new UserController($conn);
 // GET: Get all users
 if ($method === 'GET' && $action === 'getUsers') {
 
-    // Admin access only
     if (
         !isset($_SESSION['user_id']) ||
         ($_SESSION['user_role'] ?? '') !== 'admin'
@@ -40,7 +39,6 @@ if ($method === 'GET' && $action === 'getUsers') {
 // POST: Create a new user
 if ($method === 'POST' && $action === 'createUser') {
 
-    // Admin access only
     if (
         !isset($_SESSION['user_id']) ||
         ($_SESSION['user_role'] ?? '') !== 'admin'
@@ -84,7 +82,6 @@ if ($method === 'POST' && $action === 'createUser') {
 // POST: Delete a user
 if ($method === 'POST' && $action === 'deleteUser') {
 
-    // Admin access only
     if (
         !isset($_SESSION['user_id']) ||
         ($_SESSION['user_role'] ?? '') !== 'admin'
@@ -111,7 +108,6 @@ if ($method === 'POST' && $action === 'deleteUser') {
         exit;
     }
 
-    // Prevent admin from deleting their own account
     if ($userId == ($_SESSION['user_id'] ?? 0)) {
         http_response_code(400);
         echo json_encode(['error' => 'You cannot delete your own account']);
@@ -195,6 +191,73 @@ if ($method === 'POST' && $action === 'login') {
     echo json_encode([
         'message' => 'Login successful',
         'user' => $loggedInUser
+    ]);
+
+    exit;
+}
+
+
+// GET: Get logged-in user's profile
+if ($method === 'GET' && $action === 'myProfile') {
+
+    if (!isset($_SESSION['user_id'])) {
+        http_response_code(401);
+        echo json_encode(['error' => 'Please login first']);
+        exit;
+    }
+
+    $profile = $userController->getProfile($_SESSION['user_id']);
+
+    if (!$profile) {
+        http_response_code(404);
+        echo json_encode(['error' => 'User profile not found']);
+        exit;
+    }
+
+    echo json_encode([
+        'success' => true,
+        'user' => $profile
+    ]);
+
+    exit;
+}
+
+
+// POST: Update logged-in user's profile
+if ($method === 'POST' && $action === 'updateProfile') {
+
+    if (!isset($_SESSION['user_id'])) {
+        http_response_code(401);
+        echo json_encode(['error' => 'Please login first']);
+        exit;
+    }
+
+    $data = json_decode(file_get_contents("php://input"), true);
+
+    if (!is_array($data)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Invalid request data']);
+        exit;
+    }
+
+    $result = $userController->updateProfile(
+        $_SESSION['user_id'],
+        $data
+    );
+
+    if (isset($result['error'])) {
+        http_response_code(400);
+        echo json_encode(['error' => $result['error']]);
+        exit;
+    }
+
+    // Update session name
+    $_SESSION['full_name'] = $result['full_name'];
+
+    echo json_encode([
+        'success' => true,
+        'message' => 'Profile updated successfully',
+        'user' => $result
     ]);
 
     exit;

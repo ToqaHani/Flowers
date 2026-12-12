@@ -13,22 +13,27 @@ class User
     public function getAllUsers()
     {
         $sql = "SELECT
-                    user_id,
-                    full_name,
-                    email,
-                    phone,
-                    address,
-                    role,
-                    created_at
+                    users.user_id,
+                    users.full_name,
+                    users.email,
+                    users.phone,
+                    users.address,
+                    users.role,
+                    users.created_at,
+                    (
+                        SELECT COUNT(*)
+                        FROM orders
+                        WHERE orders.user_id = users.user_id
+                    ) AS orders_count
                 FROM users
-                ORDER BY created_at DESC";
+                ORDER BY users.created_at DESC";
 
         $result = $this->conn->query($sql);
 
         return $result ? $result : false;
     }
 
-    // Get all customers without their passwords
+    // Get all customers
     public function getAllCustomers()
     {
         $sql = "SELECT
@@ -88,6 +93,43 @@ class User
         return $userId;
     }
 
+    // Get a user by ID
+    public function getUserById($userId)
+    {
+        $sql = "SELECT
+                    user_id,
+                    full_name,
+                    email,
+                    phone,
+                    address,
+                    role,
+                    created_at
+                FROM users
+                WHERE user_id = ?
+                LIMIT 1";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) {
+            return false;
+        }
+
+        $stmt->bind_param("i", $userId);
+
+        if (!$stmt->execute()) {
+            $stmt->close();
+            return false;
+        }
+
+        $result = $stmt->get_result();
+
+        $user = $result ? $result->fetch_assoc() : false;
+
+        $stmt->close();
+
+        return $user ?: false;
+    }
+
     // Get a user by email
     public function getUserByEmail($email)
     {
@@ -126,7 +168,7 @@ class User
         return $user ?: false;
     }
 
-    // Check if an email already exists
+    // Check if email exists
     public function emailExists($email)
     {
         $sql = "SELECT user_id
@@ -154,6 +196,73 @@ class User
         $stmt->close();
 
         return $exists;
+    }
+
+    // Check email excluding the current user
+    public function emailExistsForOtherUser($email, $userId)
+    {
+        $sql = "SELECT user_id
+                FROM users
+                WHERE email = ? AND user_id != ?
+                LIMIT 1";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) {
+            return false;
+        }
+
+        $stmt->bind_param("si", $email, $userId);
+
+        if (!$stmt->execute()) {
+            $stmt->close();
+            return false;
+        }
+
+        $result = $stmt->get_result();
+
+        $exists = $result && $result->num_rows > 0;
+
+        $stmt->close();
+
+        return $exists;
+    }
+
+    // Update user profile
+    public function updateProfile(
+        $userId,
+        $fullName,
+        $email,
+        $phone,
+        $address
+    ) {
+        $sql = "UPDATE users
+                SET full_name = ?,
+                    email = ?,
+                    phone = ?,
+                    address = ?
+                WHERE user_id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) {
+            return false;
+        }
+
+        $stmt->bind_param(
+            "ssssi",
+            $fullName,
+            $email,
+            $phone,
+            $address,
+            $userId
+        );
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
     }
 
     // Delete a user

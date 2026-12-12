@@ -91,6 +91,39 @@ nav a:hover {
     color: var(--rose);
 }
 
+/* Header Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.auth-btn {
+    display: inline-block;
+    padding: 8px 17px;
+    border: 1px solid var(--rose);
+    border-radius: 25px;
+    color: var(--rose);
+    font-size: 12px;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.auth-btn:hover {
+    background: var(--pink);
+    transform: translateY(-2px);
+}
+
+.signup-btn {
+    background: var(--rose);
+    color: var(--white);
+}
+
+.signup-btn:hover {
+    background: var(--dark);
+    border-color: var(--dark);
+}
+
 .cart {
     display: flex;
     align-items: center;
@@ -308,7 +341,6 @@ h2 em {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
-    
 }
 
 .product-card {
@@ -459,7 +491,7 @@ h2 em {
 }
 
 .extra-card {
-    width:100%;
+    width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
     background: var(--pink);
@@ -610,6 +642,7 @@ footer small {
     color: var(--pink);
 }
 
+/* Medium screens */
 @media (max-width: 1000px) {
     header {
         padding: 14px 4%;
@@ -618,6 +651,15 @@ footer small {
 
     nav {
         gap: 15px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .auth-btn {
+        padding: 8px 12px;
+        font-size: 11px;
     }
 
     .product-grid {
@@ -637,6 +679,7 @@ footer small {
     }
 }
 
+/* Small screens */
 @media (max-width: 650px) {
     header {
         display: grid;
@@ -647,6 +690,22 @@ footer small {
 
     .logo {
         font-size: 34px;
+    }
+
+    .header-actions {
+        justify-self: end;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .auth-btn {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .header-actions .cart {
+        font-size: 10px;
+        gap: 4px;
     }
 
     nav {

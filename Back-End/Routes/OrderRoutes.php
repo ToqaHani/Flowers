@@ -5,7 +5,133 @@ require_once __DIR__ . '/../Controllers/OrderController.php';
 $orderController = new OrderController($conn);
 
 
-// GET: Get all orders for the logged-in user
+// ==========================================
+// ADMIN: Get all orders
+// ==========================================
+
+if ($method === 'GET' && $action === 'adminOrders') {
+
+    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        echo json_encode(['error' => 'Forbidden']);
+        exit;
+    }
+
+    $orders = $orderController->getAllOrders();
+
+    if ($orders === false) {
+        http_response_code(500);
+        echo json_encode(['error' => 'Failed to fetch orders']);
+        exit;
+    }
+
+    $ordersArray = [];
+
+    while ($row = $orders->fetch_assoc()) {
+        $ordersArray[] = $row;
+    }
+
+    echo json_encode($ordersArray);
+    exit;
+}
+
+
+// ==========================================
+// ADMIN: Get order details
+// ==========================================
+
+if ($method === 'GET' && $action === 'adminOrderDetails') {
+
+    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        echo json_encode(['error' => 'Forbidden']);
+        exit;
+    }
+
+    $orderId = filter_input(INPUT_GET, 'order_id', FILTER_VALIDATE_INT);
+
+    if (!$orderId || $orderId <= 0) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Invalid order ID']);
+        exit;
+    }
+
+    $orderDetails = $orderController->getAdminOrderDetails($orderId);
+
+    if ($orderDetails === false) {
+        http_response_code(404);
+        echo json_encode(['error' => 'Order not found']);
+        exit;
+    }
+
+    $details = [];
+
+    while ($row = $orderDetails->fetch_assoc()) {
+        $details[] = $row;
+    }
+
+    echo json_encode($details);
+    exit;
+}
+
+
+// ==========================================
+// ADMIN: Update order status
+// ==========================================
+
+if ($method === 'POST' && $action === 'updateOrderStatus') {
+
+    // Admin access only
+    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        echo json_encode(['error' => 'Forbidden']);
+        exit;
+    }
+
+    $data = json_decode(file_get_contents("php://input"), true);
+
+    if (!is_array($data)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Invalid request data']);
+        exit;
+    }
+
+    $orderId = $data['order_id'] ?? null;
+    $status = $data['order_status'] ?? '';
+
+    if (
+        !filter_var($orderId, FILTER_VALIDATE_INT) ||
+        $orderId <= 0 ||
+        !is_string($status)
+    ) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Invalid order data']);
+        exit;
+    }
+
+    $updated = $orderController->updateOrderStatus(
+        $orderId,
+        $status
+    );
+
+    if (!$updated) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Failed to update order status']);
+        exit;
+    }
+
+    echo json_encode([
+        'message' => 'Order status updated successfully'
+    ]);
+
+    exit;
+}
+
+
+// ==========================================
+// CUSTOMER: Get all orders
+// ==========================================
+
 if ($method === 'GET' && $action === 'myOrders') {
 
     $userId = $_SESSION['user_id'] ?? null;
@@ -35,7 +161,10 @@ if ($method === 'GET' && $action === 'myOrders') {
 }
 
 
-// GET: Get order details
+// ==========================================
+// CUSTOMER: Get order details
+// ==========================================
+
 if ($method === 'GET' && $action === 'orderDetails') {
 
     $userId = $_SESSION['user_id'] ?? null;
@@ -82,7 +211,10 @@ if ($method === 'GET' && $action === 'orderDetails') {
 }
 
 
-// POST: Create a new order
+// ==========================================
+// CUSTOMER: Create a new order
+// ==========================================
+
 if ($method === 'POST' && $action === 'createOrder') {
 
     $userId = $_SESSION['user_id'] ?? null;
@@ -108,7 +240,6 @@ if ($method === 'POST' && $action === 'createOrder') {
 
     $allowedPayments = ['credit', 'cash', 'insta'];
 
-    // Validate order data
     if (
         !is_string($paymentMethod) ||
         !in_array($paymentMethod, $allowedPayments, true) ||
@@ -124,7 +255,6 @@ if ($method === 'POST' && $action === 'createOrder') {
         exit;
     }
 
-    // Validate order items
     foreach ($items as $item) {
 
         if (
@@ -141,10 +271,8 @@ if ($method === 'POST' && $action === 'createOrder') {
         }
     }
 
-    // Shipping fee
     $shippingFee = 0;
 
-    // Create order
     $orderId = $orderController->createOrder(
         $userId,
         $shippingFee,

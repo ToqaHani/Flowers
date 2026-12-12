@@ -17,6 +17,67 @@ class UserController
         return $this->user->getAllUsers();
     }
 
+    // Get logged-in user's profile
+    public function getProfile($userId)
+    {
+        if (
+            !filter_var($userId, FILTER_VALIDATE_INT) ||
+            $userId <= 0
+        ) {
+            return false;
+        }
+
+        return $this->user->getUserById((int) $userId);
+    }
+
+    // Update logged-in user's profile
+    public function updateProfile($userId, $data)
+    {
+        if (
+            !filter_var($userId, FILTER_VALIDATE_INT) ||
+            $userId <= 0 ||
+            !is_array($data)
+        ) {
+            return ['error' => 'Invalid request data'];
+        }
+
+        $fullName = trim($data['full_name'] ?? '');
+        $email = strtolower(trim($data['email'] ?? ''));
+        $phone = trim($data['phone'] ?? '');
+        $address = trim($data['address'] ?? '');
+
+        if (
+            $fullName === '' ||
+            $email === '' ||
+            $phone === '' ||
+            $address === ''
+        ) {
+            return ['error' => 'All profile fields are required'];
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return ['error' => 'Invalid email format'];
+        }
+
+        if ($this->user->emailExistsForOtherUser($email, (int) $userId)) {
+            return ['error' => 'Email is already used by another account'];
+        }
+
+        $updated = $this->user->updateProfile(
+            (int) $userId,
+            $fullName,
+            $email,
+            $phone,
+            $address
+        );
+
+        if (!$updated) {
+            return ['error' => 'Failed to update profile'];
+        }
+
+        return $this->user->getUserById((int) $userId);
+    }
+
     // Create a user (Admin operation)
     public function createUser($data)
     {
@@ -58,7 +119,7 @@ class UserController
             return false;
         }
 
-        $userId = $this->user->createUser(
+        return $this->user->createUser(
             $fullName,
             $email,
             $password,
@@ -66,8 +127,6 @@ class UserController
             $address !== '' ? $address : null,
             $roleInput
         );
-
-        return $userId;
     }
 
     // Register a new customer

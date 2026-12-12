@@ -16,17 +16,20 @@ class OrderController
         $this->orderItems = new OrderItems($db);
     }
 
-    // Get all orders belonging to a specific user
+    // Get all orders for a specific user
     public function getMyOrders($userId)
     {
-        if (!filter_var($userId, FILTER_VALIDATE_INT) || $userId <= 0) {
+        if (
+            !filter_var($userId, FILTER_VALIDATE_INT) ||
+            $userId <= 0
+        ) {
             return false;
         }
 
         return $this->order->getOrdersByUserId($userId);
     }
 
-    // Get order details and its items
+    // Get details of a specific order for a user
     public function getOrderDetails($orderId, $userId)
     {
         if (
@@ -65,34 +68,22 @@ class OrderController
         $phone,
         $items
     ) {
-        // Validate order data
-        $allowedPayments = ['credit', 'cash', 'insta'];
-
         if (
             !filter_var($userId, FILTER_VALIDATE_INT) ||
             $userId <= 0 ||
             !is_numeric($shippingFee) ||
             $shippingFee < 0 ||
-            !in_array($paymentMethod, $allowedPayments, true) ||
-            !is_string($address) ||
-            trim($address) === '' ||
-            !is_string($phone) ||
-            trim($phone) === '' ||
+            !in_array($paymentMethod, ['credit', 'cash', 'insta'], true) ||
+            empty($address) ||
+            empty($phone) ||
             !is_array($items) ||
             empty($items)
         ) {
             return false;
         }
 
-        $transactionStarted = false;
-
         try {
-            // Start transaction
-            if (!$this->conn->begin_transaction()) {
-                return false;
-            }
-
-            $transactionStarted = true;
+            $this->conn->begin_transaction();
 
             // Create order with temporary totals
             $orderId = $this->order->createOrder(
@@ -101,26 +92,29 @@ class OrderController
                 $shippingFee,
                 0,
                 $paymentMethod,
-                trim($address),
-                trim($phone)
+                $address,
+                $phone
             );
 
             if (!$orderId) {
                 throw new Exception("Failed to create order");
             }
 
-            // Add order items and decrease stock
-            $itemsAdded = $this->orderItems->addOrderItems(
+            // Add order items and calculate subtotal
+            $itemsResult = $this->orderItems->addOrderItems(
                 $orderId,
                 $items
             );
 
-            if ($itemsAdded === false) {
+            if (
+                !$itemsResult ||
+                !isset($itemsResult['success']) ||
+                $itemsResult['success'] !== true
+            ) {
                 throw new Exception("Failed to add order items");
             }
 
-            // Calculate totals
-            $subtotal = $itemsAdded['subtotal'];
+            $subtotal = $itemsResult['subtotal'];
             $total = $subtotal + $shippingFee;
 
             // Update order totals
@@ -135,22 +129,61 @@ class OrderController
                 throw new Exception("Failed to update order totals");
             }
 
-            // Save all changes
-            if (!$this->conn->commit()) {
-                throw new Exception("Failed to commit transaction");
-            }
+            $this->conn->commit();
 
             return $orderId;
-
         } catch (Throwable $e) {
-
-            // Undo all changes if something fails
-            if ($transactionStarted) {
-                $this->conn->rollback();
-            }
+            $this->conn->rollback();
 
             return false;
         }
+    }
+
+    // Get all orders for Admin
+    public function getAllOrders()
+    {
+        return $this->order->getAllOrders();
+    }
+
+    // Get specific order details for Admin
+    public function getAdminOrderDetails($orderId)
+    {
+        if (
+            !filter_var($orderId, FILTER_VALIDATE_INT) ||
+            $orderId <= 0
+        ) {
+            return false;
+        }
+
+        $result = $this->order->getAdminOrderDetails($orderId);
+
+        if (!$result || $result->num_rows === 0) {
+            return false;
+        }
+
+        return $result;
+    }
+
+    // Update order status (Admin)
+    public function updateOrderStatus($orderId, $status)
+    {
+        $allowedStatuses = [
+            'Pending',
+            'Processing',
+            'Shipped',
+            'Delivered',
+            'Cancelled'
+        ];
+
+        if (
+            !filter_var($orderId, FILTER_VALIDATE_INT) ||
+            $orderId <= 0 ||
+            !in_array($status, $allowedStatuses, true)
+        ) {
+            return false;
+        }
+
+        return $this->order->updateOrderStatus($orderId, $status);
     }
 }
 

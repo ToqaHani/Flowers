@@ -41,7 +41,7 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
                     <button>Customers</button>
                     <button>Admins</button>
                 </div>
-                <input type="text" placeholder="Search user...">
+                <input type="text" id="searchInput" placeholder="Search user...">
             </div>
 
             <!-- جدول المستخدمين -->
@@ -56,39 +56,9 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
                         <th>Action</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>#U01</td>
-                        <td>Toqa Khaled</td>
-                        <td>toqa.kh@example.com</td>
-                        <td><span class="role admin">Admin</span></td>
-                        <td>-</td>
-                        <td><button class="btn-delete">Delete</button></td>
-                    </tr>
-                    <tr>
-                        <td>#U02</td>
-                        <td>Ahmed Ali</td>
-                        <td>ahmed@example.com</td>
-                        <td><span class="role customer">Customer</span></td>
-                        <td>5</td>
-                        <td><button class="btn-delete">Delete</button></td>
-                    </tr>
-                    <tr>
-                        <td>#U03</td>
-                        <td>Sara Mohamed</td>
-                        <td>sara.m@example.com</td>
-                        <td><span class="role customer">Customer</span></td>
-                        <td>3</td>
-                        <td><button class="btn-delete">Delete</button></td>
-                    </tr>
-                    <tr>
-                        <td>#U04</td>
-                        <td>Nour Hassan</td>
-                        <td>nour.h@example.com</td>
-                        <td><span class="role customer">Customer</span></td>
-                        <td>1</td>
-                        <td><button class="btn-delete">Delete</button></td>
-                    </tr>
+
+                <tbody id="usersTable">
+                    <!-- Users will be loaded from database -->
                 </tbody>
             </table>
         </main>

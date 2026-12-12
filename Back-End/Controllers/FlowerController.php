@@ -386,7 +386,8 @@ final class FlowerController
             throw new RuntimeException('Invalid uploaded image.');
         }
 
-        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        // Check image MIME type
+        $finfo = new \finfo(FILEINFO_MIME_TYPE);
         $mimeType = $finfo->file($tmpPath);
 
         $extensions = [

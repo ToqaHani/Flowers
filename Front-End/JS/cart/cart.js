@@ -1,4 +1,4 @@
-const SHIPPING = 100;
+const SHIPPING = 0;
 
 const cartItemsContainer = document.getElementById("cart-items");
 const emptyCartMessage = document.getElementById("empty-cart");
@@ -9,145 +9,340 @@ const placeOrderButton = document.getElementById("place-order-btn");
 
 function escapeCartHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
     })[character]);
 }
 
+
+// Display cart products
 function renderCart() {
+
     const cart = getWardCart();
+
     cartItemsContainer.innerHTML = "";
     emptyCartMessage.hidden = cart.length > 0;
 
     let subtotal = 0;
+
     cart.forEach((item, index) => {
+
         const price = Number(item.price) || 0;
         const quantity = Number(item.quantity) || 1;
+        const stock = Number(item.stock ?? 99);
+
         const lineTotal = price * quantity;
+
         subtotal += lineTotal;
 
         const row = document.createElement("div");
+
         row.className = "cart-item";
+
         row.innerHTML = `
             <div class="product-info">
-                <img src="${escapeCartHTML(resolveWardImage(item.image))}" alt="${escapeCartHTML(item.name)}">
-                <div><h3>${escapeCartHTML(item.name)}</h3><small>${escapeCartHTML(item.category || "Ward Collection")}</small></div>
+
+                <img
+                    src="${escapeCartHTML(resolveWardImage(item.image))}"
+                    alt="${escapeCartHTML(item.name)}"
+                    onerror="this.style.display='none'"
+                >
+
+                <div>
+                    <h3>${escapeCartHTML(item.name)}</h3>
+                    <small>${escapeCartHTML(item.category || "Ward Collection")}</small>
+                </div>
+
             </div>
-            <span class="item-price">${formatWardPrice(price)}</span>
+
+            <span class="item-price">
+                ${formatWardPrice(price)}
+            </span>
+
             <div class="quantity-control">
-                <button type="button" class="minus" aria-label="Decrease quantity">−</button>
+
+                <button type="button" class="minus">−</button>
+
                 <span>${quantity}</span>
-                <button type="button" class="plus" aria-label="Increase quantity">+</button>
+
+                <button type="button" class="plus">+</button>
+
             </div>
-            <strong class="item-total">${formatWardPrice(lineTotal)}</strong>
-            <button type="button" class="remove-btn" aria-label="Remove ${escapeCartHTML(item.name)}">×</button>
+
+            <strong class="item-total">
+                ${formatWardPrice(lineTotal)}
+            </strong>
+
+            <button type="button" class="remove-btn">×</button>
         `;
 
-        row.querySelector(".minus").disabled = quantity <= 1;
-        row.querySelector(".plus").disabled = quantity >= Number(item.stock ?? 99);
-        row.querySelector(".minus").addEventListener("click", () => {
+
+        const minusButton = row.querySelector(".minus");
+        const plusButton = row.querySelector(".plus");
+        const removeButton = row.querySelector(".remove-btn");
+
+        minusButton.disabled = quantity <= 1;
+        plusButton.disabled = quantity >= stock;
+
+
+        // Decrease quantity
+        minusButton.addEventListener("click", () => {
+
             const updated = getWardCart();
-            updated[index].quantity = Math.max(1, Number(updated[index].quantity) - 1);
+
+            updated[index].quantity--;
+
             saveWardCart(updated);
+
             renderCart();
+
         });
-        row.querySelector(".plus").addEventListener("click", () => {
+
+
+        // Increase quantity
+        plusButton.addEventListener("click", () => {
+
             const updated = getWardCart();
-            const stock = Number(updated[index].stock ?? 99);
-            if (Number(updated[index].quantity) >= stock) {
-                alert(`Only ${stock} item(s) are available.`);
+
+            const currentStock = Number(updated[index].stock ?? 99);
+
+            if (Number(updated[index].quantity) >= currentStock) {
+
+                alert(`Only ${currentStock} item(s) are available.`);
+
                 return;
             }
-            updated[index].quantity = Number(updated[index].quantity) + 1;
+
+            updated[index].quantity++;
+
             saveWardCart(updated);
+
             renderCart();
+
         });
-        row.querySelector(".remove-btn").addEventListener("click", () => {
+
+
+        // Remove product
+        removeButton.addEventListener("click", () => {
+
             const updated = getWardCart();
+
             updated.splice(index, 1);
+
             saveWardCart(updated);
+
             renderCart();
+
         });
+
+
         cartItemsContainer.appendChild(row);
+
     });
 
+
     const shipping = cart.length ? SHIPPING : 0;
-    document.getElementById("subtotal").textContent = formatWardPrice(subtotal);
-    document.getElementById("shipping").textContent = formatWardPrice(shipping);
-    document.getElementById("total").textContent = formatWardPrice(subtotal + shipping);
+
+    document.getElementById("subtotal").textContent =
+        formatWardPrice(subtotal);
+
+    document.getElementById("shipping").textContent =
+        formatWardPrice(shipping);
+
+    document.getElementById("total").textContent =
+        formatWardPrice(subtotal + shipping);
+
     updateWardCartCount();
+
 }
 
+
+// Open checkout
 document.getElementById("checkout").addEventListener("click", () => {
+
     const cart = getWardCart();
+
     if (cart.length === 0) {
+
         alert("Your cart is empty!");
+
         return;
     }
-    const missingProductId = cart.some(item => !Number(item.id ?? item.product_id));
+
+    const missingProductId = cart.some(item =>
+        !Number(item.flower_id ?? item.id ?? item.product_id)
+    );
+
     if (missingProductId) {
-        alert("One or more cart items are outdated. Please remove them and add the products again from the shop.");
+
+        alert("Please remove outdated products and add them again from the shop.");
+
         return;
     }
+
     checkoutPanel.hidden = false;
+
     checkoutMessage.textContent = "";
+
     checkoutMessage.className = "checkout-message";
-    placeOrderButton.textContent = "Place Order";
-    checkoutPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    checkoutPanel.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
 });
 
+
+// Close checkout
 document.getElementById("checkout-close").addEventListener("click", () => {
+
     checkoutPanel.hidden = true;
+
 });
 
+
+// Create order
 checkoutForm.addEventListener("submit", async event => {
+
     event.preventDefault();
+
     const cart = getWardCart();
+
     if (!cart.length) return;
 
     const form = new FormData(checkoutForm);
+
     const payload = {
-        customer: {
-            name: String(form.get("name") || "").trim(),
-            email: String(form.get("email") || "").trim(),
-            phone: String(form.get("phone") || "").trim(),
-            address: String(form.get("address") || "").trim()
-        },
-        notes: String(form.get("notes") || "").trim(),
-        items: cart.map(item => ({ product_id: Number(item.id ?? item.product_id), quantity: Number(item.quantity) }))
+
+        paymentMethod: String(form.get("paymentMethod") || ""),
+
+        address: String(form.get("address") || "").trim(),
+
+        phone: String(form.get("phone") || "").trim(),
+
+        items: cart.map(item => ({
+
+            flower_id: Number(item.flower_id ?? item.id ?? item.product_id),
+
+            quantity: Number(item.quantity)
+
+        }))
+
     };
 
+
+    // Validate payment method
+    if (!["credit", "cash", "insta"].includes(payload.paymentMethod)) {
+
+        checkoutMessage.textContent = "Please choose a valid payment method.";
+
+        checkoutMessage.className = "checkout-message error";
+
+        return;
+    }
+
+
     placeOrderButton.disabled = true;
+
     placeOrderButton.textContent = "Placing order...";
+
     checkoutMessage.textContent = "";
+
     checkoutMessage.className = "checkout-message";
 
+
     try {
-        const response = await fetch(`${WARD_API_BASE_URL}/orders`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(payload)
-        });
+
+        const response = await fetch(
+            `${WARD_API_BASE_URL}?action=createOrder`,
+            {
+                method: "POST",
+
+                credentials: "include",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+
+                body: JSON.stringify(payload)
+            }
+        );
+
+
         const result = await response.json();
-        if (!response.ok || !result.success) {
-            const validation = result.errors ? Object.values(result.errors).join(" ") : "";
-            throw new Error(validation || result.message || "Could not place your order.");
+
+
+        if (!response.ok) {
+
+            if (response.status === 401) {
+
+                throw new Error("Please login before placing an order.");
+
+            }
+
+            throw new Error(
+                result.error || "Could not place your order."
+            );
+
         }
 
-        const order = result.data.order;
+
+        const orderId = result.order_id;
+
+        const subtotal = cart.reduce((sum, item) => {
+
+            return sum + Number(item.price) * Number(item.quantity);
+
+        }, 0);
+
+        const total = subtotal + SHIPPING;
+
+
+        // Clear cart after successful order
         saveWardCart([]);
+
         renderCart();
+
         checkoutForm.reset();
-        checkoutPanel.hidden = false;
+
+
         checkoutMessage.className = "checkout-message success";
-        checkoutMessage.textContent = `Thank you! Your order ${order.order_number} has been placed. Total: ${formatWardPrice(order.total)}.`;
+
+        checkoutMessage.textContent =
+            `Thank you! Your order #${orderId} has been placed. Total: ${formatWardPrice(total)}.`;
+
+
         placeOrderButton.textContent = "Order Placed";
-    } catch (error) {
-        checkoutMessage.className = "checkout-message error";
-        checkoutMessage.textContent = error.message;
-    } finally {
-        placeOrderButton.disabled = false;
-        if (!checkoutMessage.classList.contains("success")) placeOrderButton.textContent = "Place Order";
+
     }
+
+    catch (error) {
+
+        checkoutMessage.className = "checkout-message error";
+
+        checkoutMessage.textContent = error.message;
+
+    }
+
+    finally {
+
+        placeOrderButton.disabled = false;
+
+        if (!checkoutMessage.classList.contains("success")) {
+
+            placeOrderButton.textContent = "Place Order";
+
+        }
+
+    }
+
 });
 
+
+// Initial render
 renderCart();
