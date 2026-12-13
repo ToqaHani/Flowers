@@ -7,7 +7,10 @@ let loginForm = document.getElementById("login-form");
 let signupForm = document.getElementById("signup-form");
 
 
+// ==========================================
 // Switch between Login and Sign Up
+// ==========================================
+
 if (loginTab && signupTab && loginForm && signupForm) {
 
     loginTab.addEventListener("click", function () {
@@ -34,7 +37,108 @@ if (loginTab && signupTab && loginForm && signupForm) {
 }
 
 
-// Display messages
+// ==========================================
+// Show / Hide Password
+// ==========================================
+
+const toggleButtons = document.querySelectorAll(".toggle-password");
+
+toggleButtons.forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const targetId = button.dataset.target;
+
+        const passwordInput = document.getElementById(targetId);
+
+        const icon = button.querySelector("i");
+
+        if (passwordInput.type === "password") {
+
+            passwordInput.type = "text";
+
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+
+            button.setAttribute("aria-label", "Hide password");
+
+        } else {
+
+            passwordInput.type = "password";
+
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+
+            button.setAttribute("aria-label", "Show password");
+
+        }
+
+    });
+
+});
+
+
+// ==========================================
+// Field Error Messages
+// ==========================================
+
+function showFieldError(inputId, message) {
+
+    const input = document.getElementById(inputId);
+    const errorElement = document.getElementById(`${inputId}-error`);
+
+    if (!input || !errorElement) return;
+
+    errorElement.textContent = message;
+    errorElement.style.color = "#dc3545";
+
+    input.classList.add("invalid");
+}
+
+
+function clearFieldError(inputId) {
+
+    const input = document.getElementById(inputId);
+    const errorElement = document.getElementById(`${inputId}-error`);
+
+    if (!input || !errorElement) return;
+
+    errorElement.textContent = "";
+    errorElement.style.color = "";
+
+    input.classList.remove("invalid");
+}
+
+
+function clearFormErrors(form) {
+
+    form.querySelectorAll(".field-error").forEach(error => {
+
+        error.textContent = "";
+
+    });
+
+    form.querySelectorAll(".form-control").forEach(input => {
+
+        input.classList.remove("invalid");
+
+    });
+
+    const message = form.querySelector(".auth-message");
+
+    if (message) {
+
+        message.remove();
+
+    }
+
+}
+
+
+// ==========================================
+// General Auth Messages
+// ==========================================
+
 function showMessage(form, message, isSuccess) {
 
     let messageElement = form.querySelector(".auth-message");
@@ -45,7 +149,7 @@ function showMessage(form, message, isSuccess) {
 
         messageElement.className = "auth-message";
 
-        form.prepend(messageElement);
+        form.appendChild(messageElement);
 
     }
 
@@ -56,12 +160,50 @@ function showMessage(form, message, isSuccess) {
 }
 
 
+// ==========================================
+// Clear Error When Typing
+// ==========================================
+
+const authInputs = document.querySelectorAll(
+    "#login-form .form-control, #signup-form .form-control"
+);
+
+authInputs.forEach(input => {
+
+    input.addEventListener("input", function () {
+
+        clearFieldError(input.id);
+
+    });
+
+});
+
+
+// ==========================================
+// Validate Strong Password
+// ==========================================
+
+function isStrongPassword(password) {
+
+    const passwordRegex =
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
+    return passwordRegex.test(password);
+
+}
+
+
+// ==========================================
 // Register
+// ==========================================
+
 if (signupForm) {
 
     signupForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
+
+        clearFormErrors(signupForm);
 
         const fullName = document.getElementById("signup-name").value.trim();
 
@@ -72,18 +214,32 @@ if (signupForm) {
         const confirmPassword = document.getElementById("confirm-password").value;
 
 
-        if (password !== confirmPassword) {
+        // Check Password Strength
 
-            showMessage(signupForm, "Passwords do not match.", false);
+        if (!isStrongPassword(password)) {
+
+            showFieldError(
+                "signup-password",
+                "Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number and one special character."
+            );
+
+            document.getElementById("signup-password").focus();
 
             return;
 
         }
 
 
-        if (password.length < 8) {
+        // Check Password Confirmation
 
-            showMessage(signupForm, "Password must be at least 8 characters.", false);
+        if (password !== confirmPassword) {
+
+            showFieldError(
+                "confirm-password",
+                "Passwords do not match."
+            );
+
+            document.getElementById("confirm-password").focus();
 
             return;
 
@@ -147,7 +303,11 @@ if (signupForm) {
 
         catch (error) {
 
-            showMessage(signupForm, error.message, false);
+            showMessage(
+                signupForm,
+                error.message,
+                false
+            );
 
             console.error("Register Error:", error);
 
@@ -158,12 +318,17 @@ if (signupForm) {
 }
 
 
+// ==========================================
 // Login
+// ==========================================
+
 if (loginForm) {
 
     loginForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
+
+        clearFormErrors(loginForm);
 
         const email = document.getElementById("login-email").value.trim();
 
@@ -222,6 +387,7 @@ if (loginForm) {
 
 
             // Redirect according to user role
+
             setTimeout(() => {
 
                 if (result.user.role === "admin") {
@@ -243,7 +409,12 @@ if (loginForm) {
 
         catch (error) {
 
-            showMessage(loginForm, error.message, false);
+            showFieldError(
+                "login-password",
+                error.message
+            );
+
+            document.getElementById("login-password").focus();
 
             console.error("Login Error:", error);
 
@@ -254,7 +425,10 @@ if (loginForm) {
 }
 
 
+// ==========================================
 // Profile
+// ==========================================
+
 let profileForm = document.getElementById("profileForm");
 
 if (profileForm) {
@@ -284,7 +458,10 @@ if (profileForm) {
 }
 
 
+// ==========================================
 // Profile Picture
+// ==========================================
+
 let profilePicture = document.getElementById("profilePicture");
 
 if (profilePicture) {
