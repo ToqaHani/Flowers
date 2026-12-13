@@ -13,7 +13,7 @@ let signupForm = document.getElementById("signup-form");
 
 if (loginTab && signupTab && loginForm && signupForm) {
 
-    loginTab.addEventListener("click", function () {
+    function showLogin() {
 
         loginForm.style.display = "block";
         signupForm.style.display = "none";
@@ -21,10 +21,10 @@ if (loginTab && signupTab && loginForm && signupForm) {
         loginTab.classList.add("active");
         signupTab.classList.remove("active");
 
-    });
+    }
 
 
-    signupTab.addEventListener("click", function () {
+    function showSignup() {
 
         signupForm.style.display = "block";
         loginForm.style.display = "none";
@@ -32,7 +32,27 @@ if (loginTab && signupTab && loginForm && signupForm) {
         signupTab.classList.add("active");
         loginTab.classList.remove("active");
 
-    });
+    }
+
+
+    loginTab.addEventListener("click", showLogin);
+
+    signupTab.addEventListener("click", showSignup);
+
+
+    // Open the correct tab according to the URL
+
+    const urlParams = new URLSearchParams(window.location.search);
+
+    if (urlParams.get("tab") === "register") {
+
+        showSignup();
+
+    } else {
+
+        showLogin();
+
+    }
 
 }
 
@@ -93,6 +113,7 @@ function showFieldError(inputId, message) {
     errorElement.style.color = "#dc3545";
 
     input.classList.add("invalid");
+
 }
 
 
@@ -107,6 +128,7 @@ function clearFieldError(inputId) {
     errorElement.style.color = "";
 
     input.classList.remove("invalid");
+
 }
 
 
