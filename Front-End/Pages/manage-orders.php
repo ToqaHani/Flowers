@@ -21,6 +21,8 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Manage Orders - Ward Store</title>
 
     <link rel="stylesheet" href="../Style/manage_orders.css">
@@ -32,29 +34,31 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
     <?php include __DIR__ . '/../components/sidebar/sidebar.php'; ?>
 
-    <div class="container">
+    <main class="main-content">
 
-        <main class="content">
-
+        <section class="title">
             <h1>Manage Orders</h1>
+        </section>
 
-            <!-- Filter and Search -->
-            <div class="top-bar">
+        <!-- Filter and Search -->
+        <div class="top-bar">
 
-                <div class="tabs">
-                    <button class="active">All</button>
-                    <button>Pending</button>
-                    <button>Processing</button>
-                    <button>Shipped</button>
-                    <button>Delivered</button>
-                    <button>Cancelled</button>
-                </div>
-
-                <input type="text" placeholder="Search order...">
-
+            <div class="tabs">
+                <button class="active">All</button>
+                <button>Pending</button>
+                <button>Processing</button>
+                <button>Shipped</button>
+                <button>Delivered</button>
+                <button>Cancelled</button>
             </div>
 
-            <!-- Orders Table -->
+            <input type="text" placeholder="Search order...">
+
+        </div>
+
+        <!-- Orders Table -->
+        <div class="orders-table">
+
             <table>
 
                 <thead>
@@ -75,9 +79,9 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
             </table>
 
-        </main>
+        </div>
 
-    </div>
+    </main>
 
     <script src="../JS/manage-orders/manage-orders.js"></script>
 

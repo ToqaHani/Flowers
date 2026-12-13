@@ -1,3 +1,13 @@
+:root {
+    --pink: #f2dee0;
+    --rose: #ad6876;
+    --dark: #45343a;
+    --cream: #fcf8f2;
+    --green: #7b876b;
+    --white: #ffffff;
+    --shadow: 0 5px 15px rgba(69, 52, 58, 0.1);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,102 +15,56 @@
     font-family: Arial, sans-serif;
 }
 
-:root {
-    --dark: #45343a;
-    --cream: #fcf8f2;
-    --pink: #f3dfe1;
-}
-
 body {
-    background: #fcf8f2;
-    color: #45343a;
+    padding: 40px 40px 40px 270px;
+    background-color: var(--cream);
+    color: var(--dark);
 }
 
-.navbar {
-    background: white;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 10px #0000000a;
+/* Main Content */
+
+.main-content {
+    max-width: 1100px;
+    margin: auto;
 }
 
-.logo {
-    font-size: 32px;
-    font-weight: bold;
-    color: #ad6876;
-    text-decoration: none;
-}
-
-.logo span {
-    color: #7b876b;
-}
-
-.nav-links {
-    display: flex;
-    gap: 30px;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: #45343a;
-    font-size: 15px;
-}
-
-.nav-links a:hover,
-.nav-links .active {
-    color: #ad6876;
-}
-
-.back-btn {
-    text-decoration: none;
-    background: #f3dfe1;
-    color: #ad6876;
-    padding: 11px 20px;
-    border-radius: 8px;
-}
-
-.container {
-    padding: 45px 7%;
-}
+/* Page Header */
 
 .page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
+    gap: 20px;
 }
 
-.subtitle {
-    color: #ad6876;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-}
-
-h1 {
+.page-header h1 {
     font-size: 34px;
     margin-bottom: 10px;
+    color: var(--dark);
 }
 
-.description {
-    color: #888;
-}
+
+/* Add Button */
 
 .add-btn,
 .save-btn {
-    background: #ad6876;
-    color: white;
+    background-color: var(--rose);
+    color: var(--white);
     border: none;
-    padding: 14px 22px;
+    padding: 13px 22px;
     border-radius: 8px;
     cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
 }
 
 .add-btn:hover,
 .save-btn:hover {
-    background: #8f5360;
+    background-color: var(--dark);
 }
+
+/* Statistics */
 
 .stats {
     display: grid;
@@ -110,60 +74,114 @@ h1 {
 }
 
 .stat-card {
-    background: white;
+    background-color: var(--white);
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px #00000008;
+    box-shadow: var(--shadow);
+    border-bottom: 4px solid var(--rose);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(69, 52, 58, 0.15);
 }
 
 .stat-card p {
-    color: #888;
+    color: var(--dark);
+    font-size: 16px;
+    font-weight: bold;
     margin-bottom: 12px;
 }
 
 .stat-card h2 {
     font-size: 28px;
-    color: #ad6876;
+    color: var(--rose);
 }
 
+/* Products Table Container */
+
 .table-container {
-    background: white;
-    border-radius: 12px;
+    background-color: var(--white);
     padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
     overflow-x: auto;
 }
+
+/* Table Header */
 
 .table-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 25px;
+    gap: 15px;
+}
+
+.table-header h2 {
+    font-size: 20px;
+    color: var(--dark);
 }
 
 .table-header input {
-    padding: 12px;
-    border: 1px solid #eee;
-    border-radius: 8px;
+    padding: 11px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
     outline: none;
+    width: 230px;
+    font-size: 14px;
+    color: var(--dark);
+    transition: 0.3s;
 }
+
+.table-header input:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 5px rgba(173, 104, 118, 0.2);
+}
+
+/* Table */
 
 table {
     width: 100%;
+    min-width: 650px;
     border-collapse: collapse;
     text-align: left;
-    min-width: 650px;
+    font-size: 14px;
+}
+
+thead {
+    background-color: var(--pink);
 }
 
 th {
-    background: #f3dfe1;
-    color: #45343a;
-    padding: 16px;
+    padding: 14px 12px;
+    color: var(--dark);
+    font-weight: bold;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--rose);
 }
 
 td {
-    padding: 15px;
+    padding: 14px 12px;
+    color: var(--dark);
     border-bottom: 1px solid #eee;
+    white-space: nowrap;
 }
+
+tbody tr {
+    transition: background-color 0.3s;
+}
+
+tbody tr:hover {
+    background-color: var(--cream);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Product Images */
 
 td img {
     width: 55px;
@@ -172,6 +190,8 @@ td img {
     border-radius: 8px;
 }
 
+/* Edit and Delete Buttons */
+
 .edit-btn,
 .delete-btn {
     padding: 8px 12px;
@@ -179,23 +199,36 @@ td img {
     border-radius: 6px;
     cursor: pointer;
     margin-right: 5px;
+    transition: 0.3s;
 }
 
 .edit-btn {
-    background: #e7ecdf;
+    background-color: #e7ecdf;
     color: #65744f;
 }
 
+.edit-btn:hover {
+    background-color: var(--green);
+    color: var(--white);
+}
+
 .delete-btn {
-    background: #f8e3e3;
+    background-color: #f8e3e3;
     color: #b34b4b;
 }
+
+.delete-btn:hover {
+    background-color: #b34b4b;
+    color: var(--white);
+}
+
+/* Modal */
 
 .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: #0008;
+    background: rgba(0, 0, 0, 0.5);
     justify-content: center;
     align-items: center;
     padding: 15px;
@@ -203,7 +236,7 @@ td img {
 }
 
 .modal-content {
-    background: white;
+    background-color: var(--white);
     padding: 30px;
     width: 420px;
     max-width: 100%;
@@ -211,10 +244,13 @@ td img {
     position: relative;
     max-height: 90vh;
     overflow-y: auto;
+    box-shadow: var(--shadow);
 }
 
 .modal-content h2 {
     margin-bottom: 25px;
+    color: var(--dark);
+    font-size: 22px;
 }
 
 .close {
@@ -223,29 +259,46 @@ td img {
     top: 15px;
     font-size: 25px;
     cursor: pointer;
+    color: var(--dark);
+    transition: 0.3s;
 }
+
+.close:hover {
+    color: var(--rose);
+}
+
+/* Form */
 
 form label {
     display: block;
     margin: 12px 0 7px;
+    color: var(--dark);
+    font-weight: bold;
+    font-size: 14px;
 }
 
 form input,
-form select {
+form select,
+form textarea {
     width: 100%;
     padding: 12px;
     border: 1px solid #ddd;
     border-radius: 7px;
     outline: none;
+    color: var(--dark);
+    font-size: 14px;
+    background-color: var(--white);
+    transition: 0.3s;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: var(--rose);
 }
 
 form textarea {
-    width: 100%;
     min-height: 80px;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
-    outline: none;
     resize: vertical;
 }
 
@@ -259,53 +312,87 @@ form textarea {
     cursor: wait;
 }
 
-@media (max-width: 700px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
+/* Tablets */
 
-    .nav-links {
-        gap: 12px;
-        flex-wrap: wrap;
-    }
+@media (max-width: 1000px) {
 
-    .container {
-        padding: 30px 5%;
-    }
-
-    .page-header {
-        align-items: flex-start;
-        gap: 20px;
-        flex-direction: column;
+    body {
+        padding: 35px 25px 35px 245px;
     }
 
     .stats {
-        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+}
+
+/* Small Tablets */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 30px 20px 30px 100px;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .table-container {
+        padding: 18px;
     }
 
     .table-header {
         align-items: flex-start;
         flex-direction: column;
-        gap: 15px;
     }
+
+    .table-header input {
+        width: 100%;
+    }
+
 }
 
+/* Mobile */
+
 @media (max-width: 480px) {
-    .navbar {
-        padding: 15px 4%;
+
+    body {
+        padding: 25px 15px 25px 85px;
     }
 
-    .nav-links {
-        gap: 10px;
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
-    .nav-links a {
-        font-size: 13px;
+    .page-header h1 {
+        font-size: 25px;
     }
 
-    .back-btn {
-        padding: 9px 12px;
-        font-size: 13px;
+    .add-btn {
+        width: 100%;
     }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .table-container {
+        padding: 12px;
+    }
+
+    .table-header h2 {
+        font-size: 18px;
+    }
+
+    .modal-content {
+        padding: 22px;
+    }
+
 }

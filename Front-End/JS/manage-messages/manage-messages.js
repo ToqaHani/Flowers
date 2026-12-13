@@ -1,6 +1,33 @@
 const API_URL = "http://127.0.0.1:8000/Back-End/server.php";
 
 const messagesTable = document.querySelector("tbody");
+const filterButtons = document.querySelectorAll(".message-filters button");
+
+let allMessages = [];
+let currentFilter = "all";
+
+
+// ==========================================
+// Message Status Filters
+// ==========================================
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        currentFilter = button.dataset.status;
+
+        // Update active button
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // Apply filter
+        filterMessages();
+    });
+});
 
 
 // ==========================================
@@ -21,7 +48,9 @@ async function loadMessages() {
             throw new Error(result.message || "Failed to load messages");
         }
 
-        displayMessages(result.messages);
+        allMessages = result.messages;
+
+        filterMessages();
 
     } catch (error) {
 
@@ -33,6 +62,26 @@ async function loadMessages() {
             </tr>
         `;
     }
+}
+
+
+// ==========================================
+// Filter Messages
+// ==========================================
+
+function filterMessages() {
+
+    let filteredMessages = allMessages;
+
+    if (currentFilter !== "all") {
+
+        filteredMessages = allMessages.filter(message => {
+
+            return (message.status ?? "").toLowerCase() === currentFilter;
+        });
+    }
+
+    displayMessages(filteredMessages);
 }
 
 
@@ -65,7 +114,7 @@ function displayMessages(messages) {
             <td>${escapeHTML(message.subject)}</td>
             <td>${date}</td>
             <td>
-                <button class="btn-view" onclick="viewMessage(${message.message_id})">
+                <button class="btn-view" onclick="viewMessage(${Number(message.message_id)})">
                     View
                 </button>
             </td>

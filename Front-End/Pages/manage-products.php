@@ -15,84 +15,100 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 }
 
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Ward | Manage Products</title>
+
     <link rel="stylesheet" href="../Style/manage_products.css">
     <link rel="stylesheet" href="../components/sidebar/sidebar.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 </head>
 
 <body>
+
     <?php include __DIR__ . '/../components/sidebar/sidebar.php'; ?>
 
-    <div class="admin-content">
+    <main class="main-content">
 
+        <!-- Page Header -->
 
-        <main class="container">
+        <section class="page-header">
 
-            <div class="page-header">
-                <div>
-                    <p class="subtitle">WARD ADMIN PANEL</p>
-                    <h1>Manage Products</h1>
-                    <p class="description">Manage your flowers and products.</p>
-                </div>
-
-                <button class="add-btn" onclick="openForm()">
-                    + Add Product
-                </button>
+            <div>
+                <h1>Manage Products</h1>
             </div>
 
-            <div class="stats">
-                <div class="stat-card">
-                    <p>Total Products</p>
-                    <h2 id="totalProducts">0</h2>
-                </div>
+            <button class="add-btn" onclick="openForm()">
+                + Add Product
+            </button>
 
-                <div class="stat-card">
-                    <p>Categories</p>
-                    <h2 id="totalCategories">0</h2>
-                </div>
+        </section>
 
-                <div class="stat-card">
-                    <p>Low Stock</p>
-                    <h2 id="lowStock">0</h2>
-                </div>
+        <!-- Statistics -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Total Products</p>
+                <h2 id="totalProducts">0</h2>
             </div>
 
-            <div class="table-container">
+            <div class="stat-card">
+                <p>Categories</p>
+                <h2 id="totalCategories">0</h2>
+            </div>
 
-                <div class="table-header">
-                    <h2>All Products</h2>
-                    <input type="text" id="search" placeholder="Search products..." oninput="displayProducts()">
-                </div>
+            <div class="stat-card">
+                <p>Low Stock</p>
+                <h2 id="lowStock">0</h2>
+            </div>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Image</th>
-                            <th>Product Name</th>
-                            <th>Category</th>
-                            <th>Price</th>
-                            <th>Stock</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+        </div>
 
-                    <tbody id="productList"></tbody>
-                </table>
+        <!-- Products Table -->
+
+        <div class="table-container">
+
+            <div class="table-header">
+
+                <h2>All Products</h2>
+
+                <input type="text" id="search" placeholder="Search products..." oninput="displayProducts()">
 
             </div>
 
-        </main>
-    </div>
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productList"></tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <!-- Add / Edit Product Modal -->
 
     <div class="modal" id="productModal">
+
         <div class="modal-content">
 
             <span class="close" onclick="closeForm()">&times;</span>
@@ -107,6 +123,7 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
                 <input type="text" id="name" required>
 
                 <label>Category</label>
+
                 <select id="category" required>
                     <option value="">Select Category</option>
                     <option value="Flowers">Flowers</option>
@@ -138,9 +155,11 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
             </form>
 
         </div>
+
     </div>
 
     <script src="../JS/manage-products/manage-products.js"></script>
+
 </body>
 
 </html>

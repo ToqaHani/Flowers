@@ -15,37 +15,53 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 }
 
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <title>Manage Users - Bloom & Joy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Users - Ward Store</title>
+
     <link rel="stylesheet" href="../Style/manage-users.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="../components/sidebar/sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
+
     <?php include __DIR__ . '/../components/sidebar/sidebar.php'; ?>
-    <div class="container">
 
-        <!-- المحتوى الرئيسي -->
-        <main class="content">
+    <main class="main-content">
+
+        <!-- Page Title -->
+
+        <section class="title">
             <h1>Manage Users</h1>
+        </section>
 
-            <!-- أزرار الفلترة والبحث -->
-            <div class="top-bar">
-                <div class="tabs">
-                    <button class="active">All Users</button>
-                    <button>Customers</button>
-                    <button>Admins</button>
-                </div>
-                <input type="text" id="searchInput" placeholder="Search user...">
+        <!-- Filters and Search -->
+
+        <div class="top-bar">
+
+            <div class="tabs">
+                <button class="active">All Users</button>
+                <button>Customers</button>
+                <button>Admins</button>
             </div>
 
-            <!-- جدول المستخدمين -->
+            <input type="text" id="searchInput" placeholder="Search user...">
+
+        </div>
+
+        <!-- Users Table -->
+
+        <div class="users-table">
+
             <table>
+
                 <thead>
                     <tr>
                         <th>User ID</th>
@@ -60,11 +76,15 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
                 <tbody id="usersTable">
                     <!-- Users will be loaded from database -->
                 </tbody>
-            </table>
-        </main>
 
-    </div>
+            </table>
+
+        </div>
+
+    </main>
+
     <script src="../JS/manage-users/manage-users.js"></script>
+
 </body>
 
 </html>

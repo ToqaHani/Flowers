@@ -21,7 +21,6 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
     <title>Manage Messages</title>
 
-    <link rel="stylesheet" href="../Style/style.css">
     <link rel="stylesheet" href="../Style/manage_messages.css">
     <link rel="stylesheet" href="../components/sidebar/sidebar.css">
 
@@ -32,9 +31,18 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
     <?php include "../components/sidebar/sidebar.php"; ?>
 
-    <main style="margin-left: 250px; padding: 30px;">
+    <main class="main-content">
 
-        <h1>Manage Messages</h1>
+        <section class="title">
+            <h1>Manage Messages</h1>
+        </section>
+
+        <!-- Message Status Filters -->
+        <div class="message-filters">
+            <button class="active" data-status="all">All</button>
+            <button data-status="unread">Unread</button>
+            <button data-status="read">Read</button>
+        </div>
 
         <div class="messages-table">
 
