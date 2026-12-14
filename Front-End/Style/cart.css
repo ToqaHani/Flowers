@@ -10,46 +10,6 @@ body {
     color: #45343a;
 }
 
-/* Navbar */
-.navbar {
-    width: 100%;
-    padding: 22px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #fcf8f2;
-    border-bottom: 1px solid #f0e5e2;
-}
-
-.logo {
-    text-decoration: none;
-    color: #ad6876;
-    font-size: 25px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-.search,
-.cart-icon {
-    text-decoration: none;
-    color: #45343a;
-    font-size: 23px;
-}
-
-.cart-icon span {
-    font-size: 13px;
-    background-color: #ad6876;
-    color: white;
-    padding: 4px 8px;
-    border-radius: 50%;
-}
-
 /* Breadcrumb */
 .breadcrumb {
     padding: 25px 7%;

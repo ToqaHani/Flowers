@@ -1,33 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ward Shop</title>
+    <link rel="stylesheet" href="../components/navbar/navbar.css">
     <link rel="stylesheet" href="../Style/home.css">
 </head>
-<body>
-    <div class="announcement">
-        A little love, delivered to your door 🌺
-    </div>
-    <header>
-        <a href="#home" class="logo">Ward <span>.</span></a>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="shop.html">Shop</a>
-            <a href="#categories">Categories</a>
-            <a href="#cards">Cards</a>
-            <a href="contactus.php">Contact us</a>
-        </nav>
-        <div class="header-actions">
-            <a href="auth.html" class="auth-btn">Login</a>
-            <a href="auth.html?tab=register" class="auth-btn signup-btn">Register</a>
-            <a href="cart.html" class="cart">
-                ♡ My Cart <span id="cart-count">0</span>
-            </a>
-        </div>
-    </header>
 
+<body>
+    <?php include "../components/navbar/navbar.php";?>
     <main>
         <!-- Hero Section -->
         <section class="hero" id="home">
@@ -38,7 +21,7 @@
                     Some feelings are too beautiful for words.
                     Let our flowers speak for you.
                 </p>
-                <a href="shop.html#flower-collection" class="primary-btn">
+                <a href="shop.html" class="primary-btn">
                     Explore our flowers ↗️
                 </a>
                 <p class="small-note">Fresh blooms, thoughtfully wrapped ♡</p>
@@ -82,24 +65,21 @@
                     </div>
                 </a>
                 <a href="shop.html#just-because-collection" class="occasion-card">
-                    <img src="../assets/JustBecause.jpeg"
-                        alt="Fresh flowers for a special day">
+                    <img src="../assets/JustBecause.jpeg" alt="Fresh flowers for a special day">
                     <div class="occasion-caption">
                         <h3>Just Because</h3>
                         <p>Because they deserve it ↗️</p>
                     </div>
                 </a>
                 <a href="shop.html#just-because-collection" class="occasion-card">
-                    <img src="../assets/Bouquets.jpeg"
-                        alt="Fresh flowers for a special day">
+                    <img src="../assets/Bouquets.jpeg" alt="Fresh flowers for a special day">
                     <div class="occasion-caption">
                         <h3>Bouquets</h3>
                         <p>Find your kind of Beautiful ↗️</p>
                     </div>
                 </a>
                 <a href="shop.html#just-because-collection" class="occasion-card">
-                    <img src="../assets/Flowers.jpeg"
-                        alt="Fresh flowers for a special day">
+                    <img src="../assets/Flowers.jpeg" alt="Fresh flowers for a special day">
                     <div class="occasion-caption">
                         <h3>Flowers</h3>
                         <p>Find your kind of your care ↗️</p>

@@ -4,40 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Shopping Cart | Ward</title>
-
+    <link rel="stylesheet" href="../components/navbar/navbar.css">
     <link rel="stylesheet" href="../Style/cart.css">
 </head>
 
 <body>
 
     <!-- Navbar -->
-    <header class="navbar">
-
-        <a href="home.html" class="logo">
-            ✿ WARD
-        </a>
-
-        <div class="nav-actions">
-
-            <a href="shop.html" class="search" aria-label="Continue shopping">⌕</a>
-
-            <a href="cart.html" class="cart-icon">
-                ♡ <span id="cart-count">0</span>
-            </a>
-
-        </div>
-
-    </header>
-
-
-    <!-- Breadcrumb -->
-    <div class="breadcrumb">
-        <a href="home.html">Home</a> /
-        <span>Your Cart</span>
-    </div>
-
+    <?php include "../components/navbar/navbar.php";?>
 
     <!-- Cart Page -->
     <main class="cart-container">
