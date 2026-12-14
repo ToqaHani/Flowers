@@ -48,7 +48,7 @@ body {
 
 /* Login Section */
 .login-section {
-  background-color: var(--white);
+  background-color: var(--cream);
   padding: 40px 50px;
   display: flex;
   flex-direction: column;
@@ -114,9 +114,9 @@ body {
 /* Inputs */
 .form-section .form-control {
   padding: 13px 15px;
-  border: 1px solid #e4d8da;
+  border: 1px solid var(--rose);
   border-radius: 8px;
-  background-color: var(--cream);
+  background-color: var(--pink);
   font-size: 14px;
 }
 
@@ -126,16 +126,6 @@ body {
   background-color: var(--white);
 }
 
-/* Remember Me */
-.form-section .form-check-label {
-  color: var(--dark);
-  font-size: 14px;
-}
-
-.form-section .form-check-input:checked {
-  background-color: var(--rose);
-  border-color: var(--rose);
-}
 
 /* Submit Button */
 .form-section .btn-primary {
