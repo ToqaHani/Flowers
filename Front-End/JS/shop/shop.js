@@ -1,6 +1,10 @@
 const API_URL = "http://127.0.0.1:8000/Back-End/server.php";
 
+
+// ================= SHOP SECTIONS =================
+
 const SHOP_SECTIONS = {
+
     "Flowers": {
         id: "flower-collection",
         container: ".flower-grid",
@@ -42,8 +46,11 @@ const SHOP_SECTIONS = {
         container: ".bouquet",
         type: "bouquet"
     }
+
 };
 
+
+// ================= ESCAPE HTML =================
 
 // Prevent HTML injection
 function escapeHTML(value) {
@@ -58,6 +65,8 @@ function escapeHTML(value) {
 
 }
 
+
+// ================= IMAGE PATH =================
 
 // Build product image path
 function getImagePath(image) {
@@ -85,6 +94,8 @@ function getImagePath(image) {
 }
 
 
+// ================= PRODUCT DETAILS =================
+
 // Open product details page
 function openProduct(id) {
 
@@ -97,6 +108,8 @@ function openProduct(id) {
 
 }
 
+
+// ================= FLOWER CARD =================
 
 // Create a flower card
 function createFlowerCard(product) {
@@ -147,6 +160,8 @@ function createFlowerCard(product) {
 }
 
 
+// ================= BOUQUET / CARD =================
+
 // Create a bouquet / card product card
 function createBouquetCard(product) {
 
@@ -193,9 +208,13 @@ function createBouquetCard(product) {
 }
 
 
-// Display products in their correct sections
+// ================= DISPLAY PRODUCTS =================
+
+// ================= DISPLAY PRODUCTS =================
+
 function displayProducts(products) {
 
+    // Clear all product containers
     Object.values(SHOP_SECTIONS).forEach(sectionInfo => {
 
         const section = document.getElementById(sectionInfo.id);
@@ -206,61 +225,68 @@ function displayProducts(products) {
             container.innerHTML = "";
         }
 
+        if (section) {
+            section.style.display = "";
+        }
+
     });
 
 
+    // Display each product in its correct collection
     products.forEach(product => {
 
-        const category = String(product.category || "").trim();
+        const category = String(product.category || "")
+            .trim()
+            .toLowerCase();
 
-        const sectionInfo = SHOP_SECTIONS[category];
+        // Find matching category
+        const categoryKey = Object.keys(SHOP_SECTIONS).find(key =>
+            key.trim().toLowerCase() === category
+        );
 
-        if (!sectionInfo) {
+        if (!categoryKey) {
 
-            console.warn("Unknown product category:", category);
+            console.warn("Unknown product category:", product.category);
 
             return;
 
         }
+
+        const sectionInfo = SHOP_SECTIONS[categoryKey];
 
         const section = document.getElementById(sectionInfo.id);
 
         const container = section?.querySelector(sectionInfo.container);
 
         if (!container) {
+            console.warn("Container not found:", sectionInfo.id);
             return;
         }
 
-        if (sectionInfo.type === "flower") {
+        // Create the correct card
+        const card = sectionInfo.type === "flower"
+            ? createFlowerCard(product)
+            : createBouquetCard(product);
 
-            container.insertAdjacentHTML(
-                "beforeend",
-                createFlowerCard(product)
-            );
-
-        } else {
-
-            container.insertAdjacentHTML(
-                "beforeend",
-                createBouquetCard(product)
-            );
-
-        }
+        container.insertAdjacentHTML("beforeend", card);
 
     });
 
 
-    // Hide empty categories
+    // Show empty message for collections without products
     Object.values(SHOP_SECTIONS).forEach(sectionInfo => {
 
         const section = document.getElementById(sectionInfo.id);
 
         const container = section?.querySelector(sectionInfo.container);
 
-        if (section && container) {
+        if (container && container.children.length === 0) {
 
-            section.style.display =
-                container.children.length > 0 ? "" : "none";
+            container.innerHTML = `
+                <p class="empty-message">
+                    No products available in this collection yet ♡
+                </p>
+            `;
 
         }
 
@@ -268,6 +294,7 @@ function displayProducts(products) {
 
 }
 
+// ================= LOAD PRODUCTS =================
 
 // Load products from database
 async function loadProducts() {
@@ -315,9 +342,12 @@ async function loadProducts() {
 }
 
 
-// Search elements
+// ================= SEARCH ELEMENTS =================
+
 const searchInput = document.getElementById("search-input");
+
 const searchForm = document.getElementById("search-form");
+
 const suggestions = document.getElementById("search-suggestions");
 
 
@@ -331,7 +361,8 @@ function getProductCards() {
 }
 
 
-// Search products
+// ================= SEARCH PRODUCTS =================
+
 function searchProducts(value) {
 
     const searchValue = value.toLowerCase();
@@ -347,20 +378,18 @@ function searchProducts(value) {
     });
 
 
+    // Keep all categories visible
     document.querySelectorAll(".collection").forEach(section => {
 
-        const visibleProducts = [
-            ...section.querySelectorAll(".flower-card, .bouquet-card")
-        ].some(card => card.style.display !== "none");
-
-        section.style.display = visibleProducts ? "" : "none";
+        section.style.display = "";
 
     });
 
 }
 
 
-// Search suggestions
+// ================= SEARCH SUGGESTIONS =================
+
 if (searchInput && searchForm && suggestions) {
 
     searchInput.addEventListener("input", function () {
@@ -451,5 +480,6 @@ if (searchInput && searchForm && suggestions) {
 }
 
 
-// Load products when page opens
+// ================= LOAD PRODUCTS WHEN PAGE OPENS =================
+
 loadProducts();

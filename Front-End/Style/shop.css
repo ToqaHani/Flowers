@@ -189,6 +189,24 @@ img {
 }
 
 
+/* ================= EMPTY COLLECTION ================= */
+
+.empty-message {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 35px 15px;
+    text-align: center;
+
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+
+    background: var(--white);
+    border: 1px solid #f0e7e2;
+    border-radius: 7px;
+}
+
+
 /* ================= PRODUCT CARDS ================= */
 
 .bouquet-card,
@@ -215,7 +233,7 @@ img {
     background: var(--pink);
 }
 
-.bouquet-image,
+.bouquet-image img,
 .flower-image img {
     transition: transform 0.4s;
 }
@@ -254,7 +272,7 @@ img {
     letter-spacing: 1.2px;
 }
 
-.bouquet-info,
+.bouquet-info h3,
 .flower-info h3 {
     font-family: 'Playfair Display', serif;
     font-size: 19px;
@@ -291,7 +309,7 @@ img {
     white-space: nowrap;
 }
 
-.bouquet-bottom,
+.bouquet-bottom small,
 .flower-bottom small {
     font-size: 9px;
     font-weight: 400;
@@ -452,7 +470,7 @@ footer small {
         padding: 11px;
     }
 
-    .bouquet-info,
+    .bouquet-info h3,
     .flower-info h3 {
         font-size: 17px;
     }
@@ -477,6 +495,11 @@ footer small {
         width: 14px;
         height: 14px;
     }
+
+    .empty-message {
+        font-size: 15px;
+        padding: 28px 12px;
+    }
 }
 
 
@@ -489,7 +512,7 @@ footer small {
         height: 175px;
     }
 
-    .bouquet-info,
+    .bouquet-info h3,
     .flower-info h3 {
         font-size: 15px;
     }
@@ -498,7 +521,7 @@ footer small {
         font-size: 9px;
     }
 
-    .bouquet-bottom,
+    .bouquet-bottom strong,
     .flower-bottom strong {
         font-size: 12px;
     }
@@ -522,8 +545,8 @@ footer small {
     left: 0;
     right: 0;
     width: 100%;
-    background: white;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    background: var(--white);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
     border-radius: 10px;
     z-index: 9999;
     display: none;
@@ -550,8 +573,6 @@ footer small {
 
 /* ================= PRODUCT CARD LINKS ================= */
 
-/* Product cards are links to the database-backed product detail page. */
-
 .flower-card,
 .bouquet-card {
     cursor: pointer;
@@ -559,6 +580,6 @@ footer small {
 
 .flower-card:focus-visible,
 .bouquet-card:focus-visible {
-    outline: 2px solid #ad6876;
+    outline: 2px solid var(--rose);
     outline-offset: 4px;
 }

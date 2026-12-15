@@ -225,66 +225,43 @@ function renderProducts() {
     });
 }
 
-
-// Load categories
+// Load fixed categories
 async function loadCategories() {
 
-    try {
+    const originalCategories = [
+        "Flowers",
+        "Bouquets",
+        "Birthday",
+        "Love",
+        "Graduation",
+        "Just Because",
+        "Cards"
+    ];
 
-        const result = await apiRequest("categories");
+    const select = document.getElementById("category");
 
-        categories = result.data.categories || [];
+    const selectedValue = select.value;
 
-        const select = document.getElementById("category");
+    // Clear old options
+    select.innerHTML = '<option value="">Select Category</option>';
 
-        const selectedValue = select.value;
+    // Add all categories
+    originalCategories.forEach(name => {
 
-        select.innerHTML = '<option value="">Select Category</option>';
+        const option = document.createElement("option");
 
-        categories.forEach(item => {
+        option.value = name;
+        option.textContent = name;
 
-            const categoryName = item.category;
+        select.appendChild(option);
 
-            const option = document.createElement("option");
+    });
 
-            option.value = categoryName;
-            option.textContent = categoryName;
-
-            select.appendChild(option);
-        });
-
-        // Keep the original HTML categories if the database is empty
-        if (categories.length === 0) {
-
-            const originalCategories = [
-                "Flowers",
-                "Bouquets",
-                "Birthday",
-                "Love",
-                "Graduation",
-                "Just Because",
-                "Cards"
-            ];
-
-            originalCategories.forEach(name => {
-
-                const option = document.createElement("option");
-
-                option.value = name;
-                option.textContent = name;
-
-                select.appendChild(option);
-            });
-        }
-
-        if (selectedValue) {
-            select.value = selectedValue;
-        }
-
-    } catch (error) {
-
-        console.error("Categories error:", error);
+    // Restore selected category when editing
+    if (selectedValue) {
+        select.value = selectedValue;
     }
+
 }
 
 
