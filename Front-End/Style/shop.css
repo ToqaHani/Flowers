@@ -380,16 +380,21 @@ footer {
     text-align: center;
 }
 
+/* ================= FOOTER LOGO FIX ================= */
+
 footer .logo {
     display: inline-block;
+    color: var(--cream) !important;
     font-family: 'Playfair Display', serif;
-    font-size: 36px;
+    font-size: 37px !important;
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.2;
+    opacity: 1;
+    visibility: visible;
 }
 
 footer .logo span {
-    color: var(--rose);
+    color: var(--rose) !important;
 }
 
 footer > p {

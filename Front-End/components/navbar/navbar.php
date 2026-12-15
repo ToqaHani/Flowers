@@ -41,8 +41,19 @@ $isSimplified = in_array($currentPage, $simplifiedPages);
     <nav>
         <a href="home.php">Home</a>
         <a href="shop.php">Shop</a>
+
+        <?php if ($currentPage === 'shop.php'): ?>
+
+        <a href="#flower-collection">Categories</a>
+        <a href="#cards-collection">Cards</a>
+
+        <?php else: ?>
+
         <a href="home.php#categories">Categories</a>
         <a href="home.php#cards">Cards</a>
+
+        <?php endif; ?>
+
         <a href="contactus.php">Contact Us</a>
     </nav>
 

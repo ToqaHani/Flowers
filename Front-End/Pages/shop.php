@@ -286,9 +286,13 @@
         <div class="footer-links">
 
             <a href="home.php">Home</a>
+
             <a href="shop.php">Shop</a>
-            <a href="home.php#categories">Categories</a>
+
+            <a href="#flower-collection">Categories</a>
+
             <a href="#cards-collection">Cards</a>
+
             <a href="contactus.php">Contact Us</a>
 
         </div>
