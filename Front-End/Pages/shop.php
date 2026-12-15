@@ -5,30 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ward - Shop</title>
+    <link rel="stylesheet" href="../components/navbar/navbar.css">
     <link rel="stylesheet" href="../Style/shop.css">
 </head>
+
 <body>
     <!-- Announcement -->
-    <div class="announcement">
-        A little love, delivered to your door 🌺
-    </div>
-    <!-- Header -->
-    <header>
-        <a href="home.html" class="logo">Ward <span>.</span></a>
-        <nav>
-            <a href="home.html">Home</a>
-            <a href="#bouquet-collection">Bouquets</a>
-            <a href="#birthday-collection">Birthday</a>
-            <a href="#love-collection">Love♡</a>
-            <a href="#graduation-collection">Graduation</a>
-            <a href="#just-because-collection">Just</a>
-            <a href="#cards-collection">Cards</a>
-        </nav>
-        <a href="cart.html" class="cart">
-            ♡ My Cart
-            <span id="cart-count">0</span>
-        </a>
-    </header>
+    <?php include "../components/navbar/navbar.php";?>
     <main>
         <!-- Page Hero -->
         <section class="page-hero">
@@ -41,16 +24,9 @@
             <!-- Search -->
             <form class="search-box" id="search-form">
                 <span>⌕</span>
-                <input
-                    type="search"
-                    id="search-input"
-                    placeholder="Search for a flower..."
-                    autocomplete="off"
-                >
+                <input type="search" id="search-input" placeholder="Search for a flower..." autocomplete="off">
                 <button type="submit">Search</button>
-                <div
-                    id="search-suggestions"
-                    class="search-suggestions">
+                <div id="search-suggestions" class="search-suggestions">
                 </div>
             </form>
         </section>
@@ -242,30 +218,16 @@
     <!-- Footer -->
     <footer>
 
-        <a href="home.html" class="logo">
-            ward<span>.</span>
-        </a>
-
-        <p>
-            Making ordinary days feel a little more beautiful.
-        </p>
-
+        <a href="#home" class="logo">ward<span>.</span></a>
+        <p>Making ordinary days feel a little more beautiful.</p>
         <div class="footer-links">
-
-            <a href="home.html">Home</a>
-
-            <a href="home.html">Occasions</a>
-
-            <a href="#bouquet-collection">Bouquets</a>
-
-            <a href="#cards-collection">Cards</a>
-
+            <a href="home.php">Home</a>
+            <a href="shop.php">Shop</a>
+            <a href="#categories">Categories</a>
+            <a href="#cards">Cards</a>
+            <a href="contactus.php">Contact us</a>
         </div>
-
-        <small>
-            © 2026 Ward Flowers. Made with love ♡
-        </small>
-
+        <small>© 2026 Ward Flowers. Made with love ♡</small>
     </footer>
 
 

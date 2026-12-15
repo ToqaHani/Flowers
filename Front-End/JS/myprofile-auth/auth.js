@@ -316,7 +316,7 @@ if (signupForm) {
 
             setTimeout(() => {
 
-                window.location.href = "home.html";
+                window.location.href = "home.php";
 
             }, 1200);
 
@@ -421,7 +421,7 @@ if (loginForm) {
 
                 else {
 
-                    window.location.href = "home.html";
+                    window.location.href = "home.php";
 
                 }
 

@@ -1,3 +1,5 @@
+/* ================= ROOT COLORS ================= */
+
 :root {
     --pink: #f3dfe1;
     --rose: #ad6876;
@@ -6,6 +8,8 @@
     --green: #7b876b;
     --white: #ffffff;
 }
+
+/* ================= GENERAL ================= */
 
 * {
     margin: 0;
@@ -41,6 +45,8 @@ img {
     object-fit: cover;
 }
 
+/* ================= ANNOUNCEMENT ================= */
+
 .announcement {
     background: var(--rose);
     color: var(--white);
@@ -50,11 +56,14 @@ img {
     letter-spacing: 0.4px;
 }
 
+/* ================= HERO ================= */
+
 .hero {
-    background-image: url("../assets/Home.jpeg");
+    background-image: url("../assets/Home2.png");
     background-size: cover;
     background-position: center;
-    min-height: 450px;
+    background-repeat: no-repeat;
+    height: 650px;
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
     overflow: hidden;
@@ -153,6 +162,8 @@ h2 em {
     margin-right: 5px;
 }
 
+/* ================= SECTIONS ================= */
+
 .section {
     padding: 65px 6%;
 }
@@ -174,6 +185,8 @@ h2 em {
     font-size: 12px;
     margin-top: 5px;
 }
+
+/* ================= CATEGORIES ================= */
 
 .category-grid {
     display: grid;
@@ -220,6 +233,8 @@ h2 em {
     color: var(--green);
     font-size: 11px;
 }
+
+/* ================= SHOP ================= */
 
 .shop {
     background: var(--pink);
@@ -330,6 +345,8 @@ h2 em {
     font-weight: 600;
 }
 
+/* ================= OCCASIONS ================= */
+
 .occasion-feature {
     padding-bottom: 50px;
 }
@@ -343,12 +360,12 @@ h2 em {
 
 .occasion-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
 }
 
 .occasion-card {
-    height: 260px;
+    height: 300px;
     position: relative;
     overflow: hidden;
     border-radius: 9px;
@@ -358,6 +375,8 @@ h2 em {
 .occasion-card img {
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: center;
     transition: transform 0.5s;
 }
 
@@ -392,29 +411,35 @@ h2 em {
     margin-top: 5px;
 }
 
+/* ================= GREETING CARDS ================= */
+
 .extras {
-    display: block;
-    padding: 40px 6%;
+    display: flex;
+    justify-content: center;
+    padding: 25px 6%;
 }
 
 .extra-card {
-    width: 100%;
+    width: 85%;
+    max-width: 1050px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     background: var(--pink);
     overflow: hidden;
     border-radius: 12px;
-    min-height: 350px;
+    min-height: 280px;
 }
 
 .extra-image {
-    min-height: 350px;
+    min-height: 280px;
     overflow: hidden;
 }
 
 .extra-image img {
+    width: 100%;
     height: 100%;
-    min-height: 350px;
+    min-height: 280px;
+    object-fit: cover;
     transition: transform 0.4s;
 }
 
@@ -423,7 +448,7 @@ h2 em {
 }
 
 .extra-content {
-    padding: 40px;
+    padding: 25px 35px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -432,28 +457,30 @@ h2 em {
 
 .extra-content h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 40px;
+    font-size: 32px;
     font-weight: 500;
-    line-height: 1.25;
-    margin: 10px 0;
+    line-height: 1.2;
+    margin: 8px 0;
 }
 
 .extra-content > p:not(.eyebrow) {
     color: #786a6d;
     font-size: 11px;
-    line-height: 1.9;
+    line-height: 1.8;
 }
 
 .secondary-btn {
     display: inline-block;
-    margin-top: 17px;
-    padding: 9px 14px;
+    margin-top: 13px;
+    padding: 8px 13px;
     border-radius: 25px;
     background: var(--rose);
     color: var(--white);
     font-size: 10px;
     transition: 0.3s;
 }
+
+/* ================= LOVE BANNER ================= */
 
 .love-banner {
     background: var(--pink);
@@ -474,6 +501,8 @@ h2 em {
     font-size: 12px;
     color: var(--green);
 }
+
+/* ================= FEATURES ================= */
 
 .features {
     display: grid;
@@ -507,6 +536,8 @@ h2 em {
     font-size: 10px;
     margin-top: 4px;
 }
+
+/* ================= FOOTER ================= */
 
 footer {
     padding: 40px 6% 25px;
@@ -549,9 +580,9 @@ footer small {
     color: var(--pink);
 }
 
-/* Medium screens */
+/* ================= MEDIUM SCREENS ================= */
+
 @media (max-width: 1000px) {
-    
 
     .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -565,12 +596,30 @@ footer small {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .extras {
-        grid-template-columns: 1fr;
+    .extra-card {
+        width: 92%;
+        min-height: 260px;
+    }
+
+    .extra-image {
+        min-height: 260px;
+    }
+
+    .extra-image img {
+        min-height: 260px;
+    }
+
+    .extra-content {
+        padding: 25px;
+    }
+
+    .extra-content h2 {
+        font-size: 30px;
     }
 }
 
-/* Small screens */
+/* ================= SMALL SCREENS ================= */
+
 @media (max-width: 650px) {
 
     .hero {
@@ -667,25 +716,38 @@ footer small {
         font-size: 17px;
     }
 
+    /* Greeting Cards - Mobile */
+
+    .extras {
+        padding: 20px 5%;
+    }
+
     .extra-card {
+        width: 100%;
         grid-template-columns: 1fr;
+        min-height: auto;
     }
 
     .extra-image {
-        min-height: 210px;
+        height: 180px;
+        min-height: 180px;
     }
 
     .extra-image img {
-        min-height: 210px;
-        max-height: 250px;
+        height: 180px;
+        min-height: 180px;
     }
 
     .extra-content {
-        padding: 22px;
+        padding: 20px;
     }
 
     .extra-content h2 {
         font-size: 27px;
+    }
+
+    .extra-content > p:not(.eyebrow) {
+        font-size: 11px;
     }
 
     .features {
@@ -706,7 +768,10 @@ footer small {
     }
 }
 
+/* ================= EXTRA SMALL SCREENS ================= */
+
 @media (max-width: 380px) {
+
     .product-image {
         height: 175px;
     }
@@ -732,5 +797,13 @@ footer small {
 
     .occasion-caption p {
         font-size: 9px;
+    }
+
+    .extra-content {
+        padding: 17px;
+    }
+
+    .extra-content h2 {
+        font-size: 24px;
     }
 }

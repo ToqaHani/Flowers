@@ -147,10 +147,11 @@
         <a href="#home" class="logo">ward<span>.</span></a>
         <p>Making ordinary days feel a little more beautiful.</p>
         <div class="footer-links">
-            <a href="#home">Home</a>
-            <a href="#occasions">Occasions</a>
-            <a href="#shop">Bouquets</a>
+            <a href="home.php">Home</a>
+            <a href="shop.php">Shop</a>
+            <a href="#categories">Categories</a>
             <a href="#cards">Cards</a>
+            <a href="contactus.php">Contact us</a>
         </div>
         <small>© 2026 Ward Flowers. Made with love ♡</small>
     </footer>
