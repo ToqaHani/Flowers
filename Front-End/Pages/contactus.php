@@ -37,9 +37,6 @@
             </div>
 
 
-            <div id="form-message" aria-live="polite"></div>
-
-
             <form class="contact-form">
 
                 <div class="form-row">
@@ -94,6 +91,30 @@
         </div>
 
     </main>
+
+
+    <!-- Notification Popup -->
+    <div class="popup-overlay" id="notificationPopup">
+
+        <div class="popup-box">
+
+            <div class="popup-icon" id="popupIcon">
+                ✓
+            </div>
+
+            <h2 id="popupTitle">Message Sent!</h2>
+
+            <p id="popupText">
+                Your message has been sent successfully.
+            </p>
+
+            <button type="button" id="popupButton">
+                OK
+            </button>
+
+        </div>
+
+    </div>
 
 
     <!-- JavaScript -->

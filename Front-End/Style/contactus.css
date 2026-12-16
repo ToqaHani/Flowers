@@ -237,43 +237,126 @@ body {
 
 
 /* ==========================================
-   FORM MESSAGES
+   POPUP
 ========================================== */
 
-#form-message {
-    display: none;
+.popup-overlay {
+    position: fixed;
 
+    inset: 0;
+
+    background: rgba(40, 30, 34, 0.55);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    z-index: 9999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s;
+}
+
+.popup-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup-box {
+    width: 100%;
+    max-width: 400px;
+
+    background-color: var(--white);
+
+    padding: 35px 30px;
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+
+    transform: translateY(20px) scale(0.95);
+
+    transition: 0.3s;
+}
+
+.popup-overlay.show .popup-box {
+    transform: translateY(0) scale(1);
+}
+
+.popup-icon {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto 20px;
+
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.popup-icon.success {
+    background-color: #e5f4e6;
+    color: #286b35;
+}
+
+.popup-icon.error {
+    background-color: #ffe8e8;
+    color: #a32d2d;
+}
+
+.popup-box h2 {
+    color: var(--dark);
+
+    font-size: 23px;
+
+    margin-bottom: 12px;
+}
+
+.popup-box p {
+    color: #827673;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin-bottom: 25px;
+}
+
+.popup-box button {
     width: 100%;
 
     padding: 13px;
 
-    margin: 0 0 20px;
+    background-color: var(--rose);
+
+    color: var(--white);
+
+    border: none;
 
     border-radius: 7px;
 
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 600;
 
-    line-height: 1.5;
+    cursor: pointer;
 
-    text-align: center;
-
-    word-break: break-word;
+    transition: 0.25s;
 }
 
-#form-message.success-message {
-    display: block;
-
-    background-color: #e5f4e6;
-
-    color: #286b35;
-}
-
-#form-message.error-message {
-    display: block;
-
-    background-color: #ffe8e8;
-
-    color: #a32d2d;
+.popup-box button:hover {
+    background-color: #945563;
 }
 
 
@@ -314,6 +397,10 @@ body {
 
     .form-group textarea {
         min-height: 120px;
+    }
+
+    .popup-box {
+        padding: 30px 22px;
     }
 
 }
