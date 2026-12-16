@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ward Shop</title>
+    <title>Ward</title>
 
     <link rel="stylesheet" href="../components/navbar/navbar.css">
     <link rel="stylesheet" href="../Style/home.css">

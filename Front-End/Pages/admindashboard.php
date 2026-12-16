@@ -30,7 +30,7 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <title>Dashboard</title>
+    <title>Ward - Dashboard</title>
 </head>
 
 <body>

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Product | Ward</title>
+    <title>Ward - Product</title>
     <link rel="stylesheet" href="../components/navbar/navbar.css">
 
     <link rel="stylesheet" href="../Style/product_details.css">

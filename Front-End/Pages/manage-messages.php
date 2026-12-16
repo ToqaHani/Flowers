@@ -19,7 +19,7 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Manage Messages</title>
+    <title>Ward - Manage Messages</title>
 
     <link rel="stylesheet" href="../Style/manage_messages.css">
     <link rel="stylesheet" href="../components/sidebar/sidebar.css">

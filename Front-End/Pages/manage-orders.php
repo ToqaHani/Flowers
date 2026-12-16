@@ -23,7 +23,7 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Manage Orders - Ward Store</title>
+    <title>Ward - Manage Orders</title>
 
     <link rel="stylesheet" href="../Style/manage_orders.css">
     <link rel="stylesheet" href="../components/sidebar/sidebar.css">

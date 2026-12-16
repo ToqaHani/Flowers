@@ -15,7 +15,7 @@ if (!isset($_SESSION['user_id'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My Profile | Ward</title>
+    <title>Ward - My Profile</title>
 
     <link rel="stylesheet" href="../bootstrap-5.3.9-dist/css/bootstrap.css">
     <link rel="stylesheet" href="../components/navbar/navbar.css">
