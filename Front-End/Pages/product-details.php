@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Product | Ward</title>
+    <link rel="stylesheet" href="../components/navbar/navbar.css">
 
     <link rel="stylesheet" href="../Style/product_details.css">
 
@@ -14,43 +15,7 @@
 </head>
 
 <body>
-
-    <div class="announcement">
-        A little love, delivered to your door 🌺
-    </div>
-
-
-    <header>
-
-        <a href="home.html" class="logo">Ward <span>.</span></a>
-
-        <nav>
-
-            <a href="home.html">Home</a>
-
-            <a href="shop.html#flower-collection">Flowers</a>
-
-            <a href="shop.html#bouquet-collection">Bouquets</a>
-
-            <a href="shop.html#birthday-collection">Birthday</a>
-
-            <a href="shop.html#love-collection">Love♡</a>
-
-            <a href="shop.html#graduation-collection">Graduation</a>
-
-            <a href="shop.html#just-because-collection">Just Because</a>
-
-            <a href="shop.html#cards-collection">Cards</a>
-
-        </nav>
-
-
-        <a href="cart.html" class="cart">
-            ♡ My Cart <span id="cart-count">0</span>
-        </a>
-
-    </header>
-
+    <?php include "../components/navbar/navbar.php"; ?>
 
     <main>
 
@@ -58,11 +23,7 @@
 
             <div class="product-image">
 
-                <img
-                    id="product-image"
-                    src=""
-                    alt="Product"
-                >
+                <img id="product-image" src="" alt="Product">
 
             </div>
 
@@ -79,29 +40,20 @@
                 </h1>
 
 
-                <p
-                    class="product-category"
-                    id="product-family">
+                <p class="product-category" id="product-family">
                 </p>
 
 
-                <p
-                    class="product-description"
-                    id="product-description">
+                <p class="product-description" id="product-description">
                     Product description
                 </p>
 
 
-                <p
-                    class="product-stock"
-                    id="product-stock"
-                    aria-live="polite">
+                <p class="product-stock" id="product-stock" aria-live="polite">
                 </p>
 
 
-                <div
-                    class="product-price"
-                    id="product-price">
+                <div class="product-price" id="product-price">
                     0 EGP
                 </div>
 
@@ -132,11 +84,8 @@
                 </button>
 
 
-                <a
-                    href="shop.html"
-                    class="continue-shopping">
-                    ← Continue Shopping
-                </a>
+                <a href="shop.php" class="continue-shopping">← Continue Shopping</a>
+
 
 
                 <div class="product-note">

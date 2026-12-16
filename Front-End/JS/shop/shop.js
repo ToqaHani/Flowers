@@ -101,7 +101,7 @@ function openProduct(id) {
     }
 
     window.location.href =
-        `product-details.html?id=${encodeURIComponent(id)}`;
+        `product-details.php?id=${encodeURIComponent(id)}`;
 
 }
 

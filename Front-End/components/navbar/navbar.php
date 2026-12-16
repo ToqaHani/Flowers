@@ -12,6 +12,7 @@ $currentPage = strtolower(basename($_SERVER['PHP_SELF']));
 
 // Pages that use the simplified navbar
 $simplifiedPages = [
+    'product-details.php',
     'productdetails.php',
     'checkout.php',
     'myorders.php'
@@ -27,11 +28,10 @@ $isSimplified = in_array($currentPage, $simplifiedPages);
 
     <?php if ($isSimplified): ?>
 
-    <!-- Navbar for Product Details, Checkout and My Orders -->
+    <!-- Simplified Navbar -->
     <nav>
         <a href="home.php">Home</a>
         <a href="shop.php">Shop</a>
-        <a href="cart.php">My Cart</a>
         <a href="contactus.php">Contact Us</a>
     </nav>
 
@@ -63,15 +63,15 @@ $isSimplified = in_array($currentPage, $simplifiedPages);
 
         <?php if ($isLoggedIn): ?>
 
-        <a href="myprofile.html" class="profile-link">
+        <a href="myprofile.php" class="profile-link">
             ♡ <?php echo htmlspecialchars($fullName); ?>
         </a>
 
         <?php else: ?>
 
-        <a href="auth.html" class="auth-btn">Login</a>
+        <a href="auth.php?tab=login" class="auth-btn">Login</a>
 
-        <a href="auth.html?tab=register" class="auth-btn signup-btn">
+        <a href="auth.php?tab=register" class="auth-btn signup-btn">
             Register
         </a>
 
