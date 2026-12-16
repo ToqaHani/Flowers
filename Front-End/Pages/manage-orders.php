@@ -1,19 +1,15 @@
 <?php
-
 session_start();
 
-// Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
-    header("Location: auth.html");
+    header("Location: ../Pages/auth.php?tab=login");
     exit;
 }
 
-// Check if user is an admin
 if (($_SESSION['user_role'] ?? '') !== 'admin') {
-    header("Location: home.html");
+    header("Location: ../Pages/home.php");
     exit;
 }
-
 ?>
 
 <!DOCTYPE html>

@@ -2,12 +2,12 @@
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: auth.html");
+    header("Location: ../Pages/auth.php?tab=login");
     exit;
 }
 
 if (($_SESSION['user_role'] ?? '') !== 'admin') {
-    header("Location: home.html");
+    header("Location: ../Pages/home.php");
     exit;
 }
 ?>
