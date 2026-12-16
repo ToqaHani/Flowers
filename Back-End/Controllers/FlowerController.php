@@ -141,68 +141,86 @@ final class FlowerController
     }
 
     // Update an existing flower
-    public function updateFlower(int $id): void
-    {
-        try {
-            $data = $this->readRequestData();
+public function updateFlower(int $id): void
+{
+    try {
+        $data = $this->readRequestData();
 
-            $validated = $this->validateFlowerData($data, true);
+        $validated = $this->validateFlowerData($data, true);
 
-            if (isset($validated['errors'])) {
-                $this->json([
-                    'success' => false,
-                    'message' => 'Validation failed.',
-                    'errors' => $validated['errors']
-                ], 422);
-                return;
-            }
-
-            $flowerData = $validated['data'];
-
-            $imagePath = $this->saveUploadedImage();
-
-            if ($imagePath === null) {
-                $imagePath = $flowerData['image'] ?? null;
-            }
-
-            unset($flowerData['image']);
-
-            $oldImagePath = $this->flower->update(
-                $id,
-                $flowerData,
-                $imagePath
-            );
-
-            if ($oldImagePath === null) {
-                $this->removeImage($imagePath);
-
-                $this->json([
-                    'success' => false,
-                    'message' => 'Flower not found or update failed.'
-                ], 404);
-                return;
-            }
-
-            if ($imagePath !== null && $oldImagePath !== '') {
-                $this->removeImage($oldImagePath);
-            }
-
-            $this->json([
-                'success' => true,
-                'message' => 'Flower updated successfully.',
-                'data' => [
-                    'flower' => $this->flower->getFlowerById($id)
-                ]
-            ]);
-
-        } catch (Throwable $e) {
+        if (isset($validated['errors'])) {
             $this->json([
                 'success' => false,
-                'message' => $e->getMessage()
-            ], 500);
-        }
-    }
+                'message' => 'Validation failed.',
+                'errors' => $validated['errors']
+            ], 422);
 
+            return;
+        }
+
+        $flowerData = $validated['data'];
+
+        // Save only an actually uploaded image
+        $uploadedImagePath = $this->saveUploadedImage();
+
+        // Use the provided image path if no file was uploaded
+        $imagePath = $uploadedImagePath;
+
+        if ($imagePath === null) {
+            $imagePath = $flowerData['image'] ?? null;
+        }
+
+        unset($flowerData['image']);
+
+        $oldImagePath = $this->flower->update(
+            $id,
+            $flowerData,
+            $imagePath
+        );
+
+        if ($oldImagePath === null) {
+
+            // Remove the newly uploaded image if update failed
+            $this->removeImage($uploadedImagePath);
+
+            $this->json([
+                'success' => false,
+                'message' => 'Flower not found or update failed.'
+            ], 404);
+
+            return;
+        }
+
+        /*
+         * Delete the old image ONLY if a new file was uploaded.
+         * Never delete it when the same existing image path is submitted.
+         */
+
+        if (
+            $uploadedImagePath !== null &&
+            $oldImagePath !== '' &&
+            $oldImagePath !== $uploadedImagePath
+        ) {
+            $this->removeImage($oldImagePath);
+        }
+
+        $this->json([
+            'success' => true,
+            'message' => 'Flower updated successfully.',
+            'data' => [
+                'flower' => $this->flower->getFlowerById($id)
+            ]
+        ]);
+
+    } catch (Throwable $e) {
+
+        $this->json([
+            'success' => false,
+            'message' => $e->getMessage()
+        ], 500);
+
+    }
+}
     // Delete a flower
     public function deleteFlower(int $id): void
     {

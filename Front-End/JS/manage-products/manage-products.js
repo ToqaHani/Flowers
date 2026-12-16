@@ -2,6 +2,7 @@ const API_URL = "http://127.0.0.1:8000/Back-End/server.php";
 
 let products = [];
 let categories = [];
+let lowStockProducts = [];
 let searchTimer = null;
 
 
@@ -112,6 +113,7 @@ function showNotification(type, message, title = null) {
 
 
 // Close notification when clicking outside
+
 document.getElementById("notificationModal").addEventListener(
     "click",
     function (event) {
@@ -496,6 +498,324 @@ async function loadStats() {
 
 
 // ==========================================
+// Open Low Stock Modal
+// ==========================================
+
+async function openLowStockModal() {
+
+    const modal = document.getElementById("lowStockModal");
+
+    modal.style.display = "flex";
+
+    const list = document.getElementById("lowStockList");
+
+    list.innerHTML = `
+
+        <tr>
+            <td colspan="4" class="no-low-stock">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Loading low stock products...
+            </td>
+        </tr>
+
+    `;
+
+    await loadLowStockProducts();
+
+}
+
+
+// ==========================================
+// Close Low Stock Modal
+// ==========================================
+
+function closeLowStockModal() {
+
+    document.getElementById("lowStockModal").style.display = "none";
+
+}
+
+
+// ==========================================
+// Load Low Stock Products From Backend
+// ==========================================
+
+async function loadLowStockProducts() {
+
+    const list = document.getElementById("lowStockList");
+
+    try {
+
+        // Backend returns products where stock <= 4
+
+        const result = await apiRequest("allFlowers&low_stock=true");
+
+        lowStockProducts = result.data.flowers || [];
+
+        renderLowStockProducts();
+
+    } catch (error) {
+
+        console.error(error);
+
+        list.innerHTML = `
+
+            <tr>
+                <td colspan="4" class="no-low-stock">
+                    Could not load low stock products.
+                    <br>
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+
+        `;
+
+    }
+
+}
+
+
+// ==========================================
+// Display Low Stock Products
+// ==========================================
+
+function renderLowStockProducts() {
+
+    const list = document.getElementById("lowStockList");
+
+    list.innerHTML = "";
+
+    if (lowStockProducts.length === 0) {
+
+        list.innerHTML = `
+
+            <tr>
+
+                <td colspan="4" class="no-low-stock">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Great! There are no low stock products.
+
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+    lowStockProducts.forEach(product => {
+
+        const id = Number(product.flower_id);
+
+        const row = document.createElement("tr");
+
+        // Product Name
+
+        const nameCell = document.createElement("td");
+
+        nameCell.textContent = product.name;
+
+
+        // Current Stock
+
+        const currentStockCell = document.createElement("td");
+
+        const stockBadge = document.createElement("span");
+
+        stockBadge.className = "stock-warning";
+
+        stockBadge.textContent = `${product.stock} left`;
+
+        currentStockCell.appendChild(stockBadge);
+
+
+        // New Stock Input
+
+        const newStockCell = document.createElement("td");
+
+        const stockInput = document.createElement("input");
+
+        stockInput.type = "number";
+
+        stockInput.min = "0";
+
+        stockInput.step = "1";
+
+        stockInput.value = product.stock;
+
+        stockInput.className = "stock-input";
+
+        stockInput.id = `newStock-${id}`;
+
+        stockInput.setAttribute(
+            "aria-label",
+            `New stock for ${product.name}`
+        );
+
+        newStockCell.appendChild(stockInput);
+
+
+        // Update Button
+
+        const actionCell = document.createElement("td");
+
+        const updateButton = document.createElement("button");
+
+        updateButton.type = "button";
+
+        updateButton.className = "update-stock-btn";
+
+        updateButton.innerHTML = `
+            <i class="fa-solid fa-floppy-disk"></i>
+            Update
+        `;
+
+        updateButton.addEventListener("click", () => {
+
+            updateLowStock(id, updateButton);
+
+        });
+
+        actionCell.appendChild(updateButton);
+
+
+        row.append(
+
+            nameCell,
+            currentStockCell,
+            newStockCell,
+            actionCell
+
+        );
+
+        list.appendChild(row);
+
+    });
+
+}
+
+
+// ==========================================
+// Update Low Stock Product
+// ==========================================
+
+async function updateLowStock(id, button) {
+
+    const input = document.getElementById(`newStock-${id}`);
+
+    if (!input) return;
+
+    const newStock = input.value.trim();
+
+    // Validate stock
+
+    if (newStock === "" || !Number.isInteger(Number(newStock)) || Number(newStock) < 0) {
+
+        showNotification(
+            "error",
+            "Please enter a valid non-negative whole number for stock."
+        );
+
+        return;
+
+    }
+
+    const product = lowStockProducts.find(
+        item => Number(item.flower_id) === Number(id)
+    );
+
+    if (!product) {
+
+        showNotification(
+            "error",
+            "Product not found. Please refresh the list."
+        );
+
+        return;
+
+    }
+
+    // Prevent unnecessary updates
+
+    if (Number(newStock) === Number(product.stock)) {
+
+        showNotification(
+            "error",
+            "The new stock is the same as the current stock."
+        );
+
+        return;
+
+    }
+
+    const formData = new FormData();
+
+    // Send only the stock field to the Backend
+
+    formData.append("stock", newStock);
+
+    button.disabled = true;
+
+    button.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Saving...
+    `;
+
+    try {
+
+        // Update stock in database
+
+        await apiRequest(
+
+            "updateFlower",
+
+            {
+                method: "POST",
+                body: formData
+            },
+
+            id
+
+        );
+
+        // Reload products and statistics
+
+        await loadProducts();
+
+        // Reload low stock list
+
+        await loadLowStockProducts();
+
+        // Show success popup
+
+        showNotification(
+            "success",
+            `The stock of "${product.name}" has been updated successfully.`
+        );
+
+    } catch (error) {
+
+        showNotification("error", error.message);
+
+    } finally {
+
+        button.disabled = false;
+
+        button.innerHTML = `
+            <i class="fa-solid fa-floppy-disk"></i>
+            Update
+        `;
+
+    }
+
+}
+
+
+// ==========================================
 // Search Products
 // ==========================================
 
@@ -668,43 +988,28 @@ document.getElementById("productForm").addEventListener(
         const formData = new FormData();
 
         formData.append(
-
             "name",
-
             document.getElementById("name").value.trim()
-
         );
 
         formData.append(
-
             "category",
-
             document.getElementById("category").value
-
         );
 
         formData.append(
-
             "price",
-
             document.getElementById("price").value
-
         );
 
         formData.append(
-
             "stock",
-
             document.getElementById("stock").value
-
         );
 
         formData.append(
-
             "description",
-
             document.getElementById("description").value.trim()
-
         );
 
 
@@ -823,6 +1128,27 @@ document.getElementById("productModal").addEventListener(
         if (event.target === this) {
 
             closeForm();
+
+        }
+
+    }
+
+);
+
+
+// ==========================================
+// Close Low Stock Modal When Clicking Outside
+// ==========================================
+
+document.getElementById("lowStockModal").addEventListener(
+
+    "click",
+
+    function (event) {
+
+        if (event.target === this) {
+
+            closeLowStockModal();
 
         }
 

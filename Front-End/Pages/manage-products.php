@@ -65,9 +65,18 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
                 <h2 id="totalCategories">0</h2>
             </div>
 
-            <div class="stat-card">
-                <p>Low Stock</p>
+            <div class="stat-card low-stock-card" onclick="openLowStockModal()" role="button" tabindex="0"
+                onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLowStockModal(); }">
+
+                <p>
+                    Low Stock
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </p>
+
                 <h2 id="lowStock">0</h2>
+
+                <span class="low-stock-hint">Click to view products</span>
+
             </div>
 
         </div>
@@ -104,6 +113,51 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
         </div>
 
     </main>
+
+
+    <!-- Low Stock Products Modal -->
+
+    <div class="modal" id="lowStockModal">
+
+        <div class="modal-content low-stock-modal-content">
+
+            <span class="close" onclick="closeLowStockModal()">&times;</span>
+
+            <div class="low-stock-heading">
+
+                <div class="low-stock-heading-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div>
+                    <h2>Low Stock Products</h2>
+                    <p>These products have 4 or fewer items remaining.</p>
+                </div>
+
+            </div>
+
+            <div class="low-stock-list-container">
+
+                <table class="low-stock-table">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Current Stock</th>
+                            <th>New Stock</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lowStockList"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
 
 
     <!-- Add / Edit Product Modal -->

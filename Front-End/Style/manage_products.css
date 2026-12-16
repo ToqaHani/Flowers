@@ -101,6 +101,37 @@ body {
 }
 
 
+/* Low Stock Card */
+
+.low-stock-card {
+    cursor: pointer;
+    position: relative;
+    border-bottom-color: #d69a45;
+}
+
+.low-stock-card p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.low-stock-card p i {
+    color: var(--rose);
+    font-size: 14px;
+}
+
+.low-stock-card h2 {
+    color: #c58b35;
+}
+
+.low-stock-hint {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #999;
+}
+
+
 /* Products Table Container */
 
 .table-container {
@@ -321,6 +352,121 @@ form textarea {
 }
 
 
+/* Low Stock Modal */
+
+.low-stock-modal-content {
+    width: 850px;
+    max-width: 100%;
+}
+
+.low-stock-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-right: 25px;
+}
+
+.low-stock-heading-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #fff4e5;
+    color: #c58b35;
+    font-size: 23px;
+}
+
+.low-stock-heading h2 {
+    margin-bottom: 7px;
+    font-size: 23px;
+}
+
+.low-stock-heading p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.low-stock-list-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.low-stock-table {
+    min-width: 650px;
+}
+
+.low-stock-table th,
+.low-stock-table td {
+    padding: 13px 10px;
+}
+
+.low-stock-table td:first-child {
+    font-weight: bold;
+}
+
+.stock-warning {
+    display: inline-block;
+    background-color: #fff4e5;
+    color: #b7791f;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.stock-input {
+    width: 90px;
+    padding: 9px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.stock-input:focus {
+    border-color: var(--rose);
+}
+
+.update-stock-btn {
+    background-color: var(--rose);
+    color: var(--white);
+    border: none;
+    padding: 9px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 13px;
+}
+
+.update-stock-btn:hover {
+    background-color: var(--dark);
+}
+
+.update-stock-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.no-low-stock {
+    text-align: center;
+    padding: 35px 15px !important;
+    color: var(--green);
+    font-size: 15px;
+}
+
+.no-low-stock i {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+
 /* Notification Pop-up */
 
 .notification-overlay {
@@ -498,6 +644,10 @@ form textarea {
         width: 100%;
     }
 
+    .low-stock-modal-content {
+        padding: 25px 18px;
+    }
+
 }
 
 
@@ -537,6 +687,15 @@ form textarea {
 
     .modal-content {
         padding: 22px;
+    }
+
+    .low-stock-heading {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .low-stock-heading h2 {
+        font-size: 19px;
     }
 
     .notification-box {
