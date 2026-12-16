@@ -2,7 +2,7 @@
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: auth.php");
+    header("Location: auth.php?tab=login");
     exit;
 }
 ?>
