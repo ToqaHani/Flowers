@@ -1,13 +1,31 @@
 <aside>
     <ul class="sidebar">
 
+        <!-- Dashboard -->
         <li>
             <a href="admindashboard.php">
-                <i class="fa-solid fa-house"></i>
+                <i class="fa-solid fa-gauge-high"></i>
                 Dashboard
             </a>
         </li>
 
+        <!-- Home -->
+        <li>
+            <a href="../Pages/home.php">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+        </li>
+
+        <!-- Shop -->
+        <li>
+            <a href="../Pages/shop.php">
+                <i class="fa-solid fa-store"></i>
+                Shop
+            </a>
+        </li>
+
+        <!-- Products -->
         <li>
             <a href="manage-products.php">
                 <i class="fa-solid fa-box"></i>
@@ -15,6 +33,7 @@
             </a>
         </li>
 
+        <!-- Orders -->
         <li>
             <a href="manage-orders.php">
                 <i class="fa-solid fa-cart-shopping"></i>
@@ -22,6 +41,7 @@
             </a>
         </li>
 
+        <!-- Users -->
         <li>
             <a href="manage-users.php">
                 <i class="fa-solid fa-users"></i>
@@ -29,6 +49,7 @@
             </a>
         </li>
 
+        <!-- Messages -->
         <li>
             <a href="manage-messages.php">
                 <i class="fa-solid fa-envelope"></i>
@@ -36,6 +57,7 @@
             </a>
         </li>
 
+        <!-- Logout -->
         <li>
             <a href="#" onclick="logout(); return false;">
                 <i class="fa-solid fa-right-from-bracket"></i>
@@ -45,4 +67,5 @@
 
     </ul>
 </aside>
+
 <script src="../components/sidebar/sidebar.js"></script>

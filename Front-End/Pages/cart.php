@@ -1,3 +1,9 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,6 +11,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart | Ward</title>
+
     <link rel="stylesheet" href="../components/navbar/navbar.css">
     <link rel="stylesheet" href="../Style/cart.css">
 </head>
@@ -12,7 +19,7 @@
 <body>
 
     <!-- Navbar -->
-    <?php include "../components/navbar/navbar.php";?>
+    <?php include "../components/navbar/navbar.php"; ?>
 
     <!-- Cart Page -->
     <main class="cart-container">
@@ -42,18 +49,17 @@
 
                     <p>You haven't added any flowers yet.</p>
 
-                    <a href="shop.html">
+                    <a href="shop.php">
                         Continue Shopping
                     </a>
 
                 </div>
 
-                <a href="shop.html" class="continue-shopping">
+                <a href="shop.php" class="continue-shopping">
                     ← Continue Shopping
                 </a>
 
             </section>
-
 
             <!-- Order Summary -->
             <aside class="order-summary">
@@ -94,7 +100,6 @@
         </div>
 
     </main>
-
 
     <!-- JavaScript -->
     <script src="../JS/cart/cart-utils.js"></script>

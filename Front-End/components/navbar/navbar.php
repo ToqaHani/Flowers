@@ -5,6 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $isLoggedIn = isset($_SESSION['user_id']);
+$isAdmin = ($_SESSION['user_role'] ?? '') === 'admin';
 $fullName = $_SESSION['full_name'] ?? '';
 
 // Get current page name
@@ -15,7 +16,9 @@ $simplifiedPages = [
     'product-details.php',
     'productdetails.php',
     'checkout.php',
-    'myorders.php'
+    'myorders.php',
+    'contactus.php',
+    'cart.php'
 ];
 
 $isSimplified = in_array($currentPage, $simplifiedPages);
@@ -26,21 +29,16 @@ $isSimplified = in_array($currentPage, $simplifiedPages);
 
     <a href="home.php" class="logo">Ward <span>.</span></a>
 
-    <?php if ($isSimplified): ?>
-
-    <!-- Simplified Navbar -->
     <nav>
+
+        <?php if ($isAdmin): ?>
+        <a href="../Admin/dashboard.php">Dashboard</a>
+        <?php endif; ?>
+
         <a href="home.php">Home</a>
         <a href="shop.php">Shop</a>
-        <a href="contactus.php">Contact Us</a>
-    </nav>
 
-    <?php else: ?>
-
-    <!-- Default Navbar -->
-    <nav>
-        <a href="home.php">Home</a>
-        <a href="shop.php">Shop</a>
+        <?php if (!$isSimplified): ?>
 
         <?php if ($currentPage === 'shop.php'): ?>
 
@@ -54,10 +52,11 @@ $isSimplified = in_array($currentPage, $simplifiedPages);
 
         <?php endif; ?>
 
-        <a href="contactus.php">Contact Us</a>
-    </nav>
+        <?php endif; ?>
 
-    <?php endif; ?>
+        <a href="contactus.php">Contact Us</a>
+
+    </nav>
 
     <div class="header-actions">
 
@@ -77,9 +76,13 @@ $isSimplified = in_array($currentPage, $simplifiedPages);
 
         <?php endif; ?>
 
+        <?php if ($currentPage !== 'cart.php'): ?>
+
         <a href="cart.php" class="cart">
             ♡ My Cart <span id="cart-count">0</span>
         </a>
+
+        <?php endif; ?>
 
     </div>
 

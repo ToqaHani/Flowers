@@ -3,11 +3,15 @@
 // ==========================================
 
 const WARD_CART_KEY = "bloomyCart";
+
 const WARD_RETURN_KEY = "wardReturnUrl";
+
 const WARD_PENDING_CART_KEY = "wardPendingCartItem";
+
 
 const WARD_API_BASE_URL =
     "http://127.0.0.1:8000/Back-End/server.php";
+
 
 const WARD_API_PUBLIC_URL =
     "http://127.0.0.1:8000/Back-End/public";
@@ -23,9 +27,11 @@ function addWardAuthStyles() {
         return;
     }
 
+
     const style = document.createElement("style");
 
     style.id = "ward-auth-styles";
+
 
     style.textContent = `
 
@@ -144,6 +150,7 @@ function addWardAuthStyles() {
 
     `;
 
+
     document.head.appendChild(style);
 
 }
@@ -158,27 +165,37 @@ async function checkWardLogin() {
     try {
 
         const response = await fetch(
+
             `${WARD_API_BASE_URL}?action=myProfile`,
+
             {
                 method: "GET",
+
                 credentials: "include",
+
                 headers: {
                     "Accept": "application/json"
                 }
             }
+
         );
+
 
         if (response.status === 401) {
             return false;
         }
 
+
         const result = await response.json();
 
+
         return response.ok && result.success === true;
+
 
     } catch (error) {
 
         console.error("Login check failed:", error);
+
 
         throw new Error(
             "Could not verify your login. Please try again."
@@ -199,13 +216,17 @@ function closeWardAuthModal() {
         "ward-auth-overlay"
     );
 
+
     if (modal) {
         modal.remove();
     }
 
+
     document.body.style.overflow = "";
 
-    // Remove the pending product if the user closes the popup.
+
+    // Remove pending product.
+
     sessionStorage.removeItem(WARD_PENDING_CART_KEY);
 
 }
@@ -222,6 +243,7 @@ function redirectToWardLogin(tab = "login") {
         window.location.href
     );
 
+
     window.location.href = `auth.php?tab=${tab}`;
 
 }
@@ -237,12 +259,16 @@ function showWardAuthModal() {
         return;
     }
 
+
     addWardAuthStyles();
+
 
     const overlay = document.createElement("div");
 
     overlay.id = "ward-auth-overlay";
+
     overlay.className = "ward-auth-overlay";
+
 
     overlay.innerHTML = `
 
@@ -252,14 +278,19 @@ function showWardAuthModal() {
                 type="button"
                 class="ward-auth-close"
                 aria-label="Close">
+
                 &times;
+
             </button>
+
 
             <div class="ward-auth-icon">
                 ♡
             </div>
 
+
             <h2>Welcome to Ward!</h2>
+
 
             <p>
                 Please login or register
@@ -267,18 +298,24 @@ function showWardAuthModal() {
                 to your cart.
             </p>
 
+
             <div class="ward-auth-buttons">
 
                 <button
                     type="button"
                     class="ward-auth-btn ward-login-btn">
+
                     Login
+
                 </button>
+
 
                 <button
                     type="button"
                     class="ward-auth-btn ward-register-btn">
+
                     Register
+
                 </button>
 
             </div>
@@ -287,17 +324,20 @@ function showWardAuthModal() {
 
     `;
 
+
     document.body.appendChild(overlay);
 
     document.body.style.overflow = "hidden";
 
 
-    // Close button
+    // Close button.
+
     overlay.querySelector(".ward-auth-close")
         .addEventListener("click", closeWardAuthModal);
 
 
-    // Login button
+    // Login button.
+
     overlay.querySelector(".ward-login-btn")
         .addEventListener("click", () => {
 
@@ -306,7 +346,8 @@ function showWardAuthModal() {
         });
 
 
-    // Register button
+    // Register button.
+
     overlay.querySelector(".ward-register-btn")
         .addEventListener("click", () => {
 
@@ -315,17 +356,21 @@ function showWardAuthModal() {
         });
 
 
-    // Close when clicking outside
+    // Close when clicking outside.
+
     overlay.addEventListener("click", event => {
 
         if (event.target === overlay) {
+
             closeWardAuthModal();
+
         }
 
     });
 
 
-    // Close with Escape
+    // Close with Escape.
+
     function handleEscape(event) {
 
         if (event.key === "Escape") {
@@ -341,6 +386,7 @@ function showWardAuthModal() {
 
     }
 
+
     document.addEventListener("keydown", handleEscape);
 
 }
@@ -355,10 +401,14 @@ function getWardCart() {
     try {
 
         const value = JSON.parse(
+
             localStorage.getItem(WARD_CART_KEY) || "[]"
+
         );
 
+
         return Array.isArray(value) ? value : [];
+
 
     } catch {
 
@@ -376,9 +426,13 @@ function getWardCart() {
 function saveWardCart(cart) {
 
     localStorage.setItem(
+
         WARD_CART_KEY,
+
         JSON.stringify(cart)
+
     );
+
 
     updateWardCartCount();
 
@@ -392,13 +446,17 @@ function saveWardCart(cart) {
 function getWardCartCount() {
 
     return getWardCart().reduce(
+
         (total, item) => {
 
             return total +
+
                 Math.max(0, Number(item.quantity) || 0);
 
         },
+
         0
+
     );
 
 }
@@ -407,6 +465,7 @@ function getWardCartCount() {
 function updateWardCartCount() {
 
     const count = getWardCartCount();
+
 
     document.querySelectorAll("#cart-count").forEach(element => {
 
@@ -427,11 +486,20 @@ function resolveWardImage(imagePath) {
         return "";
     }
 
+
     const value = String(imagePath).trim();
 
+
+    // External image URL.
+
     if (/^https?:\/\//i.test(value)) {
+
         return value;
+
     }
+
+
+    // Uploaded flower images.
 
     if (value.startsWith("/uploads/flowers/")) {
 
@@ -439,15 +507,24 @@ function resolveWardImage(imagePath) {
 
     }
 
+
+    // Absolute server paths.
+
     if (value.startsWith("/")) {
 
         return `http://127.0.0.1:8000${value}`;
 
     }
 
+
+    // Relative image paths.
+
     return new URL(
+
         value,
+
         window.location.href
+
     ).toString();
 
 }
@@ -460,7 +537,9 @@ function resolveWardImage(imagePath) {
 function formatWardPrice(value) {
 
     return `${Number(value || 0).toLocaleString("en-EG", {
+
         maximumFractionDigits: 2
+
     })} EGP`;
 
 }
@@ -473,15 +552,23 @@ function formatWardPrice(value) {
 async function addWardCartItem(product, quantity = 1) {
 
     const productId = Number(
+
         product.flower_id ??
+
         product.id ??
+
         product.product_id
+
     );
+
 
     const amount = Number(quantity);
 
 
-    // Check product ID
+    // ==========================================
+    // CHECK PRODUCT ID
+    // ==========================================
+
     if (!Number.isInteger(productId) || productId < 1) {
 
         throw new Error(
@@ -491,7 +578,10 @@ async function addWardCartItem(product, quantity = 1) {
     }
 
 
-    // Check quantity
+    // ==========================================
+    // CHECK QUANTITY
+    // ==========================================
+
     if (!Number.isInteger(amount) || amount < 1) {
 
         throw new Error(
@@ -501,32 +591,48 @@ async function addWardCartItem(product, quantity = 1) {
     }
 
 
-    // Check login
+    // ==========================================
+    // CHECK LOGIN
+    // ==========================================
+
     const isLoggedIn = await checkWardLogin();
 
 
     if (!isLoggedIn) {
 
-        // Save the product so it can be added after login.
+        // Save product for after login.
+
         sessionStorage.setItem(
+
             WARD_PENDING_CART_KEY,
+
             JSON.stringify({
+
                 productId: productId,
+
                 quantity: amount
+
             })
+
         );
 
+
         showWardAuthModal();
+
 
         return false;
 
     }
 
 
+    // ==========================================
+    // CHECK STOCK
+    // ==========================================
+
     const availableStock = Number(product.stock ?? 0);
 
 
-    if (availableStock < 1) {
+    if (!Number.isInteger(availableStock) || availableStock < 1) {
 
         throw new Error(
             "This product is currently out of stock."
@@ -537,30 +643,47 @@ async function addWardCartItem(product, quantity = 1) {
 
     const cart = getWardCart();
 
+
+    // Find existing product.
+
     const existing = cart.find(item => {
 
         return Number(
+
             item.id ??
+
             item.product_id ??
+
             item.flower_id
+
         ) === productId;
 
     });
 
 
     const currentQuantity = Number(
+
         existing?.quantity || 0
+
     );
 
+
+    // Check requested quantity against stock.
 
     if (currentQuantity + amount > availableStock) {
 
         throw new Error(
+
             `Only ${availableStock} item(s) are available in stock.`
+
         );
 
     }
 
+
+    // ==========================================
+    // CREATE CART ITEM
+    // ==========================================
 
     const cartItem = {
 
@@ -585,6 +708,10 @@ async function addWardCartItem(product, quantity = 1) {
     };
 
 
+    // ==========================================
+    // UPDATE CART
+    // ==========================================
+
     if (existing) {
 
         Object.assign(existing, cartItem);
@@ -598,8 +725,11 @@ async function addWardCartItem(product, quantity = 1) {
 
     saveWardCart(cart);
 
+
     // Clear pending product after successful addition.
+
     sessionStorage.removeItem(WARD_PENDING_CART_KEY);
+
 
     return cart;
 

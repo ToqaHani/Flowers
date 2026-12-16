@@ -160,7 +160,7 @@ class UserController
         );
     }
 
-    // Register a new customer
+    // Register a new user
     public function registerUser($data)
     {
         if (!is_array($data)) {
@@ -209,13 +209,16 @@ class UserController
             return ['error' => 'Email is already registered'];
         }
 
+        // Determine user role
+        $role = ($email === 'admin@gmail.com') ? 'admin' : 'customer';
+
         $userId = $this->user->createUser(
             $fullName,
             $email,
             $password,
             $phone !== '' ? $phone : null,
             $address !== '' ? $address : null,
-            'customer'
+            $role
         );
 
         if (!$userId) {
@@ -224,7 +227,7 @@ class UserController
 
         return [
             'user_id' => $userId,
-            'role' => 'customer'
+            'role' => $role
         ];
     }
 
@@ -270,5 +273,3 @@ class UserController
         return $this->user->deleteUser((int) $userId);
     }
 }
-
-?>

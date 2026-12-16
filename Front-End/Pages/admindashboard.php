@@ -4,13 +4,13 @@ session_start();
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
-    header("Location: auth.html");
+    header("Location: ../Pages/auth.php?tab=login");
     exit;
 }
 
 // Check if user is an admin
 if (($_SESSION['user_role'] ?? '') !== 'admin') {
-    header("Location: home.html");
+    header("Location: ../Pages/home.php");
     exit;
 }
 
@@ -22,10 +22,14 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="../Style/admin_dashboard.css">
     <link rel="stylesheet" href="../components/sidebar/sidebar.css">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <title>Dashboard</title>
 </head>
 
@@ -91,6 +95,7 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
     <script src="../JS/Dashboard/dashboard.js"></script>
     <script src="../JS/myprofile-auth/auth.js"></script>
+
 </body>
 
 </html>
