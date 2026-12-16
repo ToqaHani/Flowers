@@ -343,25 +343,112 @@ class User
     }
 
     // Delete a user
-    public function deleteUser($userId)
-    {
-        $sql = "DELETE FROM users
+    // Delete a user
+public function deleteUser($userId)
+{
+    try {
+
+        $this->conn->begin_transaction();
+
+        // Get user role
+        $sql = "SELECT role
+                FROM users
+                WHERE user_id = ?
+                FOR UPDATE";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $userId);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
+
+        $stmt->close();
+
+        if (!$user) {
+
+            $this->conn->rollback();
+
+            return [
+                'success' => false,
+                'error' => 'User not found.'
+            ];
+        }
+
+        // Prevent deleting admin accounts
+        if ($user['role'] === 'admin') {
+
+            $this->conn->rollback();
+
+            return [
+                'success' => false,
+                'error' => 'Admin accounts cannot be deleted.'
+            ];
+        }
+
+        // Check existing orders
+        $sql = "SELECT COUNT(*) AS orders_count
+                FROM orders
                 WHERE user_id = ?";
 
         $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $userId);
+        $stmt->execute();
 
-        if (!$stmt) {
-            return false;
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+
+        $stmt->close();
+
+        if ((int) $row['orders_count'] > 0) {
+
+            $this->conn->rollback();
+
+            return [
+                'success' => false,
+                'error' => 'This user cannot be deleted because they have existing orders.'
+            ];
         }
 
+        // Delete customer
+        $sql = "DELETE FROM users
+                WHERE user_id = ? AND role = 'customer'";
+
+        $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("i", $userId);
 
         $success = $stmt->execute();
 
         $stmt->close();
 
-        return $success;
+        if (!$success) {
+
+            $this->conn->rollback();
+
+            return [
+                'success' => false,
+                'error' => 'Failed to delete user.'
+            ];
+        }
+
+        $this->conn->commit();
+
+        return [
+            'success' => true
+        ];
+
+    } catch (Throwable $e) {
+
+        $this->conn->rollback();
+
+        error_log("Delete User Error: " . $e->getMessage());
+
+        return [
+            'success' => false,
+            'error' => 'Unable to delete user. Please try again.'
+        ];
     }
+}
 }
 
 ?>

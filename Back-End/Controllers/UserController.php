@@ -337,17 +337,21 @@ class UserController
     }
 
     // Delete a user
-    public function deleteUser($userId)
-    {
-        if (
-            filter_var($userId, FILTER_VALIDATE_INT) === false ||
-            (int) $userId <= 0
-        ) {
-            return false;
-        }
-
-        return $this->user->deleteUser((int) $userId);
+    // Delete a user
+public function deleteUser($userId)
+{
+    if (
+        filter_var($userId, FILTER_VALIDATE_INT) === false ||
+        (int) $userId <= 0
+    ) {
+        return [
+            'success' => false,
+            'error' => 'Invalid user ID.'
+        ];
     }
+
+    return $this->user->deleteUser((int) $userId);
+}
 }
 
 ?>

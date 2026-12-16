@@ -80,17 +80,25 @@ if ($method === 'POST' && $action === 'createUser') {
 
 
 // POST: Delete a user
+// POST: Delete a user
 if ($method === 'POST' && $action === 'deleteUser') {
 
+    // Check admin authorization
     if (
         !isset($_SESSION['user_id']) ||
         ($_SESSION['user_role'] ?? '') !== 'admin'
     ) {
         http_response_code(403);
-        echo json_encode(['error' => 'Forbidden']);
+
+        echo json_encode([
+            'success' => false,
+            'error' => 'Forbidden.'
+        ]);
+
         exit;
     }
 
+    // Read request data
     $data = json_decode(file_get_contents("php://input"), true);
 
     if (!is_array($data)) {
@@ -102,30 +110,54 @@ if ($method === 'POST' && $action === 'deleteUser') {
 
     $userId = filter_var($userId, FILTER_VALIDATE_INT);
 
+    // Validate user ID
     if ($userId === false || $userId === null || $userId <= 0) {
+
         http_response_code(400);
-        echo json_encode(['error' => 'Invalid user ID']);
+
+        echo json_encode([
+            'success' => false,
+            'error' => 'Invalid user ID.'
+        ]);
+
         exit;
     }
 
-    if ($userId == ($_SESSION['user_id'] ?? 0)) {
-        http_response_code(400);
-        echo json_encode(['error' => 'You cannot delete your own account']);
+    // Prevent deleting logged-in admin
+    if ((int) $userId === (int) $_SESSION['user_id']) {
+
+        http_response_code(403);
+
+        echo json_encode([
+            'success' => false,
+            'error' => 'You cannot delete your own account.'
+        ]);
+
         exit;
     }
 
-    $deleted = $userController->deleteUser($userId);
+    // Delete user
+    $result = $userController->deleteUser($userId);
 
-    if (!$deleted) {
+    if (!$result['success']) {
+
         http_response_code(400);
-        echo json_encode(['error' => 'Failed to delete user']);
+
+        echo json_encode([
+            'success' => false,
+            'error' => $result['error']
+        ]);
+
         exit;
     }
 
-    echo json_encode(['message' => 'User deleted successfully']);
+    echo json_encode([
+        'success' => true,
+        'message' => 'User deleted successfully.'
+    ]);
+
     exit;
 }
-
 
 // POST: Register a new customer
 if ($method === 'POST' && $action === 'register') {
