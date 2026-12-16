@@ -1,0 +1,423 @@
+/* ================= ROOT COLORS ================= */
+
+:root {
+    --pink: #f3dfe1;
+    --rose: #ad6876;
+    --dark: #45343a;
+    --cream: #fcf8f2;
+    --green: #7b876b;
+    --white: #ffffff;
+}
+
+
+/* ================= MY PROFILE PAGE ================= */
+
+body {
+    color: var(--dark);
+    font-family: Arial, sans-serif;
+    background-color: var(--cream);
+    min-height: 100vh;
+}
+
+
+/* Profile Container */
+
+.profile-container {
+    padding: 40px;
+    max-width: 1100px;
+}
+
+
+/* ================= PROFILE CONTENT ================= */
+
+.profile-content {
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(69, 52, 58, 0.05);
+}
+
+.profile-content h3 {
+    color: var(--dark);
+    font-weight: 700;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.section-title {
+    color: var(--rose);
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+
+/* ================= INPUTS ================= */
+
+.profile-content .form-label,
+.password-popup .form-label {
+    color: var(--dark);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.profile-content .form-control,
+.password-popup .form-control {
+    border: 1px solid #e5d5d8;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background-color: var(--cream);
+    color: var(--dark);
+    transition: 0.25s ease;
+}
+
+.profile-content .form-control:focus,
+.password-popup .form-control:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 0.2rem rgba(173, 104, 118, 0.15);
+    background-color: var(--white);
+}
+
+.profile-content .form-control:disabled {
+    background-color: #f8f4f3;
+    color: var(--dark);
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.profile-content .form-control[readonly] {
+    background-color: #f8f4f3;
+}
+
+
+/* ================= PROFILE BUTTONS ================= */
+
+.profile-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.edit-btn,
+.save-btn,
+.cancel-btn,
+.password-btn {
+    min-width: 140px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+/* Edit & Save */
+
+.edit-btn,
+.save-btn {
+    background-color: var(--rose);
+    color: var(--white);
+    border: 1px solid var(--rose);
+}
+
+.edit-btn:hover,
+.save-btn:hover {
+    background-color: var(--dark);
+    border-color: var(--dark);
+    color: var(--white);
+}
+
+/* Change Password */
+
+.password-btn {
+    background-color: var(--white);
+    color: var(--rose);
+    border: 1px solid var(--rose);
+}
+
+.password-btn:hover {
+    background-color: var(--pink);
+    color: var(--dark);
+    border-color: var(--rose);
+}
+
+/* Cancel */
+
+.cancel-btn {
+    background-color: var(--white);
+    color: var(--dark);
+    border: 1px solid #ddd;
+}
+
+.cancel-btn:hover {
+    background-color: var(--pink);
+    color: var(--dark);
+}
+
+
+/* ================= CHANGE PASSWORD POPUP ================= */
+
+.password-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(69, 52, 58, 0.55);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.password-overlay.active {
+    display: flex;
+}
+
+.password-popup {
+    position: relative;
+    box-sizing: border-box;
+    background-color: var(--cream);
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    animation: profilePopupShow 0.25s ease;
+}
+
+.password-popup h4 {
+    color: var(--dark);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.password-popup > p {
+    color: #888;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.close-popup {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: transparent;
+    color: var(--dark);
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-popup:hover {
+    color: var(--rose);
+}
+
+
+/* ================= PASSWORD VISIBILITY ================= */
+
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-input-wrapper .form-control {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    border: none;
+    background: transparent;
+    color: var(--rose);
+    cursor: pointer;
+    font-size: 17px;
+    padding: 0;
+    line-height: 1;
+    transition: 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: var(--dark);
+}
+
+.toggle-password:focus {
+    outline: none;
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+
+/* ================= RESULT POPUP ================= */
+
+.result-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(69, 52, 58, 0.55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 20px;
+}
+
+.result-overlay.active {
+    display: flex;
+}
+
+.result-popup {
+    box-sizing: border-box;
+    background: var(--white);
+    width: 100%;
+    max-width: 400px;
+    padding: 35px 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    animation: resultPopupAppear 0.3s ease;
+}
+
+
+/* Success / Error Icon */
+
+.result-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #e5f3e7;
+    color: #4b9b5a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0 auto 18px;
+}
+
+.result-icon.error-icon {
+    background: #fce8e8;
+    color: #d9534f;
+}
+
+
+/* Popup Text */
+
+.result-popup h4 {
+    color: var(--dark);
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.result-popup p {
+    color: #777;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* Popup Button */
+
+.result-popup button {
+    background: var(--rose);
+    color: var(--white);
+    border: none;
+    padding: 11px 35px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.result-popup button:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+
+/* ================= POPUP ANIMATIONS ================= */
+
+@keyframes profilePopupShow {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes resultPopupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+    .profile-container {
+        padding: 20px 15px;
+    }
+
+    .profile-content {
+        padding: 22px;
+    }
+
+    .profile-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profile-buttons button {
+        width: 100%;
+    }
+
+    .password-popup {
+        padding: 28px 22px;
+    }
+
+    .result-popup {
+        padding: 30px 20px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .profile-content {
+        padding: 18px;
+    }
+
+    .password-popup {
+        padding: 28px 18px;
+    }
+
+}

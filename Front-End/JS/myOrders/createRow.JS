@@ -15,14 +15,32 @@ function createRow(order) {
         currency: "EGP"
     }).format(Number.isFinite(total) ? total : 0);
 
-    const status = String(order.order_status || "Unknown");
+    const status = String(order.order_status || "Unknown").toLowerCase();
+
+    // Get status class
+    const statusClass = [
+        "pending",
+        "processing",
+        "shipped",
+        "delivered",
+        "cancelled"
+    ].includes(status) ? status : "";
+
+    // Format status text
+    const formattedStatus = status.charAt(0).toUpperCase() + status.slice(1);
 
     return `
         <tr id="order-${orderId}">
             <td>${orderId}</td>
             <td>${orderDate}</td>
             <td>${formattedTotal}</td>
-            <td>${status}</td>
+
+            <td>
+                <span class="order-status ${statusClass}">
+                    ${formattedStatus}
+                </span>
+            </td>
+
             <td>
                 <a href="#"
                    class="view"

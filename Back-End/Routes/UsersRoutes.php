@@ -251,13 +251,49 @@ if ($method === 'POST' && $action === 'updateProfile') {
         exit;
     }
 
-    // Update session name
     $_SESSION['full_name'] = $result['full_name'];
 
     echo json_encode([
         'success' => true,
         'message' => 'Profile updated successfully',
         'user' => $result
+    ]);
+
+    exit;
+}
+
+
+// POST: Change logged-in user's password
+if ($method === 'POST' && $action === 'changePassword') {
+
+    if (!isset($_SESSION['user_id'])) {
+        http_response_code(401);
+        echo json_encode(['error' => 'Please login first']);
+        exit;
+    }
+
+    $data = json_decode(file_get_contents("php://input"), true);
+
+    if (!is_array($data)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Invalid request data']);
+        exit;
+    }
+
+    $result = $userController->changePassword(
+        $_SESSION['user_id'],
+        $data
+    );
+
+    if (isset($result['error'])) {
+        http_response_code(400);
+        echo json_encode(['error' => $result['error']]);
+        exit;
+    }
+
+    echo json_encode([
+        'success' => true,
+        'message' => 'Password changed successfully'
     ]);
 
     exit;

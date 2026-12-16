@@ -18,6 +18,7 @@ class User
                     users.email,
                     users.phone,
                     users.address,
+                    users.city,
                     users.role,
                     users.created_at,
                     (
@@ -28,9 +29,7 @@ class User
                 FROM users
                 ORDER BY users.created_at DESC";
 
-        $result = $this->conn->query($sql);
-
-        return $result ?: false;
+        return $this->conn->query($sql) ?: false;
     }
 
     // Get all customers
@@ -42,15 +41,14 @@ class User
                     email,
                     phone,
                     address,
+                    city,
                     role,
                     created_at
                 FROM users
                 WHERE role = 'customer'
                 ORDER BY created_at DESC";
 
-        $result = $this->conn->query($sql);
-
-        return $result ?: false;
+        return $this->conn->query($sql) ?: false;
     }
 
     // Create a new user
@@ -89,7 +87,6 @@ class User
         );
 
         $success = $stmt->execute();
-
         $userId = $success ? $this->conn->insert_id : false;
 
         $stmt->close();
@@ -97,7 +94,7 @@ class User
         return $userId;
     }
 
-    // Get a user by ID (without password)
+    // Get a user by ID without password
     public function getUserById($userId)
     {
         $sql = "SELECT
@@ -106,6 +103,7 @@ class User
                     email,
                     phone,
                     address,
+                    city,
                     role,
                     created_at
                 FROM users
@@ -126,7 +124,6 @@ class User
         }
 
         $result = $stmt->get_result();
-
         $user = $result ? $result->fetch_assoc() : false;
 
         $stmt->close();
@@ -134,7 +131,7 @@ class User
         return $user ?: false;
     }
 
-    // Get a user by email (includes password for login verification)
+    // Get a user by email (includes password for login)
     public function getUserByEmail($email)
     {
         $sql = "SELECT
@@ -144,6 +141,7 @@ class User
                     password,
                     phone,
                     address,
+                    city,
                     role,
                     created_at
                 FROM users
@@ -164,7 +162,6 @@ class User
         }
 
         $result = $stmt->get_result();
-
         $user = $result ? $result->fetch_assoc() : false;
 
         $stmt->close();
@@ -194,7 +191,6 @@ class User
         }
 
         $result = $stmt->get_result();
-
         $exists = $result && $result->num_rows > 0;
 
         $stmt->close();
@@ -202,7 +198,7 @@ class User
         return $exists;
     }
 
-    // Check email excluding the current user
+    // Check email excluding current user
     public function emailExistsForOtherUser($email, $userId)
     {
         $sql = "SELECT user_id
@@ -224,7 +220,6 @@ class User
         }
 
         $result = $stmt->get_result();
-
         $exists = $result && $result->num_rows > 0;
 
         $stmt->close();
@@ -232,19 +227,104 @@ class User
         return $exists;
     }
 
-    // Update user profile
-    public function updateProfile(
-        $userId,
-        $fullName,
-        $email,
-        $phone,
-        $address
-    ) {
+    // Update selected profile fields only
+    public function updateProfile($userId, $data)
+    {
+        $allowedFields = [
+            'full_name',
+            'email',
+            'phone',
+            'address',
+            'city'
+        ];
+
+        $setParts = [];
+        $values = [];
+        $types = '';
+
+        // Build UPDATE query dynamically
+        foreach ($allowedFields as $field) {
+
+            if (array_key_exists($field, $data)) {
+
+                $setParts[] = "$field = ?";
+                $values[] = $data[$field];
+                $types .= 's';
+            }
+        }
+
+        // Nothing to update
+        if (empty($setParts)) {
+            return false;
+        }
+
         $sql = "UPDATE users
-                SET full_name = ?,
-                    email = ?,
-                    phone = ?,
-                    address = ?
+                SET " . implode(', ', $setParts) . "
+                WHERE user_id = ?";
+
+        // Add user ID
+        $types .= 'i';
+        $values[] = $userId;
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) {
+            return false;
+        }
+
+        $stmt->bind_param($types, ...$values);
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
+    }
+
+    // Verify current password
+    public function verifyPassword($userId, $currentPassword)
+    {
+        $sql = "SELECT password
+                FROM users
+                WHERE user_id = ?
+                LIMIT 1";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) {
+            return false;
+        }
+
+        $stmt->bind_param("i", $userId);
+
+        if (!$stmt->execute()) {
+            $stmt->close();
+            return false;
+        }
+
+        $result = $stmt->get_result();
+        $user = $result ? $result->fetch_assoc() : false;
+
+        $stmt->close();
+
+        if (!$user) {
+            return false;
+        }
+
+        return password_verify($currentPassword, $user['password']);
+    }
+
+    // Update password
+    public function updatePassword($userId, $newPassword)
+    {
+        $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
+
+        if ($hashedPassword === false) {
+            return false;
+        }
+
+        $sql = "UPDATE users
+                SET password = ?
                 WHERE user_id = ?";
 
         $stmt = $this->conn->prepare($sql);
@@ -253,14 +333,7 @@ class User
             return false;
         }
 
-        $stmt->bind_param(
-            "ssssi",
-            $fullName,
-            $email,
-            $phone,
-            $address,
-            $userId
-        );
+        $stmt->bind_param("si", $hashedPassword, $userId);
 
         $success = $stmt->execute();
 

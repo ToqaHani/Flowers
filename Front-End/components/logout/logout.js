@@ -15,7 +15,7 @@ async function logout() {
             throw new Error(result.message || "Logout failed.");
         }
 
-        window.location.href = "auth.html";
+        window.location.href = "auth.php?tab=login";
 
     } catch (error) {
         console.error("Logout Error:", error);

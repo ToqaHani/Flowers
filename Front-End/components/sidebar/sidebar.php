@@ -68,4 +68,4 @@
     </ul>
 </aside>
 
-<script src="../components/sidebar/sidebar.js"></script>
+<script src="../components/logout/logout.js"></script>

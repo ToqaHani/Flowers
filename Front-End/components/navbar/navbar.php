@@ -8,7 +8,6 @@ $isLoggedIn = isset($_SESSION['user_id']);
 $isAdmin = ($_SESSION['user_role'] ?? '') === 'admin';
 $fullName = $_SESSION['full_name'] ?? '';
 
-// Get current page name
 $currentPage = strtolower(basename($_SERVER['PHP_SELF']));
 
 // Pages that use the simplified navbar
@@ -23,6 +22,12 @@ $simplifiedPages = [
 
 $isSimplified = in_array($currentPage, $simplifiedPages);
 
+// Hide Profile link only on My Profile page
+$isProfilePage = ($currentPage === 'myprofile.php');
+
+// Check if current page is Shop
+$isShopPage = ($currentPage === 'shop.php');
+
 ?>
 
 <header>
@@ -32,29 +37,23 @@ $isSimplified = in_array($currentPage, $simplifiedPages);
     <nav>
 
         <?php if ($isAdmin): ?>
-        <a href="../Admin/dashboard.php">Dashboard</a>
+        <a href="admindashboard.php">Dashboard</a>
         <?php endif; ?>
 
         <a href="home.php">Home</a>
+
         <a href="shop.php">Shop</a>
 
-        <?php if (!$isSimplified): ?>
-
-        <?php if ($currentPage === 'shop.php'): ?>
-
-        <a href="#flower-collection">Categories</a>
-        <a href="#cards-collection">Cards</a>
-
-        <?php else: ?>
-
-        <a href="home.php#categories">Categories</a>
-        <a href="home.php#cards">Cards</a>
-
-        <?php endif; ?>
-
+        <?php if ($isShopPage): ?>
+        <a href="shop.php#categories">Categories</a>
+        <a href="shop.php#cards">Cards</a>
         <?php endif; ?>
 
         <a href="contactus.php">Contact Us</a>
+
+        <?php if ($isLoggedIn && $currentPage !== 'myorders.php'): ?>
+        <a href="myorders.php">My Orders</a>
+        <?php endif; ?>
 
     </nav>
 
@@ -62,8 +61,14 @@ $isSimplified = in_array($currentPage, $simplifiedPages);
 
         <?php if ($isLoggedIn): ?>
 
+        <?php if (!$isProfilePage): ?>
         <a href="myprofile.php" class="profile-link">
             ♡ <?php echo htmlspecialchars($fullName); ?>
+        </a>
+        <?php endif; ?>
+
+        <a href="#" class="logout-btn" onclick="logout(); return false;">
+            Logout
         </a>
 
         <?php else: ?>
@@ -77,13 +82,13 @@ $isSimplified = in_array($currentPage, $simplifiedPages);
         <?php endif; ?>
 
         <?php if ($currentPage !== 'cart.php'): ?>
-
         <a href="cart.php" class="cart">
             ♡ My Cart <span id="cart-count">0</span>
         </a>
-
         <?php endif; ?>
 
     </div>
 
 </header>
+
+<script src="../components/logout/logout.js"></script>
