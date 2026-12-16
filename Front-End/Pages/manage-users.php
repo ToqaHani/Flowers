@@ -36,13 +36,9 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
     <main class="main-content">
 
-        <!-- Page Title -->
-
         <section class="title">
             <h1>Manage Users</h1>
         </section>
-
-        <!-- Filters and Search -->
 
         <div class="top-bar">
 
@@ -55,8 +51,6 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
             <input type="text" id="searchInput" placeholder="Search user...">
 
         </div>
-
-        <!-- Users Table -->
 
         <div class="users-table">
 
@@ -74,7 +68,9 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
                 </thead>
 
                 <tbody id="usersTable">
-                    <!-- Users will be loaded from database -->
+                    <tr>
+                        <td colspan="6">Loading users...</td>
+                    </tr>
                 </tbody>
 
             </table>
@@ -82,6 +78,67 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
         </div>
 
     </main>
+
+
+    <!-- Delete Confirmation Popup -->
+
+    <div class="popup-overlay" id="deleteModal">
+
+        <div class="popup-box confirmation-box">
+
+            <div class="popup-icon warning">
+                <i class="fa-solid fa-user-xmark"></i>
+            </div>
+
+            <h2>Delete User?</h2>
+
+            <p id="deleteMessage">
+                Are you sure you want to delete this user?
+            </p>
+
+            <div class="popup-actions">
+
+                <button type="button" class="popup-btn cancel" onclick="closeDeleteModal()">
+                    Cancel
+                </button>
+
+                <button type="button" class="popup-btn delete" id="confirmDeleteBtn">
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Notification Popup -->
+
+    <div class="popup-overlay" id="notificationModal">
+
+        <div class="popup-box notification-box">
+
+            <div class="popup-icon" id="notificationIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="notificationTitle">Success!</h2>
+
+            <p id="notificationMessage"></p>
+
+            <div class="popup-actions" id="notificationActions">
+
+                <button type="button" class="popup-btn primary" onclick="closeNotification()">
+                    OK
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
 
     <script src="../JS/manage-users/manage-users.js"></script>
 

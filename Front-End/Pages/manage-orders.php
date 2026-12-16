@@ -27,7 +27,9 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
     <link rel="stylesheet" href="../Style/manage_orders.css">
     <link rel="stylesheet" href="../components/sidebar/sidebar.css">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
 </head>
 
 <body>
@@ -36,11 +38,15 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
     <main class="main-content">
 
+        <!-- Page Title -->
+
         <section class="title">
             <h1>Manage Orders</h1>
         </section>
 
+
         <!-- Filter and Search -->
+
         <div class="top-bar">
 
             <div class="tabs">
@@ -56,7 +62,9 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
         </div>
 
+
         <!-- Orders Table -->
+
         <div class="orders-table">
 
             <table>
@@ -82,6 +90,65 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
         </div>
 
     </main>
+
+
+    <!-- Order Details Pop-up -->
+
+    <div class="details-overlay" id="orderDetailsModal">
+
+        <div class="details-modal">
+
+            <button class="details-close" onclick="closeOrderDetails()">
+                &times;
+            </button>
+
+            <div class="details-header">
+                <div class="details-icon">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+
+                <h2>Order Details</h2>
+
+                <p id="detailsOrderNumber"></p>
+            </div>
+
+            <div id="orderDetailsContent" class="details-body"></div>
+
+            <button class="details-ok-btn" onclick="closeOrderDetails()">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Notification Pop-up -->
+
+    <div class="notification-overlay" id="notificationModal">
+
+        <div class="notification-box">
+
+            <div class="notification-icon" id="notificationIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="notificationTitle">Success!</h2>
+
+            <p id="notificationMessage"></p>
+
+            <div class="notification-actions" id="notificationActions">
+
+                <button type="button" class="notification-btn primary" onclick="closeNotification()">
+                    OK
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
 
     <script src="../JS/manage-orders/manage-orders.js"></script>
 

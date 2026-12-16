@@ -64,6 +64,7 @@ body {
     background-color: var(--dark);
 }
 
+
 /* Statistics */
 
 .stats {
@@ -99,6 +100,7 @@ body {
     color: var(--rose);
 }
 
+
 /* Products Table Container */
 
 .table-container {
@@ -108,6 +110,7 @@ body {
     box-shadow: var(--shadow);
     overflow-x: auto;
 }
+
 
 /* Table Header */
 
@@ -139,6 +142,7 @@ body {
     border-color: var(--rose);
     box-shadow: 0 0 5px rgba(173, 104, 118, 0.2);
 }
+
 
 /* Table */
 
@@ -181,6 +185,7 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
+
 /* Product Images */
 
 td img {
@@ -189,6 +194,7 @@ td img {
     object-fit: cover;
     border-radius: 8px;
 }
+
 
 /* Edit and Delete Buttons */
 
@@ -222,7 +228,8 @@ td img {
     color: var(--white);
 }
 
-/* Modal */
+
+/* Add / Edit Modal */
 
 .modal {
     display: none;
@@ -266,6 +273,7 @@ td img {
 .close:hover {
     color: var(--rose);
 }
+
 
 /* Form */
 
@@ -312,6 +320,140 @@ form textarea {
     cursor: wait;
 }
 
+
+/* Notification Pop-up */
+
+.notification-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(69, 52, 58, 0.45);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 3000;
+}
+
+.notification-box {
+    background-color: var(--white);
+    width: 380px;
+    max-width: 100%;
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(69, 52, 58, 0.2);
+    animation: popupAppear 0.3s ease;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.notification-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+    font-size: 28px;
+}
+
+/* Success */
+
+.notification-box.success .notification-icon {
+    background-color: #e3f5ea;
+    color: #1f7a4c;
+}
+
+/* Error */
+
+.notification-box.error .notification-icon {
+    background-color: #fde8e8;
+    color: #c53030;
+}
+
+/* Confirmation */
+
+.notification-box.confirm .notification-icon {
+    background-color: #fff4e5;
+    color: #b7791f;
+}
+
+.notification-box h2 {
+    color: var(--dark);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.notification-box p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    white-space: pre-line;
+}
+
+.notification-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.notification-btn {
+    min-width: 100px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Main Button */
+
+.notification-btn.primary {
+    background-color: var(--rose);
+    color: var(--white);
+}
+
+.notification-btn.primary:hover {
+    background-color: var(--dark);
+}
+
+/* Cancel Button */
+
+.notification-btn.secondary {
+    background-color: #eee;
+    color: var(--dark);
+}
+
+.notification-btn.secondary:hover {
+    background-color: #ddd;
+}
+
+/* Delete Button */
+
+.notification-btn.danger {
+    background-color: #c53030;
+    color: var(--white);
+}
+
+.notification-btn.danger:hover {
+    background-color: #a32323;
+}
+
+
 /* Tablets */
 
 @media (max-width: 1000px) {
@@ -325,6 +467,7 @@ form textarea {
     }
 
 }
+
 
 /* Small Tablets */
 
@@ -356,6 +499,7 @@ form textarea {
     }
 
 }
+
 
 /* Mobile */
 
@@ -393,6 +537,14 @@ form textarea {
 
     .modal-content {
         padding: 22px;
+    }
+
+    .notification-box {
+        padding: 28px 20px;
+    }
+
+    .notification-box h2 {
+        font-size: 21px;
     }
 
 }

@@ -161,6 +161,7 @@ body {
     border-radius: 12px;
     font-size: 12px;
     font-weight: bold;
+    text-transform: capitalize;
 }
 
 .admin {
@@ -189,20 +190,146 @@ body {
     background-color: #991b1b;
 }
 
+.btn-delete:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   Popups
+========================================== */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(69, 52, 58, 0.45);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.popup-box {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--white);
+    border-radius: 16px;
+    padding: 35px 30px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    animation: popupAppear 0.25s ease;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.popup-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    background-color: #e3f5ea;
+    color: #1f7a4c;
+}
+
+.popup-icon.warning {
+    background-color: #fff4e5;
+    color: #d97706;
+}
+
+.notification-box.error .popup-icon {
+    background-color: #fde8e8;
+    color: #c53030;
+}
+
+.popup-box h2 {
+    font-size: 23px;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.popup-box p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    overflow-wrap: anywhere;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.popup-btn {
+    min-width: 110px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.popup-btn.cancel {
+    background-color: #f1eeee;
+    color: var(--dark);
+}
+
+.popup-btn.cancel:hover {
+    background-color: #e5dfe0;
+}
+
+.popup-btn.delete {
+    background-color: #dc2626;
+    color: var(--white);
+}
+
+.popup-btn.delete:hover {
+    background-color: #991b1b;
+}
+
+.popup-btn.primary {
+    background-color: var(--rose);
+    color: var(--white);
+}
+
+.popup-btn.primary:hover {
+    background-color: #955461;
+}
+
+.popup-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 /* Tablets */
 
 @media (max-width: 1000px) {
-
     body {
         padding: 35px 25px 35px 245px;
     }
-
 }
 
 /* Small Tablets */
 
 @media (max-width: 768px) {
-
     body {
         padding: 30px 20px 30px 100px;
     }
@@ -218,13 +345,11 @@ body {
     .top-bar input {
         width: 100%;
     }
-
 }
 
 /* Mobile */
 
 @media (max-width: 480px) {
-
     body {
         padding: 25px 15px 25px 85px;
     }
@@ -246,4 +371,15 @@ body {
         font-size: 12px;
     }
 
+    .popup-box {
+        padding: 28px 20px;
+    }
+
+    .popup-actions {
+        flex-direction: column;
+    }
+
+    .popup-btn {
+        width: 100%;
+    }
 }

@@ -188,7 +188,7 @@ body {
     color: #c53030;
 }
 
-/* View Button */
+/* Action Buttons */
 
 .btn-view {
     display: inline-block;
@@ -200,6 +200,7 @@ body {
     cursor: pointer;
     text-decoration: none;
     transition: 0.3s;
+    margin-right: 5px;
 }
 
 .btn-view:hover {
@@ -207,9 +208,316 @@ body {
     color: var(--cream);
 }
 
+.status-select {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    color: var(--dark);
+    outline: none;
+    cursor: pointer;
+    background-color: var(--white);
+}
+
+.status-select:focus {
+    border-color: var(--rose);
+}
+
+.btn-update {
+    padding: 8px 12px;
+    background-color: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-update:hover {
+    background-color: var(--dark);
+}
+
+.btn-update:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Empty Table */
+
+.orders-table td[colspan="7"] {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+}
+
+
+/* ==========================================
+   Order Details Pop-up
+========================================== */
+
+.details-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(69, 52, 58, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 3000;
+}
+
+.details-modal {
+    background-color: var(--white);
+    width: 550px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 10px 35px rgba(69, 52, 58, 0.2);
+    animation: popupAppear 0.3s ease;
+}
+
+.details-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    color: var(--dark);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.details-close:hover {
+    color: var(--rose);
+}
+
+.details-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.details-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--pink);
+    color: var(--rose);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    margin: 0 auto 15px;
+}
+
+.details-header h2 {
+    font-size: 23px;
+    color: var(--dark);
+    margin-bottom: 7px;
+}
+
+.details-header p {
+    color: var(--rose);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.details-body {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.details-section {
+    margin-bottom: 22px;
+}
+
+.details-section h3 {
+    font-size: 16px;
+    color: var(--rose);
+    margin-bottom: 13px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 9px 0;
+    border-bottom: 1px solid #f1eeee;
+    font-size: 14px;
+}
+
+.detail-row span:first-child {
+    color: #888;
+}
+
+.detail-row span:last-child {
+    color: var(--dark);
+    font-weight: bold;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.details-products {
+    background-color: var(--cream);
+    border-radius: 9px;
+    padding: 12px 15px;
+}
+
+.detail-product {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.detail-product:last-child {
+    border-bottom: none;
+}
+
+.detail-product span:first-child {
+    color: var(--dark);
+}
+
+.detail-product span:last-child {
+    color: var(--rose);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.details-ok-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background-color: var(--rose);
+    color: var(--white);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.details-ok-btn:hover {
+    background-color: var(--dark);
+}
+
+
+/* ==========================================
+   Notification Pop-up
+========================================== */
+
+.notification-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(69, 52, 58, 0.45);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 4000;
+}
+
+.notification-box {
+    background-color: var(--white);
+    width: 380px;
+    max-width: 100%;
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(69, 52, 58, 0.2);
+    animation: popupAppear 0.3s ease;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.notification-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+    font-size: 28px;
+}
+
+/* Success */
+
+.notification-box.success .notification-icon {
+    background-color: #e3f5ea;
+    color: #1f7a4c;
+}
+
+/* Error */
+
+.notification-box.error .notification-icon {
+    background-color: #fde8e8;
+    color: #c53030;
+}
+
+.notification-box h2 {
+    color: var(--dark);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.notification-box p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    white-space: pre-line;
+}
+
+.notification-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.notification-btn {
+    min-width: 100px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.notification-btn.primary {
+    background-color: var(--rose);
+    color: var(--white);
+}
+
+.notification-btn.primary:hover {
+    background-color: var(--dark);
+}
+
+
+/* ==========================================
+   Responsive Design
+========================================== */
+
 /* Tablets */
 
 @media (max-width: 1000px) {
+
     body {
         padding: 35px 25px 35px 245px;
     }
@@ -217,11 +525,13 @@ body {
     .top-bar {
         align-items: flex-start;
     }
+
 }
 
 /* Small Tablets */
 
 @media (max-width: 768px) {
+
     body {
         padding: 30px 20px 30px 100px;
     }
@@ -237,11 +547,13 @@ body {
     .top-bar input {
         width: 100%;
     }
+
 }
 
 /* Mobile */
 
 @media (max-width: 480px) {
+
     body {
         padding: 25px 15px 25px 85px;
     }
@@ -262,4 +574,21 @@ body {
         padding: 8px 11px;
         font-size: 12px;
     }
+
+    .details-modal {
+        padding: 25px 18px;
+    }
+
+    .details-header h2 {
+        font-size: 21px;
+    }
+
+    .detail-row {
+        font-size: 13px;
+    }
+
+    .notification-box {
+        padding: 28px 20px;
+    }
+
 }

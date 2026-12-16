@@ -38,11 +38,19 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
         </section>
 
         <!-- Message Status Filters -->
+
         <div class="message-filters">
+
             <button class="active" data-status="all">All</button>
+
             <button data-status="unread">Unread</button>
+
             <button data-status="read">Read</button>
+
         </div>
+
+
+        <!-- Messages Table -->
 
         <div class="messages-table">
 
@@ -60,7 +68,9 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
                 </thead>
 
                 <tbody>
-                    <!-- Messages will be loaded using JavaScript -->
+                    <tr>
+                        <td colspan="6">Loading messages...</td>
+                    </tr>
                 </tbody>
 
             </table>
@@ -68,6 +78,78 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
         </div>
 
     </main>
+
+
+    <!-- Message Details Popup -->
+
+    <div class="popup-overlay" id="messageDetailsModal">
+
+        <div class="popup-box details-box">
+
+            <div class="popup-header">
+
+                <div>
+                    <h2>Message Details</h2>
+                    <p>View customer message</p>
+                </div>
+
+                <button type="button" class="close-popup" onclick="closeMessageDetails()">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <div class="message-details-content" id="messageDetailsContent">
+
+                <!-- Message details will appear here -->
+
+            </div>
+
+
+            <div class="popup-footer">
+
+                <button type="button" class="popup-btn primary" onclick="closeMessageDetails()">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Notification Popup -->
+
+    <div class="popup-overlay" id="notificationModal">
+
+        <div class="popup-box notification-box">
+
+            <div class="notification-icon" id="notificationIcon">
+
+                <i class="fa-solid fa-check"></i>
+
+            </div>
+
+            <h2 id="notificationTitle">Success!</h2>
+
+            <p id="notificationMessage"></p>
+
+            <button type="button" class="popup-btn primary" onclick="closeNotification()">
+
+                OK
+
+            </button>
+
+        </div>
+
+    </div>
+
 
     <script src="../JS/manage-messages/manage-messages.js"></script>
 

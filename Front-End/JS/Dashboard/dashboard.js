@@ -76,12 +76,16 @@ function displaySalesChart(salesData) {
                 label: 'Sales',
                 data: values,
                 borderWidth: 2,
-                tension: 0.3
+                tension: 0.4,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                fill: false
             }]
         },
 
         options: {
             responsive: true,
+            maintainAspectRatio: false,
 
             plugins: {
                 legend: {
@@ -97,6 +101,17 @@ function displaySalesChart(salesData) {
         }
 
     });
+}
+
+
+// Get status class
+function getStatusClass(status) {
+
+    return String(status ?? '')
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, '-');
+
 }
 
 
@@ -129,8 +144,7 @@ function displayRecentOrders(orders) {
             order.order_id,
             order.full_name,
             order.order_date,
-            Number(order.total).toFixed(2),
-            order.order_status
+            Number(order.total).toFixed(2)
         ];
 
         values.forEach(value => {
@@ -143,7 +157,23 @@ function displayRecentOrders(orders) {
 
         });
 
+
+        // Status cell
+        const statusCell = document.createElement('td');
+
+        const statusBadge = document.createElement('span');
+
+        statusBadge.className =
+            `order-status ${getStatusClass(order.order_status)}`;
+
+        statusBadge.textContent = order.order_status ?? '';
+
+        statusCell.appendChild(statusBadge);
+
+        row.appendChild(statusCell);
+
         tableBody.appendChild(row);
 
     });
+
 }

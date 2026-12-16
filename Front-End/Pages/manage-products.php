@@ -105,6 +105,7 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
     </main>
 
+
     <!-- Add / Edit Product Modal -->
 
     <div class="modal" id="productModal">
@@ -150,13 +151,43 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
                 <label>Product Description (optional)</label>
                 <textarea id="description" rows="3" placeholder="Write a short product description"></textarea>
 
-                <button type="submit" class="save-btn">Save Product</button>
+                <button type="submit" class="save-btn">
+                    Save Product
+                </button>
 
             </form>
 
         </div>
 
     </div>
+
+
+    <!-- Notification Pop-up -->
+
+    <div class="notification-overlay" id="notificationModal">
+
+        <div class="notification-box">
+
+            <div class="notification-icon" id="notificationIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="notificationTitle">Success!</h2>
+
+            <p id="notificationMessage"></p>
+
+            <div class="notification-actions" id="notificationActions">
+
+                <button type="button" class="notification-btn primary" id="notificationOk">
+                    OK
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
 
     <script src="../JS/manage-products/manage-products.js"></script>
 

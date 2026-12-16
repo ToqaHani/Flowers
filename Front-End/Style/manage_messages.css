@@ -142,17 +142,227 @@ body {
     color: var(--cream);
 }
 
+/* Message Status */
+
+.message-status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.message-status.read {
+    background-color: #e3f5ea;
+    color: #1f7a4c;
+}
+
+.message-status.unread {
+    background-color: #fff4e5;
+    color: #b7791f;
+}
+
+/* ==========================================
+   Popups
+========================================== */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(69, 52, 58, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.popup-box {
+    width: 100%;
+    max-width: 550px;
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    animation: popupAppear 0.25s ease;
+}
+
+@keyframes popupAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+/* Popup Header */
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.popup-header h2 {
+    color: var(--dark);
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.popup-header p {
+    color: #999;
+    font-size: 13px;
+}
+
+.close-popup {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--pink);
+    color: var(--rose);
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-popup:hover {
+    background-color: var(--rose);
+    color: var(--white);
+}
+
+/* Message Details */
+
+.message-details-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.message-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.message-info label {
+    color: #999;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.message-info span {
+    color: var(--dark);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.message-text {
+    background-color: var(--cream);
+    padding: 18px;
+    border-radius: 9px;
+    color: var(--dark);
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 100px;
+}
+
+/* Popup Footer */
+
+.popup-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+}
+
+.popup-btn {
+    min-width: 100px;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.popup-btn.primary {
+    background-color: var(--rose);
+    color: var(--white);
+}
+
+.popup-btn.primary:hover {
+    background-color: var(--dark);
+}
+
+/* Notification Popup */
+
+.notification-box {
+    max-width: 400px;
+    text-align: center;
+    padding: 35px 30px;
+}
+
+.notification-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    background-color: #e3f5ea;
+    color: #1f7a4c;
+}
+
+.notification-box.error .notification-icon {
+    background-color: #fde8e8;
+    color: #c53030;
+}
+
+.notification-box h2 {
+    font-size: 23px;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.notification-box p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
 /* Tablets */
 
 @media (max-width: 1000px) {
+
     body {
         padding: 35px 25px 35px 245px;
     }
+
 }
 
 /* Small Tablets */
 
 @media (max-width: 768px) {
+
     body {
         padding: 30px 20px 30px 100px;
     }
@@ -164,11 +374,13 @@ body {
     .messages-table {
         padding: 18px;
     }
+
 }
 
 /* Mobile */
 
 @media (max-width: 480px) {
+
     body {
         padding: 25px 15px 25px 85px;
     }
@@ -185,4 +397,9 @@ body {
         padding: 8px 13px;
         font-size: 13px;
     }
+
+    .popup-box {
+        padding: 22px 18px;
+    }
+
 }

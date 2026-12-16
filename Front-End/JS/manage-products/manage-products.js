@@ -5,7 +5,131 @@ let categories = [];
 let searchTimer = null;
 
 
-// Send requests to PHP Backend
+// ==========================================
+// Notification Pop-up
+// ==========================================
+
+function showNotification(type, message, title = null) {
+
+    const modal = document.getElementById("notificationModal");
+    const box = modal.querySelector(".notification-box");
+
+    const icon = document.getElementById("notificationIcon");
+    const titleElement = document.getElementById("notificationTitle");
+    const messageElement = document.getElementById("notificationMessage");
+    const actions = document.getElementById("notificationActions");
+
+    box.className = `notification-box ${type}`;
+
+    const settings = {
+
+        success: {
+            title: "Success!",
+            icon: "fa-solid fa-check"
+        },
+
+        error: {
+            title: "Something Went Wrong!",
+            icon: "fa-solid fa-xmark"
+        },
+
+        confirm: {
+            title: "Are You Sure?",
+            icon: "fa-solid fa-triangle-exclamation"
+        }
+
+    };
+
+    const current = settings[type] || settings.error;
+
+    icon.innerHTML = `<i class="${current.icon}"></i>`;
+
+    titleElement.textContent = title || current.title;
+
+    messageElement.textContent = message;
+
+    actions.innerHTML = "";
+
+    modal.style.display = "flex";
+
+    return new Promise(resolve => {
+
+        if (type === "confirm") {
+
+            const cancelButton = document.createElement("button");
+
+            cancelButton.type = "button";
+            cancelButton.className = "notification-btn secondary";
+            cancelButton.textContent = "Cancel";
+
+            const confirmButton = document.createElement("button");
+
+            confirmButton.type = "button";
+            confirmButton.className = "notification-btn danger";
+            confirmButton.textContent = "Delete";
+
+            cancelButton.onclick = () => {
+
+                modal.style.display = "none";
+
+                resolve(false);
+
+            };
+
+            confirmButton.onclick = () => {
+
+                modal.style.display = "none";
+
+                resolve(true);
+
+            };
+
+            actions.append(cancelButton, confirmButton);
+
+        } else {
+
+            const okButton = document.createElement("button");
+
+            okButton.type = "button";
+            okButton.className = "notification-btn primary";
+            okButton.textContent = "OK";
+
+            okButton.onclick = () => {
+
+                modal.style.display = "none";
+
+                resolve(true);
+
+            };
+
+            actions.appendChild(okButton);
+
+        }
+
+    });
+
+}
+
+
+// Close notification when clicking outside
+document.getElementById("notificationModal").addEventListener(
+    "click",
+    function (event) {
+
+        if (event.target === this) {
+
+            this.style.display = "none";
+
+        }
+
+    }
+);
+
+
+// ==========================================
+// API Request
+// ==========================================
+
 async function apiRequest(action, options = {}, id = null) {
 
     let url = `${API_URL}?action=${action}`;
@@ -15,47 +139,70 @@ async function apiRequest(action, options = {}, id = null) {
     }
 
     const response = await fetch(url, {
+
         ...options,
+
         credentials: "include",
+
         headers: {
             Accept: "application/json",
             ...(options.headers || {})
         }
+
     });
 
     let result;
 
     try {
+
         result = await response.json();
+
     } catch {
+
         throw new Error("Invalid response from server.");
+
     }
 
     if (!response.ok || result.success === false) {
+
         const errors = result.errors
             ? Object.values(result.errors).join("\n")
             : "";
 
-        throw new Error(errors || result.message || "Something went wrong.");
+        throw new Error(
+            errors || result.message || "Something went wrong."
+        );
+
     }
 
     return result;
+
 }
 
 
+// ==========================================
 // Escape HTML
+// ==========================================
+
 function escapeHTML(value) {
+
     return String(value ?? "").replace(/[&<>"']/g, character => ({
+
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
+
     })[character]);
+
 }
 
 
-// Get image URL
+// ==========================================
+// Get Image URL
+// ==========================================
+
 function resolveImageUrl(imagePath) {
 
     if (!imagePath) return "";
@@ -67,29 +214,45 @@ function resolveImageUrl(imagePath) {
     }
 
     if (value.startsWith("/uploads/flowers/")) {
+
         return `http://127.0.0.1:8000/Back-End/public${value}`;
+
     }
 
     return new URL(value, window.location.href).toString();
+
 }
 
 
-// Show message inside table
+// ==========================================
+// Show Message Inside Table
+// ==========================================
+
 function showTableMessage(message) {
 
     const list = document.getElementById("productList");
 
     list.innerHTML = `
+
         <tr>
+
             <td colspan="6" style="text-align:center; padding:25px;">
+
                 ${escapeHTML(message)}
+
             </td>
+
         </tr>
+
     `;
+
 }
 
 
-// Load all products
+// ==========================================
+// Load All Products
+// ==========================================
+
 async function loadProducts() {
 
     const search = document.getElementById("search").value.trim();
@@ -97,7 +260,9 @@ async function loadProducts() {
     let action = "allFlowers";
 
     if (search) {
+
         action += `&search=${encodeURIComponent(search)}`;
+
     }
 
     try {
@@ -115,11 +280,16 @@ async function loadProducts() {
         console.error(error);
 
         showTableMessage(`Could not load products: ${error.message}`);
+
     }
+
 }
 
 
-// Display products
+// ==========================================
+// Display Products
+// ==========================================
+
 function renderProducts() {
 
     const list = document.getElementById("productList");
@@ -127,8 +297,11 @@ function renderProducts() {
     list.innerHTML = "";
 
     if (products.length === 0) {
+
         showTableMessage("No products found.");
+
         return;
+
     }
 
     products.forEach(product => {
@@ -137,7 +310,9 @@ function renderProducts() {
 
         const row = document.createElement("tr");
 
+
         // Image
+
         const imageCell = document.createElement("td");
 
         if (product.image) {
@@ -145,11 +320,15 @@ function renderProducts() {
             const image = document.createElement("img");
 
             image.src = resolveImageUrl(product.image);
+
             image.alt = product.name;
+
             image.loading = "lazy";
 
             image.onerror = () => {
+
                 image.style.visibility = "hidden";
+
             };
 
             imageCell.appendChild(image);
@@ -157,22 +336,26 @@ function renderProducts() {
         } else {
 
             imageCell.textContent = "No image";
+
         }
 
 
         // Name
+
         const nameCell = document.createElement("td");
 
         nameCell.textContent = product.name;
 
 
         // Category
+
         const categoryCell = document.createElement("td");
 
         categoryCell.textContent = product.category;
 
 
         // Price
+
         const priceCell = document.createElement("td");
 
         priceCell.textContent =
@@ -180,55 +363,79 @@ function renderProducts() {
 
 
         // Stock
+
         const stockCell = document.createElement("td");
 
         stockCell.textContent = product.stock;
 
 
         // Actions
+
         const actionsCell = document.createElement("td");
+
+
+        // Edit Button
 
         const editButton = document.createElement("button");
 
         editButton.type = "button";
+
         editButton.className = "edit-btn";
+
         editButton.textContent = "Edit";
 
         editButton.addEventListener("click", () => {
+
             editProduct(id);
+
         });
 
+
+        // Delete Button
 
         const deleteButton = document.createElement("button");
 
         deleteButton.type = "button";
+
         deleteButton.className = "delete-btn";
+
         deleteButton.textContent = "Delete";
 
         deleteButton.addEventListener("click", () => {
+
             deleteProduct(id);
+
         });
 
 
         actionsCell.append(editButton, deleteButton);
 
         row.append(
+
             imageCell,
             nameCell,
             categoryCell,
             priceCell,
             stockCell,
             actionsCell
+
         );
 
         list.appendChild(row);
+
     });
+
 }
 
-// Load fixed categories
+
+// ==========================================
+// Load Fixed Categories
+// ==========================================
+
 async function loadCategories() {
 
     const originalCategories = [
+
         "Flowers",
         "Bouquets",
         "Birthday",
@@ -236,36 +443,40 @@ async function loadCategories() {
         "Graduation",
         "Just Because",
         "Cards"
+
     ];
 
     const select = document.getElementById("category");
 
     const selectedValue = select.value;
 
-    // Clear old options
     select.innerHTML = '<option value="">Select Category</option>';
 
-    // Add all categories
     originalCategories.forEach(name => {
 
         const option = document.createElement("option");
 
         option.value = name;
+
         option.textContent = name;
 
         select.appendChild(option);
 
     });
 
-    // Restore selected category when editing
     if (selectedValue) {
+
         select.value = selectedValue;
+
     }
 
 }
 
 
-// Load statistics
+// ==========================================
+// Load Statistics
+// ==========================================
+
 async function loadStats() {
 
     const result = await apiRequest("flowerStats");
@@ -280,21 +491,31 @@ async function loadStats() {
 
     document.getElementById("lowStock").textContent =
         stats.low_stock ?? 0;
+
 }
 
 
-// Search products
+// ==========================================
+// Search Products
+// ==========================================
+
 function displayProducts() {
 
     clearTimeout(searchTimer);
 
     searchTimer = setTimeout(() => {
+
         loadProducts();
+
     }, 250);
+
 }
 
 
+// ==========================================
 // Open Add Product Form
+// ==========================================
+
 function openForm() {
 
     document.getElementById("productForm").reset();
@@ -305,28 +526,45 @@ function openForm() {
         "Add New Product";
 
     document.getElementById("productModal").style.display = "flex";
+
 }
 
 
+// ==========================================
 // Close Form
+// ==========================================
+
 function closeForm() {
 
     document.getElementById("productModal").style.display = "none";
+
 }
 
 
+// ==========================================
 // Edit Product
+// ==========================================
+
 function editProduct(id) {
 
     const product = products.find(
+
         item => Number(item.flower_id) === Number(id)
+
     );
 
     if (!product) {
 
-        alert("Product not found. Refresh the page and try again.");
+        showNotification(
+
+            "error",
+
+            "Product not found. Refresh the page and try again."
+
+        );
 
         return;
+
     }
 
     document.getElementById("productForm").reset();
@@ -352,46 +590,75 @@ function editProduct(id) {
         "Edit Product";
 
     document.getElementById("productModal").style.display = "flex";
+
 }
 
 
+// ==========================================
 // Delete Product
+// ==========================================
+
 async function deleteProduct(id) {
 
     const product = products.find(
+
         item => Number(item.flower_id) === Number(id)
+
     );
 
     if (!product) return;
 
-    if (!confirm(`Are you sure you want to delete "${product.name}"?`)) {
-        return;
-    }
+    const confirmed = await showNotification(
+
+        "confirm",
+
+        `Are you sure you want to delete "${product.name}"?`
+
+    );
+
+    if (!confirmed) return;
 
     try {
 
         await apiRequest(
+
             "deleteFlower",
+
             {
                 method: "DELETE"
             },
-            id
-        );
 
-        alert("Product deleted successfully.");
+            id
+
+        );
 
         await loadProducts();
 
+        showNotification(
+
+            "success",
+
+            "The product has been deleted successfully."
+
+        );
+
     } catch (error) {
 
-        alert(error.message);
+        showNotification("error", error.message);
+
     }
+
 }
 
 
+// ==========================================
 // Add / Update Product
+// ==========================================
+
 document.getElementById("productForm").addEventListener(
+
     "submit",
+
     async function (event) {
 
         event.preventDefault();
@@ -401,42 +668,61 @@ document.getElementById("productForm").addEventListener(
         const formData = new FormData();
 
         formData.append(
+
             "name",
+
             document.getElementById("name").value.trim()
+
         );
 
         formData.append(
+
             "category",
+
             document.getElementById("category").value
+
         );
 
         formData.append(
+
             "price",
+
             document.getElementById("price").value
+
         );
 
         formData.append(
+
             "stock",
+
             document.getElementById("stock").value
+
         );
 
         formData.append(
+
             "description",
+
             document.getElementById("description").value.trim()
+
         );
 
 
         const imageUrl = document.getElementById("image").value.trim();
 
         if (imageUrl) {
+
             formData.append("image", imageUrl);
+
         }
 
 
         const imageFile = document.getElementById("imageFile").files[0];
 
         if (imageFile) {
+
             formData.append("image", imageFile);
+
         }
 
 
@@ -452,69 +738,109 @@ document.getElementById("productForm").addEventListener(
             if (editId) {
 
                 await apiRequest(
+
                     "updateFlower",
+
                     {
                         method: "POST",
                         body: formData
                     },
+
                     editId
+
                 );
 
-                alert("Product updated successfully.");
+                closeForm();
+
+                await loadCategories();
+
+                await loadProducts();
+
+                showNotification(
+
+                    "success",
+
+                    "The product has been updated successfully."
+
+                );
 
             } else {
 
                 await apiRequest(
+
                     "createFlower",
+
                     {
                         method: "POST",
                         body: formData
                     }
+
                 );
 
-                alert("Product added successfully.");
+                closeForm();
+
+                await loadCategories();
+
+                await loadProducts();
+
+                showNotification(
+
+                    "success",
+
+                    "The new product has been added successfully."
+
+                );
+
             }
-
-
-            closeForm();
-
-            await loadCategories();
-
-            await loadProducts();
-
 
         } catch (error) {
 
-            alert(error.message);
+            showNotification("error", error.message);
 
         } finally {
 
             saveButton.disabled = false;
 
             saveButton.textContent = "Save Product";
+
         }
+
     }
+
 );
 
 
-// Close Modal when clicking outside
+// ==========================================
+// Close Add / Edit Modal When Clicking Outside
+// ==========================================
+
 document.getElementById("productModal").addEventListener(
+
     "click",
+
     function (event) {
 
         if (event.target === this) {
+
             closeForm();
+
         }
+
     }
+
 );
 
 
+// ==========================================
 // Initialize Page
+// ==========================================
+
 async function initializeManageProducts() {
 
     await loadCategories();
 
     await loadProducts();
+
 }
 
 initializeManageProducts();
