@@ -54,6 +54,7 @@ if (!isset($_SESSION['user_id'])) {
             <div class="status-buttons">
                 <button class="status active" onclick="Filter('all')">All</button>
                 <button class="status" onclick="Filter('pending')">Pending</button>
+                <button class="status" onclick="Filter('processing')">Processing</button>
                 <button class="status" onclick="Filter('shipped')">Shipped</button>
                 <button class="status" onclick="Filter('delivered')">Delivered</button>
                 <button class="status" onclick="Filter('cancelled')">Cancelled</button>

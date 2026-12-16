@@ -45,11 +45,13 @@ $isShopPage = ($currentPage === 'shop.php');
         <a href="shop.php">Shop</a>
 
         <?php if ($isShopPage): ?>
-        <a href="shop.php#categories">Categories</a>
-        <a href="shop.php#cards">Cards</a>
+        <a href="shop.php#flower-collection">Categories</a>
+        <a href="shop.php#cards-collection">Cards</a>
         <?php endif; ?>
 
+        <?php if ($currentPage !== 'contactus.php'): ?>
         <a href="contactus.php">Contact Us</a>
+        <?php endif; ?>
 
         <?php if ($isLoggedIn && $currentPage !== 'myorders.php'): ?>
         <a href="myorders.php">My Orders</a>
