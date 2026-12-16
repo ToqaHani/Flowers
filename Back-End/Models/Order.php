@@ -12,6 +12,8 @@ class Order
     // Create a new order
     public function createOrder(
         $userId,
+        $customerName,
+        $customerEmail,
         $subtotal,
         $shippingFee,
         $total,
@@ -20,9 +22,18 @@ class Order
         $phone
     ) {
         $sql = "INSERT INTO orders
-                (user_id, subtotal, shipping_fee, total,
-                 payment_method, shipping_address, phone)
-                VALUES (?, ?, ?, ?, ?, ?, ?)";
+                (
+                    user_id,
+                    customer_name,
+                    customer_email,
+                    subtotal,
+                    shipping_fee,
+                    total,
+                    payment_method,
+                    shipping_address,
+                    phone
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->conn->prepare($sql);
 
@@ -31,8 +42,10 @@ class Order
         }
 
         $stmt->bind_param(
-            "idddsss",
+            "issdddsss",
             $userId,
+            $customerName,
+            $customerEmail,
             $subtotal,
             $shippingFee,
             $total,
@@ -201,15 +214,13 @@ class Order
     public function getRecentOrders(): array
     {
         $sql = "SELECT
-                    orders.order_id,
-                    orders.order_date,
-                    orders.total,
-                    orders.order_status,
-                    users.full_name
+                    order_id,
+                    order_date,
+                    total,
+                    order_status,
+                    customer_name AS full_name
                 FROM orders
-                INNER JOIN users
-                    ON orders.user_id = users.user_id
-                ORDER BY orders.order_date DESC
+                ORDER BY order_date DESC
                 LIMIT 5";
 
         $result = $this->conn->query($sql);
@@ -235,11 +246,9 @@ class Order
                     orders.payment_method,
                     orders.payment_status,
                     orders.order_status,
-                    users.full_name,
+                    orders.customer_name AS full_name,
                     GROUP_CONCAT(flowers.name SEPARATOR ', ') AS products
                 FROM orders
-                INNER JOIN users
-                    ON orders.user_id = users.user_id
                 LEFT JOIN order_items
                     ON orders.order_id = order_items.order_id
                 LEFT JOIN flowers
@@ -261,15 +270,13 @@ class Order
     {
         $sql = "SELECT
                     orders.*,
-                    users.full_name,
-                    users.email,
+                    orders.customer_name AS full_name,
+                    orders.customer_email AS email,
                     order_items.quantity,
                     order_items.unit_price,
                     flowers.name AS product_name,
                     flowers.image AS product_image
                 FROM orders
-                INNER JOIN users
-                    ON orders.user_id = users.user_id
                 LEFT JOIN order_items
                     ON orders.order_id = order_items.order_id
                 LEFT JOIN flowers

@@ -1,3 +1,12 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: auth.php");
+    exit;
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,149 +16,74 @@
 
     <title>Checkout | Ward</title>
 
+    <link rel="stylesheet" href="../components/navbar/navbar.css">
     <link rel="stylesheet" href="../Style/checkout.css">
 </head>
 
 <body>
 
-    <!-- Page Title -->
-    <section class="title">
+    <?php include "../components/navbar/navbar.php"; ?>
+
+    <main class="checkout-container">
+
         <h1>Checkout</h1>
-        <p>Complete your order</p>
-    </section>
 
+        <div class="checkout-layout">
 
-    <section class="details">
+            <section class="checkout-details">
 
-        <!-- Shipping Information -->
-        <section class="shippingInformation">
+                <h2>Delivery Information</h2>
 
-            <form id="checkout-form">
+                <form id="checkout-form">
 
-                <h2>Shipping Information</h2>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
 
-                <div class="data">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
 
-                    <label for="name">Full Name</label>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                    </div>
 
-                    <input
-                        type="text"
-                        name="name"
-                        id="name"
-                        placeholder="Enter your Full Name"
-                        required
-                        readonly
-                    >
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address" placeholder="Enter your address" required>
+                    </div>
 
-                </div>
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" placeholder="Enter your city" required>
+                    </div>
 
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" name="notes" placeholder="Any additional instructions..."></textarea>
+                    </div>
 
-                <div class="data">
-
-                    <label for="email">Email</label>
-
-                    <input
-                        type="email"
-                        name="email"
-                        id="email"
-                        placeholder="Your Email"
-                        required
-                        readonly
-                    >
-
-                </div>
-
-
-                <div class="data">
-
-                    <label for="phone">Phone Number</label>
-
-                    <input
-                        type="tel"
-                        name="phone"
-                        id="phone"
-                        placeholder="Enter your Phone Number"
-                        maxlength="40"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="data">
-
-                    <label for="address">Address</label>
-
-                    <input
-                        type="text"
-                        name="address"
-                        id="address"
-                        placeholder="Enter your Address"
-                        maxlength="500"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="data">
-
-                    <label for="city">City</label>
-
-                    <input
-                        type="text"
-                        name="city"
-                        id="city"
-                        placeholder="Enter your City"
-                        maxlength="100"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="data">
-
-                    <label for="notes">Notes (optional)</label>
-
-                    <textarea
-                        name="notes"
-                        id="notes"
-                        maxlength="1000"
-                    ></textarea>
-
-                </div>
-
-
-                <!-- Payment -->
-                <div class="payment">
 
                     <h2>Payment Method</h2>
 
-
                     <div class="paymentMethod">
 
-                        <input
-                            type="radio"
-                            name="payment"
-                            id="credit"
-                            value="credit"
-                            required
-                        >
+                        <input type="radio" name="payment" id="credit" value="credit"
+                            onchange="paymentMethod(this.value)" required>
 
                         <label for="credit">Credit Card</label>
+
+                        <div id="creditDetails"></div>
 
                     </div>
 
 
                     <div class="paymentMethod">
 
-                        <input
-                            type="radio"
-                            name="payment"
-                            id="cash"
-                            value="cash"
-                        >
+                        <input type="radio" name="payment" id="cash" value="cash" onchange="paymentMethod(this.value)">
 
                         <label for="cash">Cash on Delivery</label>
 
@@ -158,87 +92,65 @@
 
                     <div class="paymentMethod">
 
-                        <input
-                            type="radio"
-                            name="payment"
-                            id="insta"
-                            value="insta"
-                        >
+                        <input type="radio" name="payment" id="insta" value="insta"
+                            onchange="paymentMethod(this.value)">
 
                         <label for="insta">InstaPay</label>
 
+                        <div id="instaDetails"></div>
+
                     </div>
 
-                    <p>
-                        Payment processing is not available yet.
-                        Your selected payment method will be saved with your order.
-                    </p>
 
-                </div>
+                    <div id="checkout-message" class="checkout-message"></div>
 
 
-                <!-- Message -->
-                <p
-                    id="checkout-message"
-                    class="checkout-message"
-                    role="status"
-                ></p>
+                    <button type="submit" id="place-order-btn">
+                        Place Order
+                    </button>
+
+                    <a href="cart.php" class="back-to-cart">
+                        Back to Cart
+                    </a>
+
+                </form>
+
+            </section>
 
 
-                <!-- Submit -->
-                <button type="submit" id="place-order-btn">
-                    Place Order
-                </button>
+            <section class="order-summary">
 
-                <a href="cart.html">
-                    Back to Cart
-                </a>
+                <h2>Order Summary</h2>
 
-            </form>
+                <div id="checkout-items"></div>
 
-        </section>
-
-
-        <!-- Order Summary -->
-        <section class="orderSummary">
-
-            <h2>Order Summary</h2>
-
-            <div id="checkout-items">
-                <!-- Cart products will be displayed here -->
-            </div>
-
-
-            <div class="calculate">
-
-                <div class="price">
+                <div class="summary-row">
                     <span>Subtotal</span>
-                    <span id="checkout-subtotal">0 EGP</span>
+                    <span id="checkout-subtotal">0.00 EGP</span>
                 </div>
 
-                <div class="price">
+                <div class="summary-row">
                     <span>Shipping</span>
-                    <span id="checkout-shipping">0 EGP</span>
+                    <span id="checkout-shipping">0.00 EGP</span>
                 </div>
 
-            </div>
+                <hr>
+
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="checkout-total">0.00 EGP</span>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
 
 
-            <div class="totalPrice">
-
-                <span>Total</span>
-
-                <span id="checkout-total">0 EGP</span>
-
-            </div>
-
-        </section>
-
-    </section>
-
-
-    <!-- JavaScript -->
     <script src="../JS/cart/cart-utils.js"></script>
+    <script src="../JS/checkout/copyText.js"></script>
+    <script src="../JS/checkout/paymentMethod.js"></script>
     <script src="../JS/checkout/checkout.js"></script>
 
 </body>

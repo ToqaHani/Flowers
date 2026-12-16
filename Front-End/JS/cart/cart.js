@@ -74,17 +74,6 @@ function addEmptyCartPopupStyles() {
             animation: emptySlideIn 0.35s ease;
         }
 
-        .empty-cart-close {
-            position: absolute;
-            top: 15px;
-            right: 18px;
-            border: none;
-            background: none;
-            color: #45343a;
-            font-size: 28px;
-            cursor: pointer;
-        }
-
         .empty-cart-icon {
             width: 75px;
             height: 75px;
@@ -179,15 +168,6 @@ function showEmptyCartPopup() {
 
         <div class="empty-cart-modal">
 
-            <button
-                type="button"
-                class="empty-cart-close"
-                aria-label="Close">
-
-                &times;
-
-            </button>
-
             <div class="empty-cart-icon">
                 ♡
             </div>
@@ -217,52 +197,50 @@ function showEmptyCartPopup() {
     document.body.style.overflow = "hidden";
 
 
-    // Close popup
-    function closePopup() {
+    // ==========================================
+    // PREVENT CLOSING BY CLICKING OUTSIDE
+    // ==========================================
 
-        overlay.remove();
+    overlay.addEventListener("click", event => {
 
-        document.body.style.overflow = "";
+        if (event.target === overlay) {
 
-        document.removeEventListener("keydown", handleEscape);
+            event.preventDefault();
+            event.stopPropagation();
+
+        }
+
+    });
+
+
+    // ==========================================
+    // PREVENT CLOSING WITH ESCAPE
+    // ==========================================
+
+    function handleEscape(event) {
+
+        if (event.key === "Escape") {
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+        }
 
     }
 
-
-    // Close button
-    overlay.querySelector(".empty-cart-close")
-        .addEventListener("click", closePopup);
+    document.addEventListener("keydown", handleEscape, true);
 
 
-    // Continue shopping
+    // ==========================================
+    // CONTINUE SHOPPING
+    // ==========================================
+
     overlay.querySelector(".empty-cart-continue")
         .addEventListener("click", () => {
 
             window.location.href = "shop.php";
 
         });
-
-
-    // Click outside popup
-    overlay.addEventListener("click", event => {
-
-        if (event.target === overlay) {
-            closePopup();
-        }
-
-    });
-
-
-    // Escape key
-    function handleEscape(event) {
-
-        if (event.key === "Escape") {
-            closePopup();
-        }
-
-    }
-
-    document.addEventListener("keydown", handleEscape);
 
 }
 

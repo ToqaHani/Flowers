@@ -62,20 +62,26 @@ class OrderController
     // Create a new order
     public function createOrder(
         $userId,
+        $customerName,
+        $customerEmail,
         $shippingFee,
         $paymentMethod,
         $address,
         $phone,
         $items
     ) {
+
+        // Fixed shipping fee
+        $shippingFee = 50;
+
         if (
             !filter_var($userId, FILTER_VALIDATE_INT) ||
             $userId <= 0 ||
-            !is_numeric($shippingFee) ||
-            $shippingFee < 0 ||
+            empty(trim($customerName)) ||
+            !filter_var($customerEmail, FILTER_VALIDATE_EMAIL) ||
             !in_array($paymentMethod, ['credit', 'cash', 'insta'], true) ||
-            empty($address) ||
-            empty($phone) ||
+            empty(trim($address)) ||
+            empty(trim($phone)) ||
             !is_array($items) ||
             empty($items)
         ) {
@@ -88,12 +94,14 @@ class OrderController
             // Create order with temporary totals
             $orderId = $this->order->createOrder(
                 $userId,
+                trim($customerName),
+                trim($customerEmail),
                 0,
                 $shippingFee,
                 0,
                 $paymentMethod,
-                $address,
-                $phone
+                trim($address),
+                trim($phone)
             );
 
             if (!$orderId) {
@@ -132,6 +140,7 @@ class OrderController
             $this->conn->commit();
 
             return $orderId;
+
         } catch (Throwable $e) {
             $this->conn->rollback();
 

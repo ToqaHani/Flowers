@@ -241,48 +241,88 @@ if ($method === 'POST' && $action === 'createOrder') {
         exit;
     }
 
+
+    // Get customer information from Checkout
+
+    $customerName = $data['fullName'] ?? '';
+    $customerEmail = $data['email'] ?? '';
+
     $paymentMethod = $data['paymentMethod'] ?? '';
     $address = $data['address'] ?? '';
     $phone = $data['phone'] ?? '';
     $items = $data['items'] ?? [];
 
+
     $allowedPayments = ['credit', 'cash', 'insta'];
 
+
+    // Validate order data
+
     if (
+        !is_string($customerName) ||
+        trim($customerName) === '' ||
+
+        !is_string($customerEmail) ||
+        !filter_var($customerEmail, FILTER_VALIDATE_EMAIL) ||
+
         !is_string($paymentMethod) ||
         !in_array($paymentMethod, $allowedPayments, true) ||
+
         !is_string($address) ||
         trim($address) === '' ||
+
         !is_string($phone) ||
         trim($phone) === '' ||
+
         !is_array($items) ||
         empty($items)
     ) {
         http_response_code(400);
-        echo json_encode(['error' => 'Missing or invalid order data']);
+
+        echo json_encode([
+            'error' => 'Missing or invalid order data'
+        ]);
+
         exit;
     }
+
+
+    // Validate order items
 
     foreach ($items as $item) {
 
         if (
             !is_array($item) ||
             !isset($item['flower_id'], $item['quantity']) ||
+
             filter_var($item['flower_id'], FILTER_VALIDATE_INT) === false ||
+
             filter_var($item['quantity'], FILTER_VALIDATE_INT) === false ||
+
             (int) $item['flower_id'] <= 0 ||
+
             (int) $item['quantity'] <= 0
         ) {
             http_response_code(400);
-            echo json_encode(['error' => 'Invalid order items']);
+
+            echo json_encode([
+                'error' => 'Invalid order items'
+            ]);
+
             exit;
         }
     }
 
+
     $shippingFee = 0;
+
+
+    // Create order
 
     $orderId = $orderController->createOrder(
         $userId,
+        trim($customerName),
+        trim($customerEmail),
         $shippingFee,
         $paymentMethod,
         trim($address),
@@ -290,11 +330,18 @@ if ($method === 'POST' && $action === 'createOrder') {
         $items
     );
 
+
     if ($orderId === false) {
+
         http_response_code(400);
-        echo json_encode(['error' => 'Failed to create order']);
+
+        echo json_encode([
+            'error' => 'Failed to create order'
+        ]);
+
         exit;
     }
+
 
     http_response_code(201);
 

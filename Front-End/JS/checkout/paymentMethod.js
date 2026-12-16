@@ -1,18 +1,69 @@
 function paymentMethod(type) {
 
-    document.getElementById("creditDetails").innerHTML = "";
-    document.getElementById("cashDetails").innerHTML = "";
-    document.getElementById("instaDetails").innerHTML = "";
+    const creditDetails = document.getElementById("creditDetails");
+    const instaDetails = document.getElementById("instaDetails");
 
-    if (type == "credit") {
-        document.getElementById("creditDetails").innerHTML =
-            `<h4>Credit Card Number:</h4><p>1111-2222-3333-4444</p><button class="copy" type="button" onclick="copyText(this,'1111-2222-3333-4444')">Copy</button>`;
+    creditDetails.innerHTML = "";
+    instaDetails.innerHTML = "";
+
+    // Reset copy status whenever payment method changes
+    if (typeof window.resetPaymentCopyState === "function") {
+        window.resetPaymentCopyState(type);
     }
-    else if (type == "insta") {
-        document.getElementById("instaDetails").innerHTML =
-            `<h4>Insta Number:</h4><p>01234567890</p><button class="copy" type="button" onclick="copyText(this,'01234567890')">Copy</button>`;
+
+
+    // ================= CREDIT CARD =================
+
+    if (type === "credit") {
+
+        const cardNumber = "1111-2222-3333-4444";
+
+        creditDetails.innerHTML = `
+
+            <h4>Credit Card Number:</h4>
+
+            <p>${cardNumber}</p>
+
+            <button
+                class="copy"
+                type="button"
+                onclick="copyText(this, '${cardNumber}')">
+
+                Copy
+
+            </button>
+
+        `;
+
     }
+
+
+    // ================= INSTAPAY =================
+
+    else if (type === "insta") {
+
+        const instaNumber = "01234567890";
+
+        instaDetails.innerHTML = `
+
+            <h4>InstaPay Number:</h4>
+
+            <p>${instaNumber}</p>
+
+            <button
+                class="copy"
+                type="button"
+                onclick="copyText(this, '${instaNumber}')">
+
+                Copy
+
+            </button>
+
+        `;
+
+    }
+
 }
 
+
 window.paymentMethod = paymentMethod;
-export default paymentMethod;
