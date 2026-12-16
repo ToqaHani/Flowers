@@ -52,7 +52,6 @@ const SHOP_SECTIONS = {
 
 // ================= ESCAPE HTML =================
 
-// Prevent HTML injection
 function escapeHTML(value) {
 
     return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -68,7 +67,6 @@ function escapeHTML(value) {
 
 // ================= IMAGE PATH =================
 
-// Build product image path
 function getImagePath(image) {
 
     if (!image) {
@@ -96,7 +94,6 @@ function getImagePath(image) {
 
 // ================= PRODUCT DETAILS =================
 
-// Open product details page
 function openProduct(id) {
 
     if (!id || Number(id) <= 0) {
@@ -111,7 +108,6 @@ function openProduct(id) {
 
 // ================= FLOWER CARD =================
 
-// Create a flower card
 function createFlowerCard(product) {
 
     const id = Number(product.flower_id);
@@ -162,7 +158,6 @@ function createFlowerCard(product) {
 
 // ================= BOUQUET / CARD =================
 
-// Create a bouquet / card product card
 function createBouquetCard(product) {
 
     const id = Number(product.flower_id);
@@ -210,11 +205,8 @@ function createBouquetCard(product) {
 
 // ================= DISPLAY PRODUCTS =================
 
-// ================= DISPLAY PRODUCTS =================
-
 function displayProducts(products) {
 
-    // Clear all product containers
     Object.values(SHOP_SECTIONS).forEach(sectionInfo => {
 
         const section = document.getElementById(sectionInfo.id);
@@ -232,14 +224,12 @@ function displayProducts(products) {
     });
 
 
-    // Display each product in its correct collection
     products.forEach(product => {
 
         const category = String(product.category || "")
             .trim()
             .toLowerCase();
 
-        // Find matching category
         const categoryKey = Object.keys(SHOP_SECTIONS).find(key =>
             key.trim().toLowerCase() === category
         );
@@ -259,11 +249,13 @@ function displayProducts(products) {
         const container = section?.querySelector(sectionInfo.container);
 
         if (!container) {
+
             console.warn("Container not found:", sectionInfo.id);
+
             return;
+
         }
 
-        // Create the correct card
         const card = sectionInfo.type === "flower"
             ? createFlowerCard(product)
             : createBouquetCard(product);
@@ -273,7 +265,6 @@ function displayProducts(products) {
     });
 
 
-    // Show empty message for collections without products
     Object.values(SHOP_SECTIONS).forEach(sectionInfo => {
 
         const section = document.getElementById(sectionInfo.id);
@@ -294,9 +285,9 @@ function displayProducts(products) {
 
 }
 
+
 // ================= LOAD PRODUCTS =================
 
-// Load products from database
 async function loadProducts() {
 
     try {
@@ -351,7 +342,8 @@ const searchForm = document.getElementById("search-form");
 const suggestions = document.getElementById("search-suggestions");
 
 
-// Get all product cards
+// ================= GET PRODUCT CARDS =================
+
 function getProductCards() {
 
     return document.querySelectorAll(
@@ -378,7 +370,6 @@ function searchProducts(value) {
     });
 
 
-    // Keep all categories visible
     document.querySelectorAll(".collection").forEach(section => {
 
         section.style.display = "";
@@ -454,7 +445,6 @@ if (searchInput && searchForm && suggestions) {
     });
 
 
-    // Search button
     searchForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
@@ -466,7 +456,6 @@ if (searchInput && searchForm && suggestions) {
     });
 
 
-    // Close suggestions
     document.addEventListener("click", function (event) {
 
         if (!searchForm.contains(event.target)) {
@@ -480,6 +469,53 @@ if (searchInput && searchForm && suggestions) {
 }
 
 
-// ================= LOAD PRODUCTS WHEN PAGE OPENS =================
+// ================= CATEGORY NAVIGATION =================
 
-loadProducts();
+function scrollToCollection() {
+
+    const hash = window.location.hash;
+
+    if (!hash) return;
+
+    const target = document.querySelector(hash);
+
+    if (!target) return;
+
+    requestAnimationFrame(() => {
+
+        setTimeout(() => {
+
+            target.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+        }, 100);
+
+    });
+
+}
+
+
+// ================= INITIALIZE SHOP =================
+
+async function initializeShop() {
+
+    await loadProducts();
+
+    scrollToCollection();
+
+}
+
+
+// ================= LOAD WHEN PAGE OPENS =================
+
+initializeShop();
+
+
+// ================= HANDLE CATEGORY CHANGES =================
+
+window.addEventListener("hashchange", scrollToCollection);
