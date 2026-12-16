@@ -1,20 +1,11 @@
-import hideDetails from "./hideDetails.js";
-import viewDetails from "./viewDetails.js";
+import openOrderDetailsModal from "./openOrderDetailsModal.js";
 
 const API_URL = "http://127.0.0.1:8000/Back-End/server.php";
 
-async function handleDetails(orderId, button) {
-
-    const detailsRow = document.getElementById(`details-${orderId}`);
-
-    // Hide details if already displayed
-    if (detailsRow) {
-        hideDetails(orderId);
-        button.innerText = "View Details";
-        return;
-    }
+async function handleOrderDetails(orderId, button) {
 
     button.innerText = "Loading...";
+    button.style.pointerEvents = "none";
 
     try {
 
@@ -32,7 +23,7 @@ async function handleDetails(orderId, button) {
         const result = await response.json();
 
         if (response.status === 401) {
-            window.location.href = "auth.html";
+            window.location.href = "auth.php?tab=login";
             return;
         }
 
@@ -44,9 +35,7 @@ async function handleDetails(orderId, button) {
             throw new Error("Invalid order details response.");
         }
 
-        viewDetails(orderId, result.items);
-
-        button.innerText = "Hide Details";
+        openOrderDetailsModal(orderId, result.items);
 
     } catch (error) {
 
@@ -54,10 +43,13 @@ async function handleDetails(orderId, button) {
 
         alert("Failed to load order details. Please try again.");
 
+    } finally {
+
         button.innerText = "View Details";
+        button.style.pointerEvents = "auto";
     }
 }
 
-window.handleDetails = handleDetails;
+window.handleOrderDetails = handleOrderDetails;
 
-export default handleDetails;
+export default handleOrderDetails;

@@ -32,12 +32,10 @@ if (!isset($_SESSION['user_id'])) {
 
 <body>
 
-    <!-- Navbar -->
     <?php include '../components/navbar/navbar.php'; ?>
 
     <main class="orders-page">
 
-        <!-- Orders Container -->
         <section class="orders-container">
 
             <div class="orders-heading">
@@ -75,8 +73,7 @@ if (!isset($_SESSION['user_id'])) {
                         </tr>
                     </thead>
 
-                    <tbody id="ordersTable">
-                    </tbody>
+                    <tbody id="ordersTable"></tbody>
                 </table>
 
             </div>
@@ -85,8 +82,36 @@ if (!isset($_SESSION['user_id'])) {
 
     </main>
 
+    <!-- Order Details Popup -->
+    <div class="order-modal" id="orderDetailsModal">
+
+        <div class="order-modal-content">
+
+            <div class="order-modal-header">
+                <div>
+                    <h2>Order Details</h2>
+                    <p>Here are the items included in your order.</p>
+                </div>
+
+                <button type="button" class="modal-close" id="closeOrderModal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="order-modal-body" id="orderDetailsContent">
+            </div>
+
+            <div class="order-modal-footer">
+                <button type="button" class="modal-close-btn" id="closeOrderModalBtn">
+                    Close
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
     <script src="../JS/myOrders/filter.js" type="module"></script>
-    <script src="../JS/myOrders/viewDetails.js" type="module"></script>
 
 </body>
 

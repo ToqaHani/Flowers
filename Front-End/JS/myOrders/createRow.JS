@@ -1,4 +1,4 @@
-import handleDetails from "./handleDetails.js";
+import handleOrderDetails from "./handleOrderDetails.js";
 
 function createRow(order) {
 
@@ -17,7 +17,6 @@ function createRow(order) {
 
     const status = String(order.order_status || "Unknown").toLowerCase();
 
-    // Get status class
     const statusClass = [
         "pending",
         "processing",
@@ -26,13 +25,14 @@ function createRow(order) {
         "cancelled"
     ].includes(status) ? status : "";
 
-    // Format status text
     const formattedStatus = status.charAt(0).toUpperCase() + status.slice(1);
 
     return `
         <tr id="order-${orderId}">
             <td>${orderId}</td>
+
             <td>${orderDate}</td>
+
             <td>${formattedTotal}</td>
 
             <td>
@@ -44,7 +44,7 @@ function createRow(order) {
             <td>
                 <a href="#"
                    class="view"
-                   onclick="handleDetails(${orderId}, this); return false;">
+                   onclick="handleOrderDetails(${orderId}, this); return false;">
                     View Details
                 </a>
             </td>
@@ -52,7 +52,6 @@ function createRow(order) {
     `;
 }
 
-// Make handleDetails available for HTML onclick
-window.handleDetails = handleDetails;
+window.handleOrderDetails = handleOrderDetails;
 
 export default createRow;

@@ -29,9 +29,8 @@ async function loadOrders() {
 
         const result = await response.json();
 
-        // Check login
         if (response.status === 401) {
-            window.location.href = "auth.html";
+            window.location.href = "auth.php?tab=login";
             return;
         }
 
@@ -39,7 +38,6 @@ async function loadOrders() {
             throw new Error(result.error || "Failed to load orders.");
         }
 
-        // Backend returns an array directly
         if (!Array.isArray(result)) {
             throw new Error("Invalid orders response.");
         }
@@ -93,11 +91,8 @@ function Filter(status) {
 }
 
 
-// Make Filter available for HTML onclick
 window.Filter = Filter;
 
-
-// Initial loading
 loadOrders();
 
 export default Filter;
