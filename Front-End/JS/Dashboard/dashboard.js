@@ -50,7 +50,7 @@ function displayStatistics(data) {
         data.total_users;
 
     document.getElementById('totalRevenue').textContent =
-        Number(data.total_revenue).toFixed(2);
+        `${Number(data.total_revenue).toFixed(2)} EGP`;
 }
 
 
