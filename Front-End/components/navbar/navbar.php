@@ -27,7 +27,7 @@ $isProfilePage = ($currentPage === 'myprofile.php');
 
 // Check if current page is Shop
 $isShopPage = ($currentPage === 'shop.php');
-
+$isHomePage=($currentPage === 'home.php')
 ?>
 
 <header>
@@ -44,9 +44,9 @@ $isShopPage = ($currentPage === 'shop.php');
 
         <a href="shop.php">Shop</a>
 
-        <?php if ($isShopPage): ?>
-        <a href="shop.php#flower-collection">Categories</a>
-        <a href="shop.php#cards-collection">Cards</a>
+        <?php if ($isShopPage || $isHomePage): ?>
+        <a href="home.php#categories">Categories</a>
+        <a href="home.php#cards">Cards</a>
         <?php endif; ?>
 
         <?php if ($currentPage !== 'contactus.php'): ?>
